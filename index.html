@@ -371,6 +371,11 @@ body{font:22px/1.3 'Jersey 10',ui-monospace,monospace;font-variant-ligatures:non
  #sGame .answers{gap:6px}
  #sGame .tools .btn{min-height:34px;font-size:9px;padding:6px 10px}
 }
+#segBoard,#segBDiff,#segBPer{gap:6px;margin:2px 0}
+#segBoard .btn,#segBDiff .btn,#segBPer .btn{font-size:9px;min-height:32px;padding:6px 8px;flex:1 1 0}
+#onlineCtl{display:grid;gap:6px}#onlineCtl[hidden]{display:none}
+.tbl tr.me td{color:var(--gold)}
+#cloudNote{margin:4px 0 0;font-size:16px;min-height:1em}
 </style>
 
 <canvas id="cv" aria-hidden="true"></canvas>
@@ -488,7 +493,24 @@ body{font:22px/1.3 'Jersey 10',ui-monospace,monospace;font-variant-ligatures:non
 <section class="screen" id="sScores" hidden>
   <div class="panel sheet">
     <h2 class="px">High scores</h2>
+    <div class="seg" id="segBoard">
+      <button class="btn sel" data-a="board" data-v="local">This device</button>
+      <button class="btn" data-a="board" data-v="online">Online</button>
+    </div>
+    <div id="onlineCtl" hidden>
+      <div class="seg" id="segBDiff">
+        <button class="btn" data-a="bdiff" data-v="easy">Easy</button>
+        <button class="btn sel" data-a="bdiff" data-v="medium">Medium</button>
+        <button class="btn" data-a="bdiff" data-v="hard">Hard</button>
+        <button class="btn" data-a="bdiff" data-v="story">Story</button>
+      </div>
+      <div class="seg" id="segBPer">
+        <button class="btn" data-a="bper" data-v="week">This week</button>
+        <button class="btn sel" data-a="bper" data-v="all">All time</button>
+      </div>
+    </div>
     <div class="scroll" id="scoreList"></div>
+    <p class="hint" id="cloudNote"></p>
     <div class="actions">
       <button class="btn red" data-a="clearScores" id="bClear">Clear scores</button>
       <button class="btn green" data-a="back">Back</button>
@@ -2737,5 +2759,70 @@ try{window.claude&&window.claude.hot&&window.claude.hot.snapshot&&window.claude.
 if(window.claude&&window.claude.hot&&window.claude.hot.ready)window.claude.hot.ready(boot);else boot();
 window.__dA=drawAvatar;window.__QZ={get MV(){return MV},openMoon,openGlobe,SC,setScene,QS,QMAP,LV,CH,STOPS,get G(){return G},S,ORDER,render:()=>{renderScene();blit()},get PROFS(){return PROFS},prof,playLevel,openStory,startExam,drawMap,get screen(){return screen},answerCorrect(){if(G&&G.phase==='ask'){answer(G.cur.opts.findIndex(o=>o.ok))}},answerWrong(){if(G&&G.phase==='ask'){answer(G.cur.opts.findIndex(o=>!o.ok))}},noTour:false};
 
+
+/* ---- cloud (Supabase): online leaderboard, story board, save backup.
+   Optional by design: every call fails quietly and the game keeps working offline.
+   The key below is the public "publishable" key; access is enforced by row-level security in the database. ---- */
+const CLOUD=(()=>{
+ const API='https://hesdrlraxlznwmsxrrma.supabase.co',KEY='sb_publishable_qKdsEvT-udalGXR6VMhVCA_dysQF3uC',
+  LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
+  KEYS=['profiles','active','scores','settings2','seen'];
+ let sb=null,user=null,state='idle',ready=null,failAt=0,pushT=0,storyT=0;
+ const canTry=()=>/^https?:$/.test(location.protocol)&&navigator.onLine!==false&&Date.now()-failAt>60000;
+ function loadLib(){return new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();
+  const sc=document.createElement('script');sc.src=LIB;sc.async=true;sc.onload=res;sc.onerror=()=>rej(new Error('library'));document.head.appendChild(sc);setTimeout(()=>rej(new Error('timeout')),12000)})}
+ function init(){if(state==='on')return Promise.resolve(true);if(ready)return ready;if(!canTry()){if(state==='idle')state='off';return Promise.resolve(false)}
+  state='connecting';
+  ready=(async()=>{try{await loadLib();
+    sb=sb||window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'pakdaan.auth'}});
+    const {data}=await sb.auth.getSession();user=data&&data.session&&data.session.user;
+    if(!user){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;user=r.data.user}
+    state='on';await pull();flush();story(1000);return true}
+   catch(e){state='off';failAt=Date.now();return false}finally{ready=null}})();
+  return ready}
+ function snap(){const o={v:1};KEYS.forEach(k=>o[k]=store.get(k,null));return o}
+ async function pull(){const {data,error}=await sb.from('saves').select('data').maybeSingle();if(error)return;
+  const d=data&&data.data,local=store.get('profiles',[]);
+  if(d&&Array.isArray(d.profiles)&&d.profiles.length&&!(Array.isArray(local)&&local.length)){
+   KEYS.forEach(k=>{if(d[k]!=null)store.set(k,d[k])});const back=store.get('profiles',[]);if(Array.isArray(back)&&back.length){location.reload();return}}
+  push(800)}
+ function push(ms){if(state!=='on')return;clearTimeout(pushT);pushT=setTimeout(()=>{sb.from('saves').upsert({user_id:user.id,data:snap(),updated_at:new Date().toISOString()}).then(()=>{},()=>{})},ms==null?4000:ms)}
+ function story(ms){if(state!=='on')return;clearTimeout(storyT);storyT=setTimeout(async()=>{for(const p of PROFS){const lv=passedLv(p);if(!lv&&!p.exam.best)continue;
+   try{await sb.rpc('set_story_progress',{p_player:p.name,p_levels:lv,p_stars:Math.min(starTotal(p),lv*3),p_exam_best:p.exam.best||null})}catch(e){}}},ms==null?5000:ms)}
+ async function flush(){if(state!=='on')return;let q=store.get('cloudq',[]);if(!Array.isArray(q)||!q.length)return;
+  while(q.length){const {error}=await sb.rpc('submit_score',q[0]).catch(e=>({error:e}));if(error&&/fetch|network/i.test(error.message||''))break;q.shift();store.set('cloudq',q)}}
+ function afterGame(g){if(!g||!g.cfg||!['single','multi'].includes(g.cfg.mode))return;const q=store.get('cloudq',[]).slice(-30);
+  g.ps.forEach(p=>{if(p.score>0&&p.answered>0)q.push({p_player:p.name,p_mode:g.cfg.mode==='multi'?'multi':'quick',p_difficulty:g.cfg.diff||'medium',p_score:p.score,p_correct:p.correct,p_total:p.answered})});
+  store.set('cloudq',q);init().then(ok=>{if(ok){flush();push()}})}
+ async function board(diff,per){const ok=await init();if(!ok)return{off:true};
+  try{const r=diff==='story'?await sb.rpc('get_story_leaderboard',{p_limit:50}):await sb.rpc('get_leaderboard',{p_difficulty:diff,p_period:per,p_limit:50});
+   return r.error?{off:true}:{rows:r.data||[]}}catch(e){return{off:true}}}
+ return{init,push,story,afterGame,board,get on(){return state==='on'},get state(){return state}}})();
+
+const BV={tab:'local',diff:'medium',per:'all'};let bSeq=0;
+ACT.board=b=>{BV.tab=b.dataset.v;renderScores()};
+ACT.bdiff=b=>{BV.diff=b.dataset.v;renderScores()};
+ACT.bper=b=>{BV.per=b.dataset.v;renderScores()};
+{const _sp=saveProfs;saveProfs=function(){_sp();CLOUD.push();CLOUD.story()}}
+{const _fin=finish;finish=function(){const g=G;_fin();CLOUD.afterGame(g)}}
+{const _rs=renderScores;renderScores=function(){const on=BV.tab==='online';
+ document.querySelectorAll('#segBoard .btn').forEach(b=>b.classList.toggle('sel',b.dataset.v===BV.tab));
+ document.querySelectorAll('#segBDiff .btn').forEach(b=>b.classList.toggle('sel',b.dataset.v===BV.diff));
+ document.querySelectorAll('#segBPer .btn').forEach(b=>b.classList.toggle('sel',b.dataset.v===BV.per));
+ $('#onlineCtl').hidden=!on;$('#segBPer').hidden=BV.diff==='story';$('#bClear').hidden=on;
+ if(!on){_rs();$('#cloudNote').textContent=CLOUD.on?'Backed up online. Your scores also go to the Online board.':'';return}
+ $('#cloudNote').textContent=BV.diff==='story'?'Most stars collected in Story mode.':'Best score per player'+(BV.per==='week'?' in the last 7 days.':', all time.');
+ renderOnline()}}
+async function renderOnline(){const seq=++bSeq,L=$('#scoreList');L.innerHTML='<p class="hint">Loading the online board…</p>';
+ const r=await CLOUD.board(BV.diff,BV.per);if(seq!==bSeq||BV.tab!=='online'||screen!=='sScores')return;
+ if(r.off){L.innerHTML='<p class="hint">The online board can\'t be reached right now. Check your connection and try again. Scores on this device are safe.</p>';return}
+ if(!r.rows.length){L.innerHTML=`<p class="hint">No online ${BV.diff==='story'?'story progress':'scores'} yet. Be the first!</p>`;return}
+ const tr=(x,cells)=>`<tr${x.mine?' class="me"':''}><td>${Number(x.rank)||''}</td><td>${esc(x.player)}${x.mine?' <small>(you)</small>':''}</td>${cells}</tr>`;
+ L.innerHTML=BV.diff==='story'
+  ?`<table class="tbl"><thead><tr><th>#</th><th>Name</th><th class="n">Levels</th><th class="n">Stars</th></tr></thead><tbody>${r.rows.map(x=>tr(x,`<td class="n">${Number(x.levels)||0}</td><td class="n">★ ${Number(x.stars)||0}</td>`)).join('')}</tbody></table>`
+  :`<table class="tbl"><thead><tr><th>#</th><th>Name</th><th class="n">Acc.</th><th class="n">Score</th></tr></thead><tbody>${r.rows.map(x=>tr(x,`<td class="n">${x.total?Math.round(x.correct/x.total*100):0}%</td><td class="n">${(Number(x.score)||0).toLocaleString()}</td>`)).join('')}</tbody></table>`}
+addEventListener('online',()=>CLOUD.init());
+setTimeout(()=>CLOUD.init(),1500);
+window.__QZT={CLOUD,startGame,roundList,DIFF,cleanAv,ACT,store,get G(){return G},finish:()=>finish()};
 }
 </script>

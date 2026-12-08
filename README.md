@@ -36,3 +36,13 @@ Then visit http://localhost:8000.
 ## Credits
 
 Designed and directed by Obaid. Built with AI assistance (Claude).
+
+## Online features (Supabase)
+
+The game talks to a Supabase project for the online leaderboard, the story leaderboard and a cloud backup of each device's save.
+Everything is optional: without a connection the game plays normally and queues scores to send later.
+
+- Players are signed in anonymously per device. No email or password is asked for.
+- Only the public publishable key is in `index.html`. Access is enforced by row-level security in the database:
+  each device can read and write only its own save, and scores can only be added through the `submit_score` function, which checks they are possible and rate-limits them.
+- The schema lives in `supabase/migrations/`.
