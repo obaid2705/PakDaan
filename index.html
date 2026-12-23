@@ -109,8 +109,6 @@ body{font:22px/1.3 'Jersey 10',ui-monospace,monospace;font-variant-ligatures:non
 .hudmid{background:var(--panel);box-shadow:0 0 0 2px var(--edge);padding:6px 10px;text-align:center;font-size:19px}
 .hudmid .px{font-size:10px;color:var(--gold);display:block;margin-bottom:4px}
 .qwrap{width:min(980px,100%);margin:0 auto;display:grid;gap:8px;transition:opacity .25s}
-#sGame.peek .qwrap{opacity:.06}
-#sGame.peek .hud{opacity:.25}
 .timer{position:relative;height:22px;background:rgba(4,6,13,.85);border:3px solid var(--edge)}
 .tbar{position:absolute;inset:0 auto 0 0;width:100%;background:var(--p1)}
 .timer span{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:'Press Start 2P',monospace;font-size:10px;color:#fff;text-shadow:2px 2px 0 #000}
@@ -474,7 +472,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
  #sGame .ans{min-height:46px}
  #sGame .qwrap{margin-top:clamp(0px,calc(100svh - 690px),190px)}
  #sGame .qmeta{height:22px}#sGame .qmeta .pts{font-size:16px}
- #sGame .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#sGame .tools .btn{padding:8px 2px;min-height:42px}#sGame .tools .wide{display:none}
+ #sGame .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#sGame .tools .btn{padding:8px 2px;min-height:42px}#sGame .tools .wide{display:none}
  #sGame .ans.dim{display:none}
  #sGame .fact{font-size:16px;line-height:1.45}
  #sGame .fbrow .btn{flex:1 1 100%;min-height:50px;font-size:13px}#sGame .loc{font-size:16px}
@@ -599,7 +597,6 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
     <p><b class="gold">Story mode</b> is the main journey: 100 levels from Karachi to Gilgit. Finish them all to unlock the <b class="gold">Pakistan Exam</b> and earn your certificate.</p>
     <details class="more"><summary>Lifelines and modes</summary><div><ul>
       <li><b>50:50</b> removes two wrong answers. <b>Chai</b> adds 10 seconds. You get one of each per round.</li>
-      <li><b>Look around</b> hides the question for a moment so you can study the scene.</li>
       <li><b>Single player</b> is a quick game. <b>Multiplayer</b> is 2 to 4 players taking turns on one screen.</li>
       <li>A story level needs 3 of 5 correct (4 on a boss level). The exam needs 35 of 50.</li>
     </ul></div></details>
@@ -612,7 +609,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
         <tr><td>Wrong or out of time, Hard only</td><td class="n">−25%</td></tr>
       </tbody>
     </table></div></details>
-    <details class="more"><summary>Keyboard</summary><div><p>1–4 or A–D to answer, F for 50:50, C for chai, L to look, Enter for next, Esc to pause, M for sound.</p></div></details>
+    <details class="more"><summary>Keyboard</summary><div><p>1–4 or A–D to answer, F for 50:50, C for chai, Enter for next, Esc to pause, M for sound.</p></div></details>
     <div class="actions"><span></span><button class="btn green" data-a="back">Got it</button></div>
   </div>
 </section>
@@ -759,7 +756,6 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
       <div class="tools" id="tools">
         <button class="btn" data-a="fifty" id="bFifty">50:50</button>
         <button class="btn" data-a="chai" id="bChai">Chai<span class="wide"> break</span> +10s</button>
-        <button class="btn" data-a="peek" id="bPeek">Look<span class="wide"> around</span></button>
       </div>
       <div class="fb" id="fb" hidden>
         <div class="fbhead"><span class="px" id="fbHead"></span><span class="fbpts" id="fbPts"></span></div>
@@ -2297,6 +2293,8 @@ function normProf(p){const s=Object.assign(freshStory(),p.story||{});s.lv=Math.m
 (function(){const a=store.get('profiles',[]);PROFS=Array.isArray(a)?a.filter(p=>p&&typeof p==='object'&&p.id).slice(0,6).map(normProf):[];if(!PROFS.find(p=>p.id===activeId))activeId=PROFS[0]?PROFS[0].id:'';
  const hs=store.get('scores',[]);if(Array.isArray(hs)&&hs.some(h=>h&&NAMES.bad(h.name)))store.set('scores',hs.map(h=>h&&NAMES.bad(h.name)?Object.assign({},h,{name:'Player'}):h))})();
 function saveProfs(){store.set('profiles',PROFS);store.set('active',activeId)}
+// quick-game scores that belong to this player (older ones only know the name)
+function scoresOf(p,name){const twin=PROFS.some(x=>x!==p&&x.name===name);return h=>!!h&&(h.pid?h.pid===p.id:h.name===name&&!twin)}
 const prof=()=>PROFS.find(p=>p.id===activeId)||null;
 const profById=id=>id?PROFS.find(p=>p.id===id)||null:null;
 const passedLv=p=>Math.min(100,p.story.lv-1);
@@ -2317,7 +2315,7 @@ const S=DEF();
 function saveSettings(){store.set('settings2',S)}
 
 /* ================= GAME STATE ================= */
-let G=null,screen='sTitle',paused=false,peekT=0,tourT=0,tourI=0,setupMode='single';
+let G=null,screen='sTitle',paused=false,tourT=0,tourI=0,setupMode='single';
 const seen=new Set(store.get('seen',[]));
 const MENUS=['sTitle','sSetup','sHow','sScores','sModes','sProfiles','sProfile','sAvatar'];
 let prepOn=false;
@@ -2380,15 +2378,15 @@ function chipsHTML(){return G.ps.map((p,i)=>`<div class="chip${i===G.qi%G.ps.len
 function nextQuestion(){const q=G.qs[G.qi];if(!q){endRound();return}{const qc=document.querySelector('.qcard');if(qc)qc.scrollTop=0}
  const p=G.ps[G.qi%G.ps.length];const opts=[q.a,...q.w].map((t,i)=>({t,ok:i===0}));for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
  const t=G.cfg.t;G.cur={q,p,opts,t,left:t+.5,fifty:false,chai:false,lastTick:99,lastW:-1};G.phase='ask';
- setScene(q.s);show('sGame');$('#sGame').classList.remove('peek');peekT=0;
+ setScene(q.s);show('sGame');
  $('#chips').innerHTML=chipsHTML();$('#hudRound').textContent=roundLabel();$('#hudQ').textContent=`Question ${G.qi+1} of ${G.qs.length}`;
  $('#qTurn').textContent=G.ps.length>1?`${p.name}'s turn`:p.name;document.querySelector('.qcard').style.setProperty('--pc',`var(--p${p.i+1})`);
  $('#qCat').textContent=CATS[q.c].n;$('#qDiff').textContent='★'.repeat(q.d)+'☆'.repeat(3-q.d);$('#qTurn').hidden=G.ps.length===1;$('#qPts').textContent=`up to ${worth(G.cur,1)}`;$('#qText').textContent=q.q;
  document.querySelectorAll('.ans').forEach((b,i)=>{b.className='btn ans';b.disabled=false;b.querySelector('.t').textContent=opts[i].t});
- $('#tools').hidden=false;$('#fb').hidden=true;$('#bFifty').disabled=!p.life.fifty;$('#bChai').disabled=!p.life.chai;$('#bPeek').disabled=false;
+ $('#tools').hidden=false;$('#fb').hidden=true;$('#bFifty').disabled=!p.life.fifty;$('#bChai').disabled=!p.life.chai;
  $('#tbar').style.transform='scaleX(1)';$('#tbar').style.background='var(--p1)';$('#tnum').textContent=t;aimStage()}
 function worth(c,frac){const base=[100,200,300][c.q.d-1],st=c.p.streak+1,m=st>=5?1.5:st>=3?1.25:1;let tot=(base+Math.round(base*frac))*m;if(c.fifty)tot*=.5;return Math.round(tot/5)*5}
-function answer(i){if(!G||G.phase!=='ask'||paused)return;const c=G.cur,p=c.p,q=c.q;G.phase='reveal';$('#sGame').classList.remove('peek');peekT=0;
+function answer(i){if(!G||G.phase!=='ask'||paused)return;const c=G.cur,p=c.p,q=c.q;G.phase='reveal';
  const ok=i>=0&&c.opts[i].ok,base=[100,200,300][q.d-1];let pts=0,detail='';p.answered++;p.rAns++;
  if(ok){const frac=Math.max(0,Math.min(1,c.left/c.t)),speed=Math.round(base*frac),st=p.streak+1,m=st>=5?1.5:st>=3?1.25:1;let tot=(base+speed)*m;if(c.fifty)tot*=.5;pts=Math.round(tot/5)*5;c.fast=frac>=.75;
   p.streak=st;p.best=Math.max(p.best,st);p.correct++;p.rCorrect++;detail=`${base} + ${speed} for speed`+(m>1?` · streak ×${m}`:'')+(c.fifty?' · 50:50 ×½':'')+` = ${pts}`}
@@ -2413,7 +2411,7 @@ const RANKS=[[.9,'Quaid-level Genius'],[.75,'Walking Atlas'],[.55,'Chai Stall Ch
 const today=()=>{const d=new Date();return`${d.getDate()} ${d.toLocaleString('en',{month:'short'})} ${d.getFullYear()}`};
 function finish(){G.phase='done';recordStats();const ps=G.ps.slice().sort((a,b)=>b.score-a.score);
  const hs=store.get('scores',[]);const prevTop=hs.length?hs[0].score:-1;const date=today();
- ps.forEach(p=>hs.push({name:p.name,score:p.score,diff:G.cfg.diff||'medium',acc:p.answered?Math.round(p.correct/p.answered*100):0,date}));hs.sort((a,b)=>b.score-a.score);store.set('scores',hs.slice(0,10));
+ ps.forEach(p=>hs.push({name:p.name,pid:p.pid||'',score:p.score,diff:G.cfg.diff||'medium',acc:p.answered?Math.round(p.correct/p.answered*100):0,date}));hs.sort((a,b)=>b.score-a.score);store.set('scores',hs.slice(0,10));
  const tie=ps.length>1&&ps[0].score===ps[1].score;
  $('#fTitle').textContent=ps.length===1?`Final score: ${ps[0].score.toLocaleString()}`:tie?'It\'s a tie!':`${ps[0].name} wins!`;
  let rk=0;$('#podium').innerHTML=ps.map((p,k)=>{if(k&&p.score<ps[k-1].score)rk=k;const acc=p.answered?p.correct/p.answered:0,rank=RANKS.find(r=>acc>=r[0])[1];
@@ -3029,7 +3027,7 @@ function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList
 $('#avName').addEventListener('input',()=>{const b=NAMES.bad($('#avName').value);nameMsg(b?NAMES.MSG:'',b)});
 function saveCreator(){const name=NAMES.tidy($('#avName').value).slice(0,12);if(!name){toast('Give your character a name');$('#avName').focus();return}
  if(NAMES.bad(name)){nameMsg(NAMES.MSG,true);SFX.bad();shake($('#avName'));return}
- if(editId){const p=profById(editId);if(p){p.name=name;p.av=cleanAv(editAv)}}else{const p=normProf({id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),name,av:editAv});PROFS.push(p);activeId=p.id}
+ if(editId){const p=profById(editId);if(p){if(p.name!==name){const his=scoresOf(p,p.name);store.set('scores',store.get('scores',[]).map(h=>his(h)?Object.assign({},h,{name,pid:p.id}):h))}p.name=name;p.av=cleanAv(editAv)}}else{const p=normProf({id:'p'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36),name,av:editAv});PROFS.push(p);activeId=p.id}
  saveProfs();renderTitle();toast(editId?'Character saved':`Welcome, ${name}!`);
  if(afterCreate==='story')openStory();else if(afterCreate==='modes')openModes();else{renderProfile();show('sProfile')}}
 
@@ -3049,7 +3047,6 @@ const ACT={
  fifty(){if(!G||G.phase!=='ask'||paused)return;const c=G.cur;if(!c.p.life.fifty)return;c.p.life.fifty=false;c.fifty=true;$('#bFifty').disabled=true;
   const wrong=c.opts.map((o,i)=>o.ok?-1:i).filter(i=>i>=0);wrong.splice(Math.floor(Math.random()*wrong.length),1);wrong.forEach(i=>{const b=document.querySelectorAll('.ans')[i];b.classList.add('gone');b.disabled=true});$('#qPts').textContent=`up to ${worth(c,1)}`;SFX.life()},
  chai(){if(!G||G.phase!=='ask'||paused)return;const c=G.cur;if(!c.p.life.chai)return;c.p.life.chai=false;c.chai=true;c.left+=10;$('#bChai').disabled=true;toast('Chai break: +10 seconds');SFX.life()},
- peek(){if(!G||G.phase!=='ask')return;const s=$('#sGame');if(s.classList.contains('peek')){s.classList.remove('peek');peekT=0}else{s.classList.add('peek');peekT=3.5}},
  next(){nextStep()},pause(){pause()},resume(){resume()},
  restart(b){if(!armed(b,'Tap again to restart'))return;resume();restartGame()},
  quit(b){if(!armed(b,'Tap again to quit'))return;resume();const m=G&&G.cfg.mode;G=null;if(m==='story'||m==='exam')openStory();else openModes()},
@@ -3074,7 +3071,7 @@ const ACT={
  avset(b){editAv[b.dataset.k]=+b.dataset.v;editAv=cleanAv(editAv);renderCreator()},avRandom(){editAv=cleanAv(randAv());renderCreator()},
  avSave(){saveCreator()},avCancel(){if(afterCreate==='profile'&&prof()){renderProfile();show('sProfile')}else goTitle()},
  resetProg(b){if(!armed(b,'Tap again: wipes story, exam and stats'))return;const p=prof();p.story=freshStory();p.exam={best:0,passed:false,date:''};p.stats={games:0,ans:0,cor:0,best:0,hi:0};saveProfs();renderProfile();toast('Progress reset. Fresh start!')},
- delProf(b){if(!armed(b,'Tap again to delete'))return;const p=prof();PROFS=PROFS.filter(x=>x!==p);S.mp.slots.forEach(s=>{if(s.pid===p.id)s.pid=''});saveSettings();activeId=PROFS[0]?PROFS[0].id:'';saveProfs();toast(`${p.name} deleted`);if(PROFS.length){renderProfiles();show('sProfiles')}else goTitle()},
+ delProf(b){if(!armed(b,'Tap again to delete'))return;const p=prof(),his=scoresOf(p,p.name);store.set('scores',store.get('scores',[]).filter(h=>!his(h)));PROFS=PROFS.filter(x=>x!==p);S.mp.slots.forEach(s=>{if(s.pid===p.id)s.pid=''});saveSettings();activeId=PROFS[0]?PROFS[0].id:'';saveProfs();CLOUD.push(0);CLOUD.story(0);toast(`${p.name} deleted`);if(PROFS.length){renderProfiles();show('sProfiles')}else goTitle()},
  certView(){const p=prof();if(p&&p.exam.passed){renderCert(p,p.exam.best,p.exam.date||today());show('sCert')}},
  toProfile(){G=null;ACT.profile()}};
 function restartGame(){if(!G)return;const c=G.cfg;if(c.mode==='exam'){startExam();return}if(c.mode==='story'){playLevel(c.level);return}if(c.preset)startGame(c);else startGame(Object.assign({},c,{rounds:c.rounds.slice()}))}
@@ -3210,8 +3207,7 @@ function pause(){if(!G||screen!=='sGame'||paused)return;paused=true;$('#pause').
 function resume(){paused=false;$('#pause').hidden=true}
 function armed(b,label){if(b.dataset.armed)return true;b.dataset.armed='1';b.textContent=label;return false}
 let backTo='sTitle';
-document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(screen==='sGame'&&$('#sGame').classList.contains('peek')&&(!b||b.dataset.a!=='peek')){$('#sGame').classList.remove('peek');peekT=0;if(!b)return}
- if(e.target.closest('#globeCv')){if(!$('#gDesc').hidden)enterPakistan();else globeT0=T-4.4;return}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'); if(e.target.closest('#globeCv')){if(!$('#gDesc').hidden)enterPakistan();else globeT0=T-4.4;return}
  if(!b||b.disabled)return;ac();if(b.dataset.a!=='sound'&&b.dataset.a!=='ans')SFX.click();const f=ACT[b.dataset.a];if(f)f(b)});
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-slot]');if(!s)return;readSlots();S.mp.slots[+s.dataset.slot].pid=s.value;saveSettings();renderSetup()});
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!$('#review').hidden){if(k==='escape'){e.preventDefault();$('#review').hidden=true}return}
@@ -3223,7 +3219,7 @@ document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!$('#revi
   if(k==='escape'||k==='p'){e.preventDefault();pause();return}
   if(G&&G.phase==='ask'){const i='1234'.indexOf(k)>=0?'1234'.indexOf(k):'abcd'.indexOf(k);
    if(i>=0){const b=document.querySelectorAll('.ans')[i];if(!b.disabled){ac();answer(i)}return}
-   if(k==='f'){ACT.fifty();return}if(k==='c'){ACT.chai();return}if(k==='l'||k==='h'){ACT.peek();return}}
+   if(k==='f'){ACT.fifty();return}if(k==='c'){ACT.chai();return}}
   else if(G&&G.phase==='reveal'&&(k==='enter'||k===' '||k==='n')){e.preventDefault();ac();SFX.click();nextStep()}
  }else if(screen==='sRound'&&(k==='enter'||k===' ')){e.preventDefault();SFX.click();ACT.go()}
  else if(screen==='sRoundEnd'&&(k==='enter'||k===' ')){e.preventDefault();SFX.click();roundNext()}
@@ -3244,8 +3240,7 @@ function updateGame(dt,now){
  if(!window.__QZ.noTour&&MENUS.includes(screen)&&T-tourT>12&&!still.matches){tourT=T;tourI=(tourI+1)%ORDER.length;setScene(ORDER[tourI]);$('#tourName').textContent=SC[ORDER[tourI]].name}
  if(screen==='sStory'){const moving=mapDrag||mapAnim||mapWalk||Math.abs(MV.tx-MV.x)*MV.z>.4||Math.abs(MV.ty-MV.y)*MV.z>.4||Math.abs(Math.log(MV.tz/MV.z))>.004;mapMoving=!!moving;if(now-mapAt>=(moving?6:110)){mapDt=Math.min(.1,(now-mapAt)/1000);mapAt=now;drawMap()}}
  else if(screen==='sGlobe'||screen==='sMoon'){const settled=screen==='sMoon'&&T-moonT0>2.6&&!moonLeave;if(now-skyAt>=(settled?80:FB.lvl?48:30)){skyAt=now;if(screen==='sGlobe')drawGlobe();else{if(!GLB)GLB=buildWorld();drawMoon()}}}
- if(peekT>0){peekT-=dt;if(peekT<=0){peekT=0;$('#sGame').classList.remove('peek')}}
- const ask=!!G&&G.phase==='ask'&&screen==='sGame';setCalm(ask&&!peekT);
+ const ask=!!G&&G.phase==='ask'&&screen==='sGame';setCalm(ask);
  if(!ask||paused)return;const c=G.cur;c.left-=dt;
  const frac=Math.max(0,Math.min(1,c.left/c.t)),zone=frac>.5?0:frac>.25?1:2;$('#tbar').style.transform=`scaleX(${frac.toFixed(3)})`;if(zone!==c.zone){c.zone=zone;$('#tbar').style.background=['var(--p1)','var(--gold)','var(--red)'][zone]}
  const sec=Math.ceil(Math.max(0,c.left));if(sec!==c.sec){c.sec=sec;$('#tnum').textContent=sec}if(sec<=5&&sec>0&&sec<c.lastTick){c.lastTick=sec;SFX.tick()}
@@ -3272,7 +3267,7 @@ const CLOUD=(()=>{
  const API='https://hesdrlraxlznwmsxrrma.supabase.co',KEY='sb_publishable_qKdsEvT-udalGXR6VMhVCA_dysQF3uC',
   LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js',
   KEYS=['profiles','active','scores','settings2','seen'];
- let sb=null,user=null,state='idle',ready=null,failAt=0,pushT=0,storyT=0;
+ let sb=null,user=null,state='idle',ready=null,failAt=0,pushT=0,storyT=0,pulled=false,sent='',sending=Promise.resolve();
  const canTry=()=>/^https?:$/.test(location.protocol)&&navigator.onLine!==false&&Date.now()-failAt>60000;
  function loadLib(){return new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();
   const sc=document.createElement('script');sc.src=LIB;sc.async=true;sc.onload=res;sc.onerror=()=>rej(new Error('library'));document.head.appendChild(sc);setTimeout(()=>rej(new Error('timeout')),12000)})}
@@ -3287,16 +3282,18 @@ const CLOUD=(()=>{
   return ready}
  function snap(){const o={v:1};KEYS.forEach(k=>o[k]=store.get(k,null));return o}
  async function pull(){const {data,error}=await sb.from('saves').select('data').maybeSingle();if(error)return;
-  const d=data&&data.data,local=store.get('profiles',[]);
-  if(d&&Array.isArray(d.profiles)&&d.profiles.length&&!(Array.isArray(local)&&local.length)){
+  const d=data&&data.data,local=store.get('profiles',null);
+  if(d&&Array.isArray(d.profiles)&&d.profiles.length&&!Array.isArray(local)){
    KEYS.forEach(k=>{if(d[k]!=null)store.set(k,d[k])});const back=store.get('profiles',[]);if(Array.isArray(back)&&back.length){location.reload();return}}
-  push(800)}
+  pulled=true;push(800)}
  function push(ms){if(state!=='on')return;clearTimeout(pushT);pushT=setTimeout(()=>{sb.from('saves').upsert({user_id:user.id,data:snap(),updated_at:new Date().toISOString()}).then(()=>{},()=>{})},ms==null?4000:ms)}
- async function sendStory(){storyT=0;for(const p of PROFS){const lv=passedLv(p);if(!lv&&!p.exam.best)continue;
-   try{await sb.rpc('set_story_progress',{p_player:p.name,p_levels:lv,p_stars:Math.min(starTotal(p),lv*3),p_exam_best:p.exam.best||null})}catch(e){}}}
+ // an empty list is only believed once the backup has been read, so a cleared browser can't wipe the board
+ function sendStory(){storyT=0;return sending=sending.then(async()=>{if(!PROFS.length&&!pulled)return;
+  const list=PROFS.map(p=>{const lv=passedLv(p);return{player:p.name,levels:lv,stars:Math.min(starTotal(p),lv*3),exam_best:p.exam.best||null}}).filter(x=>x.levels||x.exam_best),k=JSON.stringify(list);if(k===sent)return;
+  try{const r=await sb.rpc('sync_story_progress',{p_players:list});if(!r.error)sent=k}catch(e){}})}
  function story(ms){if(state!=='on')return;clearTimeout(storyT);storyT=setTimeout(sendStory,ms==null?5000:ms)}
- async function board(){const ok=await init();if(!ok)return{off:true};if(storyT){clearTimeout(storyT);await sendStory()}
-  try{const r=await sb.rpc('get_story_leaderboard',{p_limit:50});return r.error?{off:true}:{rows:(r.data||[]).filter(x=>x&&!NAMES.bad(x.player))}}catch(e){return{off:true}}}
+ async function board(){const ok=await init();if(!ok)return{off:true};if(storyT){clearTimeout(storyT);sendStory()}await sending;
+  try{const r=await sb.rpc('get_story_leaderboard',{p_limit:50});return r.error?{off:true}:{rows:(r.data||[]).filter(x=>x&&!NAMES.bad(x.player)&&!(x.mine&&!PROFS.some(p=>p.name===x.player)))}}catch(e){return{off:true}}}
  return{init,push,story,board,get on(){return state==='on'},get state(){return state}}})();
 
 const BV={tab:'online'};let bSeq=0;

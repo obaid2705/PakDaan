@@ -47,5 +47,5 @@ Everything is optional: without a connection the game plays normally. Scores fro
 
 - Players are signed in anonymously per device. No email or password is asked for.
 - Only the public publishable key is in `index.html`. Access is enforced by row-level security in the database:
-  each device can read and write only its own save, and the Story board can only be written through the `set_story_progress` function, which refuses impossible totals and ignores offensive names.
+  each device can read and write only its own save, and the Story board can only be written through the `sync_story_progress` function, which refuses impossible totals, ignores offensive names, and removes players who were deleted or renamed on that device.
 - The schema lives in `supabase/migrations/`.
