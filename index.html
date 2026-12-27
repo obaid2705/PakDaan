@@ -181,7 +181,7 @@ body{font:22px/1.3 'Jersey 10',ui-monospace,monospace;font-variant-ligatures:non
 .pass{background:#efe6cf;border:4px solid var(--edge);box-shadow:inset -6px -6px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.5);padding:16px;color:#3b3324}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px 10px;justify-items:center}
 .pcell{display:grid;justify-items:center;gap:8px;font-size:18px;line-height:1.05;text-align:center;color:#3b3324}
-.pcell small{font-size:16px;color:#5e5442}
+.pcell small{font-size:16px;color:#5e5442;white-space:nowrap}
 .stamp{width:104px;height:104px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font-size:16px;line-height:1;text-transform:uppercase;border:3px solid var(--sk);outline:2px solid var(--sk);outline-offset:2px;color:var(--sk);transform:rotate(var(--tilt));padding:6px}
 .stamp.round{border-radius:50%}.stamp.sq{border-radius:10px}
 .stamp.gold{background:#f6d77a}
@@ -189,6 +189,7 @@ body{font:22px/1.3 'Jersey 10',ui-monospace,monospace;font-variant-ligatures:non
 .stamp img{width:48px;height:42px;image-rendering:pixelated}
 .stamp.big{width:128px;height:128px;font-size:19px}.stamp.big img{width:64px;height:56px}
 #leStamp{display:grid;justify-items:center;gap:10px;width:100%;box-sizing:border-box}
+@media (max-height:560px){#leStamp{grid-template-columns:auto auto;align-items:center;justify-content:center;column-gap:22px;padding:10px 14px}#leStamp>.px{grid-column:1/3}#leStamp .stamp.big{width:96px;height:96px;font-size:16px}#leStamp .stamp.big img{width:48px;height:42px}}
 .mcard.locked{filter:grayscale(.9) brightness(.8)}
 .mcard:hover{filter:brightness(1.18)}.mcard.locked:hover{filter:grayscale(.9) brightness(.9)}
 .mcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -2516,7 +2517,7 @@ function stampCount(p){let n=0,g=0;STAMPS.forEach(s=>{const st=stampState(p,s);i
 let ppBack='sProfile';
 function openPassport(){const p=prof();if(!p)return;const c=stampCount(p);
  $('#ppTitle').textContent=`${p.name}'s passport`;$('#ppCount').textContent=`${c.n} of ${STAMPS.length} stamps`+(c.g?` · ${c.g} gold`:'');
- $('#ppGrid').innerHTML=STAMPS.map((s,i)=>`<div class="pcell">${stampHTML(s,i,stampState(p,s))}<span>${esc(s.n)}<br><small>${s.from===s.to?`Level ${s.to}`:`Levels ${s.from} to ${s.to}`}</small></span></div>`).join('');
+ $('#ppGrid').innerHTML=STAMPS.map((s,i)=>`<div class="pcell">${stampHTML(s,i,stampState(p,s))}<span>${esc(s.n)}<br><small>${s.from===s.to?`Level ${s.to}`:`Levels ${s.from}–${s.to}`}</small></span></div>`).join('');
  show('sPassport')}
 
 /* ---- exam ---- */
