@@ -177,6 +177,18 @@ body{font:22px/1.3 'Jersey 10',ui-monospace,monospace;font-variant-ligatures:non
 .mcard.story{background:#14402a}
 .mcard.exam{background:#3a2a5a}
 .mcard.daily{background:#4a3410}
+/* passport stamps */
+.pass{background:#efe6cf;border:4px solid var(--edge);box-shadow:inset -6px -6px 0 rgba(0,0,0,.12),inset 6px 6px 0 rgba(255,255,255,.5);padding:16px;color:#3b3324}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:18px 10px;justify-items:center}
+.pcell{display:grid;justify-items:center;gap:8px;font-size:18px;line-height:1.05;text-align:center;color:#3b3324}
+.pcell small{font-size:16px;color:#5e5442}
+.stamp{width:104px;height:104px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;font-size:16px;line-height:1;text-transform:uppercase;border:3px solid var(--sk);outline:2px solid var(--sk);outline-offset:2px;color:var(--sk);transform:rotate(var(--tilt));padding:6px}
+.stamp.round{border-radius:50%}.stamp.sq{border-radius:10px}
+.stamp.gold{background:#f6d77a}
+.stamp.todo{border:3px dashed #a89d84;outline:0;color:#5e5442;transform:none;text-transform:none}
+.stamp img{width:48px;height:42px;image-rendering:pixelated}
+.stamp.big{width:128px;height:128px;font-size:19px}.stamp.big img{width:64px;height:56px}
+#leStamp{display:grid;justify-items:center;gap:10px;width:100%;box-sizing:border-box}
 .mcard.locked{filter:grayscale(.9) brightness(.8)}
 .mcard:hover{filter:brightness(1.18)}.mcard.locked:hover{filter:grayscale(.9) brightness(.9)}
 .mcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -660,6 +672,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
     <div class="actions">
       <button class="btn" data-a="menu">Back</button>
       <button class="btn" data-a="editProf">Edit</button>
+      <button class="btn" data-a="passport">Passport</button>
       <button class="btn" data-a="profiles">Players</button>
       <button class="btn gold" data-a="certView" id="bCertView" hidden>Certificate</button>
     </div>
@@ -797,6 +810,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
     <div class="stars" id="leStars"></div>
     <p id="leInfo"></p>
     <p class="gold" id="leNext"></p>
+    <div class="pass" id="leStamp" hidden></div>
     <div class="actions" style="width:100%">
       <button class="btn" data-a="toMap">Map</button>
       <button class="btn" data-a="retry" id="bRetry">Retry level</button>
@@ -818,6 +832,15 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
       <button class="btn" data-a="shareDaily">Share</button>
       <button class="btn big green" data-a="dailyStory">Story mode</button>
     </div>
+  </div>
+</section>
+
+<section class="screen" id="sPassport" hidden>
+  <div class="panel sheet pinned">
+    <h2 class="px" id="ppTitle">Passport</h2>
+    <p class="hint">Your first level earns a stamp, then each place on the map gives one when you clear its last level. Get three stars on every level of a place to turn its stamp gold.</p>
+    <div class="pass"><p style="margin:0 0 14px;font-size:22px"><b id="ppCount"></b></p><div class="pgrid" id="ppGrid"></div></div>
+    <div class="actions"><button class="btn" data-a="ppBack">Back</button></div>
   </div>
 </section>
 
@@ -2439,11 +2462,13 @@ function finish(){G.phase='done';recordStats();const ps=G.ps.slice().sort((a,b)=
 /* ---- story levels ---- */
 function playLevel(n){const p=prof();if(!p)return;if(n>p.story.lv){toast('Clear the earlier levels first');return}const L=LV[n];
  startGame({mode:'story',level:n,players:[{name:p.name,pid:p.id,av:p.av}],rounds:['story'],per:5,t:L.t,pen:0,preset:L.qs.map(id=>QMAP[id])})}
-function levelEnd(){G.phase='done';recordStats();const p=G.ps[0],L=LV[G.cfg.level],pr=profById(p.pid),c=p.correct,need=L.boss?4:3,pass=c>=need,stars=pass?(c>=5?3:c>=4?2:1):0;let unlocked='';
+function levelEnd(){G.phase='done';recordStats();const p=G.ps[0],L=LV[G.cfg.level],pr=profById(p.pid),c=p.correct,need=L.boss?4:3,pass=c>=need,stars=pass?(c>=5?3:c>=4?2:1):0;let unlocked='';const stB=pr?STAMPS.map(x=>stampState(pr,x)):null;
  if(pr){const s=pr.story,k=String(L.n);s.stars[k]=Math.max(s.stars[k]||0,stars);s.best[k]=Math.max(s.best[k]||0,p.score);
   if(pass&&L.n===s.lv){s.lv=L.n+1;pendingWalk={from:L.n,to:L.n+1};const ch=CH[L.ch];if(L.n===ch.to&&L.ch+1<CH.length){s.anim=L.ch+1;unlocked=CH[L.ch+1].n}}saveProfs()}
  G.leUnlocked=unlocked;G.lePass=pass;
- G.leShare=pass?`I cleared level ${L.n} of 100 in Pakdaan (${STOPS[L.st].n}) with ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}. How far across Pakistan can you get?`:'';$('#bShareLevel').hidden=!pass;if(pr)CLOUD.level(pr,L.n,c);
+ let ns=-1;if(pr)STAMPS.forEach((x,i)=>{if(ns<0&&stB[i]!==stampState(pr,x))ns=i});const nsEl=$('#leStamp');
+ if(ns>=0){const x=STAMPS[ns],gold=stampState(pr,x)==='gold';nsEl.innerHTML=`<span class="px" style="font-size:11px">${gold?'GOLD STAMP':'NEW STAMP'}</span>${stampHTML(x,ns,gold?'gold':'got',true)}<button class="btn" data-a="passport">Open passport</button>`;nsEl.hidden=false}else nsEl.hidden=true;
+ G.leShare=!pass?'':ns>0?`I earned the ${stampState(pr,STAMPS[ns])==='gold'?'gold ':''}${STAMPS[ns].n} stamp in Pakdaan, ${L.n} levels into the journey across Pakistan. How far can you get?`:`I cleared level ${L.n} of 100 in Pakdaan (${STOPS[L.st].n}) with ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}. How far across Pakistan can you get?`;$('#bShareLevel').hidden=!pass;if(pr)CLOUD.level(pr,L.n,c);
  $('#leNum').textContent=`Level ${L.n} of 100 · ${STOPS[L.st].n}`;$('#leTitle').textContent=pass?(stars===3?'Perfect!':'Level cleared!'):'Not this time';
  $('#leStars').innerHTML=[0,1,2].map(i=>`<span class="star${i<stars?' on':''}" style="animation-delay:${(.15+i*.25).toFixed(2)}s">★</span>`).join('');$('#leStars').hidden=false;
  $('#leInfo').textContent=`${c} of 5 correct · ${p.score.toLocaleString()} points`+(pr&&pr.story.best[String(L.n)]>p.score?` · best ${pr.story.best[String(L.n)].toLocaleString()}`:'');
@@ -2475,6 +2500,25 @@ function dailyEnd(){G.phase='done';recordStats();const p=G.ps[0],pr=profById(p.p
 {const _rm=renderModes;renderModes=function(){_rm();const p=prof(),el=$('#mDaily');if(!el)return;const d=p&&p.daily,k=PKDAY();
  el.textContent=!d?'':d.day===k?(d.score==null?'Played today':`Today: ${d.score}/5`)+(d.streak>1?` · ${d.streak}-day streak`:''):dailyStreak(p)?`${dailyStreak(p)}-day streak: play today to keep it`:'New questions today'}}
 
+/* ---- passport: a stamp for level 1, then one per place on the map ---- */
+const STAMP_PX={"arrival":[[5,1,4],[3,2,5],[2,3,4],[2,4,3],[12,4,1],[1,5,3],[11,5,3],[1,6,3],[10,6,5],[1,7,3],[11,7,3],[1,8,3],[11,8,1],[13,8,1],[2,9,3],[2,10,4],[3,11,5],[5,12,4]],"pk":[[7,0,2],[6,1,4],[3,2,2],[6,2,4],[11,2,2],[2,3,4],[7,3,2],[10,3,4],[2,4,5],[9,4,5],[3,5,3],[7,5,2],[10,5,3],[6,6,4],[3,7,3],[7,7,2],[10,7,3],[2,8,5],[9,8,5],[2,9,4],[7,9,2],[10,9,4],[3,10,2],[6,10,4],[11,10,2],[6,11,4],[7,12,2],[7,13,2]],"khi":[[7,0,2],[6,1,4],[4,2,8],[3,3,10],[3,4,10],[2,5,12],[2,6,12],[2,7,12],[1,8,14],[1,9,2],[5,9,2],[9,9,2],[13,9,2],[1,10,2],[5,10,2],[9,10,2],[13,10,2],[1,11,2],[5,11,2],[9,11,2],[13,11,2],[0,12,16],[0,13,16]],"sin":[[7,1,2],[6,2,4],[5,3,6],[4,4,8],[4,5,8],[3,6,10],[2,7,12],[2,8,2],[5,8,2],[8,8,2],[11,8,2],[1,9,14],[1,10,1],[4,10,1],[7,10,1],[10,10,1],[13,10,1],[0,11,16],[0,12,1],[2,12,1],[4,12,1],[6,12,1],[8,12,1],[10,12,1],[12,12,1],[14,12,1],[0,13,16]],"qta":[[11,2,1],[10,3,3],[4,4,1],[9,4,5],[3,5,3],[8,5,7],[2,6,5],[8,6,8],[1,7,15],[0,8,16],[0,9,5],[7,9,5],[14,9,2],[0,10,3],[9,10,3],[0,11,2],[11,11,2]],"mak":[[5,0,2],[4,1,4],[4,2,3],[5,3,2],[4,4,4],[3,5,6],[3,6,6],[11,6,2],[2,7,8],[11,7,3],[2,8,9],[12,8,2],[1,9,12],[1,11,2],[5,11,2],[9,11,2],[13,11,2],[0,12,1],[3,12,2],[7,12,2],[11,12,2],[15,12,1]],"mul":[[7,0,2],[6,1,4],[5,2,6],[5,3,6],[4,4,8],[3,5,10],[3,6,1],[5,6,1],[7,6,2],[10,6,1],[12,6,1],[3,7,10],[2,8,12],[2,9,1],[4,9,2],[7,9,2],[10,9,2],[13,9,1],[2,10,12],[1,11,14],[1,12,1],[4,12,2],[10,12,2],[14,12,1],[0,13,16]],"pun":[[3,0,1],[7,0,1],[11,0,1],[2,1,3],[6,1,3],[10,1,3],[2,2,3],[6,2,3],[10,2,3],[3,3,1],[7,3,1],[11,3,1],[3,4,1],[7,4,1],[10,4,1],[4,5,1],[7,5,1],[9,5,1],[5,6,1],[7,6,2],[4,7,8],[6,8,3],[5,9,1],[7,9,1],[9,9,1],[4,10,1],[7,10,1],[10,10,1],[3,11,1],[7,11,1],[11,11,1],[2,12,1],[7,12,1],[12,12,1]],"lhr":[[7,0,2],[7,1,2],[6,2,4],[7,3,2],[6,4,4],[7,5,2],[6,6,4],[6,7,4],[5,8,6],[5,9,6],[4,10,8],[3,11,10],[1,12,14],[0,13,16]],"isb":[[1,0,1],[14,0,1],[1,1,1],[14,1,1],[1,2,1],[7,2,2],[14,2,1],[1,3,1],[6,3,4],[14,3,1],[1,4,1],[5,4,6],[14,4,1],[1,5,1],[4,5,8],[14,5,1],[1,6,1],[3,6,10],[14,6,1],[1,7,14],[1,8,14],[1,9,1],[3,9,10],[14,9,1],[1,10,1],[3,10,10],[14,10,1],[1,11,1],[3,11,10],[14,11,1],[0,12,16]],"pew":[[0,1,1],[2,1,1],[4,1,1],[11,1,1],[13,1,1],[15,1,1],[0,2,5],[11,2,5],[0,3,5],[6,3,1],[8,3,1],[10,3,6],[0,4,16],[0,5,16],[0,6,4],[12,6,4],[0,7,3],[6,7,4],[13,7,3],[0,8,3],[5,8,6],[13,8,3],[0,9,3],[5,9,2],[9,9,2],[13,9,3],[0,10,3],[5,10,2],[9,10,2],[13,10,3],[0,11,3],[5,11,2],[9,11,2],[13,11,3],[0,12,16]],"kag":[[5,1,1],[4,2,3],[11,2,1],[3,3,5],[10,3,3],[2,4,7],[10,4,4],[1,5,2],[4,5,10],[0,6,5],[6,6,9],[0,7,16],[1,9,2],[5,9,4],[11,9,2],[5,10,2],[9,10,4],[2,11,4],[8,11,2]],"swt":[[3,0,1],[11,0,1],[2,1,3],[10,1,3],[1,2,5],[9,2,5],[2,3,3],[10,3,3],[1,4,5],[9,4,5],[0,5,7],[8,5,7],[2,6,3],[10,6,3],[1,7,5],[9,7,5],[0,8,7],[8,8,7],[3,9,1],[11,9,1],[3,10,1],[6,10,3],[11,10,1],[4,11,5],[2,12,5]],"ajk":[[7,0,1],[6,1,3],[3,2,1],[6,2,3],[11,2,1],[3,3,2],[6,3,3],[10,3,2],[0,4,1],[3,4,9],[14,4,1],[0,5,2],[3,5,9],[13,5,2],[1,6,13],[2,7,11],[0,8,7],[8,8,7],[1,9,6],[8,9,6],[3,10,4],[8,10,4],[7,11,1],[7,12,1],[7,13,1]],"ska":[[7,1,1],[6,2,3],[6,3,4],[5,4,6],[4,5,2],[7,5,4],[4,6,1],[8,6,4],[3,7,2],[9,7,4],[2,8,3],[10,8,4],[2,9,4],[11,9,4],[1,10,6],[10,10,6],[0,11,16]],"hun":[[10,0,3],[10,1,3],[3,2,6],[10,2,3],[3,3,1],[5,3,2],[8,3,1],[10,3,3],[2,4,10],[2,5,1],[4,5,2],[7,5,2],[10,5,2],[2,6,10],[1,7,12],[1,8,1],[3,8,2],[6,8,2],[9,8,2],[12,8,1],[1,9,12],[0,10,16],[0,11,1],[2,11,2],[5,11,2],[8,11,2],[11,11,2],[14,11,2],[0,12,16]],"gil":[[0,0,1],[15,0,1],[0,1,2],[14,1,2],[0,2,1],[2,2,1],[13,2,1],[15,2,1],[0,3,1],[3,3,2],[11,3,2],[15,3,1],[0,4,1],[5,4,6],[15,4,1],[0,5,1],[2,5,1],[4,5,1],[6,5,1],[9,5,1],[11,5,1],[13,5,1],[15,5,1],[0,6,16],[0,7,1],[15,7,1],[0,8,1],[15,8,1],[0,9,1],[15,9,1],[1,10,2],[5,10,2],[9,10,2],[13,10,2],[0,11,1],[3,11,2],[7,11,2],[11,11,2],[15,11,1]]};
+const STAMP_INK=['#1f7a4a','#b3261e','#6a3fa0','#1d4f91','#8a4b12','#0e6e74'],STAMP_TILT=[-6,4,-3,7,-5,3,-8,5,-2,6,-4,8,-7,2,-5,4,-3];
+const STAMP_NAME={mul:'Multan',isb:'Islamabad',kag:'Kaghan',ska:'Skardu',sin:'Interior Sindh',mak:'Makran Coast',pun:'Punjab Heartland'};
+const STAMPS=[{k:'arrival',n:'Welcome',from:1,to:1,ch:0}].concat(...CH.map(c=>c.stops.map(st=>({k:st.k,n:STAMP_NAME[st.k]||st.n,from:st.from,to:st.to,ch:c.i}))));
+const stampIcoCache=new Map();
+function stampIco(k,col){const id=k+col;if(!stampIcoCache.has(id)){const c=mk(16,14),x=c.getContext('2d');x.fillStyle=col;for(const[a,b,w]of STAMP_PX[k]||[])x.fillRect(a,b,w,1);stampIcoCache.set(id,c.toDataURL())}return stampIcoCache.get(id)}
+function stampState(p,s){if(passedLv(p)<s.to)return'todo';for(let n=s.from;n<=s.to;n++)if((Number(p.story.stars[String(n)])||0)<3)return'got';return'gold'}
+function stampHTML(s,i,state,big){const sh=(i%2?' sq':' round')+(big?' big':'');
+ if(state==='todo')return`<div class="stamp todo${sh}"><span class="px" style="font-size:14px;color:#a89d84">?</span><span>Clear level ${s.to}</span></div>`;
+ const ink=state==='gold'?'#9a6b00':STAMP_INK[s.ch];
+ return`<div class="stamp${sh}${state==='gold'?' gold':''}" style="--sk:${ink};--tilt:${STAMP_TILT[i%STAMP_TILT.length]}deg"><img src="${stampIco(s.k,ink)}" alt=""><span>${esc(s.n)}</span></div>`}
+function stampCount(p){let n=0,g=0;STAMPS.forEach(s=>{const st=stampState(p,s);if(st!=='todo')n++;if(st==='gold')g++});return{n,g}}
+let ppBack='sProfile';
+function openPassport(){const p=prof();if(!p)return;const c=stampCount(p);
+ $('#ppTitle').textContent=`${p.name}'s passport`;$('#ppCount').textContent=`${c.n} of ${STAMPS.length} stamps`+(c.g?` · ${c.g} gold`:'');
+ $('#ppGrid').innerHTML=STAMPS.map((s,i)=>`<div class="pcell">${stampHTML(s,i,stampState(p,s))}<span>${esc(s.n)}<br><small>${s.from===s.to?`Level ${s.to}`:`Levels ${s.from} to ${s.to}`}</small></span></div>`).join('');
+ show('sPassport')}
+
 /* ---- exam ---- */
 const EXAM_Q=[6,8,6,13,9,8];
 function examUnlocked(p){return p&&p.story.lv>100}
@@ -2483,7 +2527,7 @@ function startExam(){const p=prof();if(!examUnlocked(p)){toast('Finish all 100 s
   for(let k=0;k<EXAM_Q[ci]&&bag.length;k++){let tot=bag.reduce((s,q)=>s+w(q),0),r=Math.random()*tot,i=0;for(;i<bag.length-1;i++){r-=w(bag[i]);if(r<=0)break}out.push(bag.splice(i,1)[0])}});
  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
  startGame({mode:'exam',players:[{name:p.name,pid:p.id,av:p.av}],rounds:['exam'],per:50,t:20,pen:0,preset:out})}
-function examEnd(){G.phase='done';recordStats();const p=G.ps[0],pr=profById(p.pid),c=p.correct,pct=Math.round(c/50*100),pass=c>=35,date=today();$('#bShareLevel').hidden=true;if(pr)CLOUD.exam(pr,c);
+function examEnd(){G.phase='done';recordStats();const p=G.ps[0],pr=profById(p.pid),c=p.correct,pct=Math.round(c/50*100),pass=c>=35,date=today();$('#bShareLevel').hidden=true;$('#leStamp').hidden=true;if(pr)CLOUD.exam(pr,c);
  if(pr){const e=pr.exam;if(pass&&c>=e.best)e.date=date;e.best=Math.max(e.best,c);if(pass)e.passed=true;saveProfs()}
  if(pass){const b=pr?pr.exam.best:c;renderCert(pr||{name:p.name},b,pr?pr.exam.date:date,c<b?`You got ${c}/50 this time. Your certificate keeps your best, ${b}/50.`:'');setScene('pakistan');show('sCert');SFX.win();return}
  G.leUnlocked='';G.lePass=false;$('#leNum').textContent='The Pakistan Exam';$('#leTitle').textContent='Not certified yet';$('#leStars').hidden=true;
@@ -3058,7 +3102,7 @@ function renderProfiles(){$('#profList').innerHTML=PROFS.map(p=>`<div class="pro
  $('#bNewProf').disabled=PROFS.length>=6;$('#bNewProf').textContent=PROFS.length>=6?'6 players max':'New player'}
 function renderProfile(){const p=prof();if(!p){goTitle();return}const kn=know(p),st=p.stats;
  $('#pfAv').src=avURL(p.av);$('#pfName').textContent=p.name;$('#pfKnow').textContent=`${kn}%`;$('#pfBar').style.width=kn+'%';$('#pfRank').textContent=kRank(kn);
- $('#pfStats').innerHTML=[['Story levels passed',`${passedLv(p)} / 100`],['Stars collected',`★ ${starTotal(p)} / 300`],['Games played',st.games],['Questions answered',st.ans],['Accuracy',st.ans?Math.round(st.cor/st.ans*100)+'%':'–'],['Best streak',st.best],['Best game score',st.hi.toLocaleString()],['Pakistan Exam',p.exam.passed?`Passed · ${p.exam.best}/50`:examUnlocked(p)?(p.exam.best?`Best ${p.exam.best}/50`:'Not taken'):'Locked']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
+ $('#pfStats').innerHTML=[['Story levels passed',`${passedLv(p)} / 100`],['Stars collected',`★ ${starTotal(p)} / 300`],['Passport stamps',(c=>`${c.n} / ${STAMPS.length}`+(c.g?` · ${c.g} gold`:''))(stampCount(p))],['Games played',st.games],['Questions answered',st.ans],['Accuracy',st.ans?Math.round(st.cor/st.ans*100)+'%':'–'],['Best streak',st.best],['Best game score',st.hi.toLocaleString()],['Pakistan Exam',p.exam.passed?`Passed · ${p.exam.best}/50`:examUnlocked(p)?(p.exam.best?`Best ${p.exam.best}/50`:'Not taken'):'Locked']].map(r=>`<tr><td>${r[0]}</td><td class="n">${r[1]}</td></tr>`).join('');
  $('#pfRegions').innerHTML=CH.map(c=>{const done=Math.max(0,Math.min(c.to,p.story.lv-1)-c.from+1),tot=c.to-c.from+1,open=c.from<=p.story.lv;return`<div class="reg${open?'':' locked'}" style="--rc:${c.col}"><span>${esc(c.n)}</span><i><b style="width:${Math.round(done/tot*100)}%"></b></i><small>${open?`${done}/${tot}`:'Locked'}</small></div>`}).join('');
  $('#bCertView').hidden=!p.exam.passed;['#bResetProg','#bDelProf'].forEach(s=>{const b=$(s);delete b.dataset.armed});$('#bResetProg').textContent='Reset progress';$('#bDelProf').textContent='Delete player'}
 let editId=null,editAv=null,afterCreate='modes';
@@ -3350,7 +3394,7 @@ const CLOUD=(()=>{
   try{const r=await sb.rpc('get_story_leaderboard',{p_limit:50});return r.error?{off:true}:{rows:(r.data||[]).filter(x=>x&&!NAMES.bad(x.player)&&!(x.mine&&!PROFS.some(p=>p.name===x.player)))}}catch(e){return{off:true}}}
  return{init,push,story,board,level,exam,get on(){return state==='on'},get state(){return state}}})();
 
-Object.assign(ACT,{shareLevel(){if(G&&G.leShare)shareText(G.leShare)},shareDaily(){if(G&&G.dyShare)shareText(G.dyShare)},dailyStory(){G=null;ACT.mode({dataset:{v:'story'}})}});
+Object.assign(ACT,{passport(){ppBack=screen==='sPassport'?ppBack:screen;openPassport()},ppBack(){if(ppBack==='sProfile'){renderProfile();show('sProfile')}else if(ppBack==='sLevelEnd'&&G)show('sLevelEnd');else openModes()},shareLevel(){if(G&&G.leShare)shareText(G.leShare)},shareDaily(){if(G&&G.dyShare)shareText(G.dyShare)},dailyStory(){G=null;ACT.mode({dataset:{v:'story'}})}});
 const BV={tab:'online'};let bSeq=0;
 ACT.board=b=>{BV.tab=b.dataset.v;renderScores()};
 {const _sp=saveProfs;saveProfs=function(){_sp();if(PROFS.length&&CLOUD.state!=='on')CLOUD.init();CLOUD.push();CLOUD.story()}}
@@ -3363,7 +3407,7 @@ async function renderOnline(){const seq=++bSeq,L=$('#scoreList');L.innerHTML='<p
  const r=await CLOUD.board();if(seq!==bSeq||BV.tab!=='online'||screen!=='sScores')return;
  if(r.off){L.innerHTML='<p class="hint">The Story board can\'t be reached right now. Your own progress is safe on this device.</p>';return}
  if(!r.rows.length){L.innerHTML='<p class="hint">Nobody is on the board yet. Pass a story level to be the first.</p>';return}
- L.innerHTML=`<table class="tbl"><thead><tr><th>#</th><th>Name</th><th class="n">Levels</th><th class="n">Stars</th></tr></thead><tbody>${r.rows.map((x,i)=>`<tr${x.mine?' class="me"':''}><td>${i+1}</td><td>${esc(x.player)}${x.mine?' <small>(you)</small>':''}${Number(x.exam_best)>=35?' <span class="badge">Certified</span>':''}</td><td class="n">${Number(x.levels)||0}</td><td class="n">★ ${Number(x.stars)||0}</td></tr>`).join('')}</tbody></table>`}
+ L.innerHTML=`<table class="tbl"><thead><tr><th>#</th><th>Name</th><th class="n">Levels</th><th class="n">Stars</th>${r.rows.some(x=>x.stamps!=null)?'<th class="n">Stamps</th>':''}</tr></thead><tbody>${r.rows.map((x,i)=>`<tr${x.mine?' class="me"':''}><td>${i+1}</td><td>${esc(x.player)}${x.mine?' <small>(you)</small>':''}${Number(x.exam_best)>=35?' <span class="badge">Certified</span>':''}</td><td class="n">${Number(x.levels)||0}</td><td class="n">★ ${Number(x.stars)||0}</td>${r.rows.some(y=>y.stamps!=null)?`<td class="n">${Number(x.stamps)||0}${Number(x.gold)?` <small>· ${Number(x.gold)} gold</small>`:''}</td>`:''}</tr>`).join('')}</tbody></table>`}
 // guests are only signed in once this device has a player (or an earlier sign-in to restore from)
 const cloudWanted=()=>{try{return PROFS.length>0||!!localStorage.getItem('pakdaan.auth')}catch(e){return PROFS.length>0}};
 addEventListener('online',()=>{if(cloudWanted())CLOUD.init()});

@@ -9,6 +9,8 @@
 -- 4. Players who already had progress in their cloud save keep it: it is copied once, now, into private.story_legacy,
 --    and joins the board the first time that device syncs.
 -- 5. set_story_progress(), which the first version of the game used, is removed: it took any numbers it was sent.
+-- 6. The Story board also shows each player's passport stamps: one for level 1, one for each place on the map
+--    once its last level is cleared, and gold when every level of that place has three stars.
 
 -- 1. Pass/fail log
 create table public.level_results (
@@ -234,3 +236,26 @@ from public.level_results
 group by level
 order by level;
 revoke all on private.level_funnel from public, anon, authenticated;
+
+-- 6. Story board with passport stamps (the game's places: level 1, then each stop's first and last level)
+drop function public.get_story_leaderboard(int);
+create function public.get_story_leaderboard(p_limit int default 50)
+returns table (rank bigint, player text, levels int, stars int, exam_best int, mine boolean, stamps int, gold int)
+language sql stable security definer set search_path = '' as $$
+  select rank() over (order by sp.stars desc, sp.levels desc), sp.player, sp.levels, sp.stars, sp.exam_best,
+         sp.user_id = auth.uid(), st.stamps, st.gold
+  from public.story_progress sp
+  cross join lateral (
+    select count(*)::int as stamps,
+           (count(*) filter (where not exists (
+              select 1 from generate_series(pl.f, pl.t) g
+              where coalesce((sp.level_stars->>g::text)::int, 0) < 3)))::int as gold
+    from (values (1,1),(1,12),(13,20),(21,27),(28,34),(35,39),(40,44),(45,48),(49,60),
+                 (61,65),(66,73),(74,77),(78,82),(83,85),(86,90),(91,95),(96,100)) as pl(f, t)
+    where sp.levels >= pl.t
+  ) st
+  order by sp.stars desc, sp.levels desc, sp.updated_at
+  limit least(greatest(p_limit, 1), 100);
+$$;
+revoke execute on function public.get_story_leaderboard(int) from public;
+grant execute on function public.get_story_leaderboard(int) to anon, authenticated;

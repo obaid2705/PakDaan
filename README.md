@@ -8,6 +8,7 @@
 
 - **Story mode:** 100 levels on a map, from Karachi to Gilgit, told as one connected journey. Each level has a short story, and the answers to its quiz are hidden inside it.
 - **Daily 5:** five new questions every day, the same for every player, with a streak for each day in a row. The result can be shared as a row of green and red squares.
+- **Passport:** a stamp for the first story level, then one for each of the 16 places on the map when its last level is cleared. A stamp turns gold when every level of that place has three stars. Stamp counts show on the Story board.
 - **Single player:** quick games with Easy, Medium and Hard difficulty, picked from topics or cities.
 - **Multiplayer:** 2 to 4 players taking turns on one screen.
 - **Pakistan Exam:** 50 questions, unlocked after all 100 levels. Passing it earns a certificate that can be saved as a PDF or an image, or shared.
