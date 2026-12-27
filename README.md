@@ -7,6 +7,7 @@
 ## What's in the game
 
 - **Story mode:** 100 levels on a map, from Karachi to Gilgit, told as one connected journey. Each level has a short story, and the answers to its quiz are hidden inside it.
+- **Daily 5:** five new questions every day, the same for every player, with a streak for each day in a row. The result can be shared as a row of green and red squares.
 - **Single player:** quick games with Easy, Medium and Hard difficulty, picked from topics or cities.
 - **Multiplayer:** 2 to 4 players taking turns on one screen.
 - **Pakistan Exam:** 50 questions, unlocked after all 100 levels. Passing it earns a certificate that can be saved as a PDF or an image, or shared.
@@ -45,7 +46,10 @@ Designed and directed by Obaid. Built with AI assistance (Claude).
 The game talks to a Supabase project for the Story board (levels and stars from Story mode) and a cloud backup of each device's save.
 Everything is optional: without a connection the game plays normally. Scores from quick games stay on the player's own device.
 
-- Players are signed in anonymously per device. No email or password is asked for.
+- Players are signed in anonymously per device, once the device has a player. No email or password is asked for.
 - Only the public publishable key is in `index.html`. Access is enforced by row-level security in the database:
-  each device can read and write only its own save, and the Story board can only be written through the `sync_story_progress` function, which refuses impossible totals, ignores offensive names, and removes players who were deleted or renamed on that device.
+  each device can read and write only its own save, and the Story board can only be written through database functions:
+  `record_level` takes each finished story level, works out pass, fail and stars on the server, moves a player on one level at a time (at most 20 levels in 10 minutes) and keeps a pass/fail log for every level;
+  `sync_story_progress` follows the players on a device (at most 9), so deleted players leave the board and renamed players keep their place. Offensive names never reach the board.
+- `private.level_funnel` shows, level by level, how many players tried, passed and failed.
 - The schema lives in `supabase/migrations/`.

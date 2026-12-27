@@ -176,6 +176,7 @@ body{font:22px/1.3 'Jersey 10',ui-monospace,monospace;font-variant-ligatures:non
 .mcard em{font-style:normal;font-size:19px;color:var(--p1)}
 .mcard.story{background:#14402a}
 .mcard.exam{background:#3a2a5a}
+.mcard.daily{background:#4a3410}
 .mcard.locked{filter:grayscale(.9) brightness(.8)}
 .mcard:hover{filter:brightness(1.18)}.mcard.locked:hover{filter:grayscale(.9) brightness(.9)}
 .mcard:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -530,6 +531,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
     <div class="mgrid">
       <button class="mcard" data-a="mode" data-v="single"><span class="px">Single player</span><small>Quick game. Pick a difficulty and what to play.</small></button>
       <button class="mcard story" data-a="mode" data-v="story"><span class="px">Story mode</span><small>100 levels on a map, Karachi to Gilgit.</small><em id="mStory"></em></button>
+      <button class="mcard daily" data-a="mode" data-v="daily"><span class="px">Daily 5</span><small>Five new questions every day, the same for everyone. Keep your streak going.</small><em id="mDaily"></em></button>
       <button class="mcard" data-a="mode" data-v="multi"><span class="px">Multiplayer</span><small>2 to 4 players, pass-and-play on one screen.</small></button>
       <button class="mcard exam" id="mExam" data-a="mode" data-v="exam"><span class="px">Pakistan Exam</span><small id="mExamTxt"></small></button>
     </div>
@@ -799,7 +801,22 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
       <button class="btn" data-a="toMap">Map</button>
       <button class="btn" data-a="retry" id="bRetry">Retry level</button>
       <button class="btn" data-a="scores">Story board</button>
+      <button class="btn" data-a="shareLevel" id="bShareLevel" hidden>Share</button>
       <button class="btn big green" data-a="nextLevel" id="bNextLevel">Next level</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="sDaily" hidden>
+  <div class="panel card">
+    <span class="rn px" id="dyNum">Daily 5</span>
+    <h1 class="px" id="dyTitle">Daily 5</h1>
+    <p class="gold" id="dyStreak"></p>
+    <p id="dyInfo"></p>
+    <div class="actions" style="width:100%">
+      <button class="btn" data-a="toModes">Modes</button>
+      <button class="btn" data-a="shareDaily">Share</button>
+      <button class="btn big green" data-a="dailyStory">Story mode</button>
     </div>
   </div>
 </section>
@@ -835,7 +852,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
 <div class="overlay" id="shareTo" hidden>
   <div class="panel">
     <h2 class="px" style="margin:0;font-size:15px;color:var(--gold)">Share your result</h2>
-    <p class="hint">These apps take text and a link. To show the certificate itself, save the image first and add it to your post.</p>
+    <p class="hint" id="shHint">These apps take text and a link. To show the certificate itself, save the image first and add it to your post.</p>
     <div class="shareto"><a class="btn" id="shWa" target="_blank" rel="noopener">WhatsApp</a><a class="btn" id="shX" target="_blank" rel="noopener">X</a><a class="btn" id="shFb" target="_blank" rel="noopener">Facebook</a><a class="btn" id="shIn" target="_blank" rel="noopener">LinkedIn</a></div>
     <button class="btn" data-a="shareCopy">Copy text and link</button><button class="btn green" data-a="shareClose">Done</button>
   </div>
@@ -2289,7 +2306,7 @@ function normProf(p){const s=Object.assign(freshStory(),p.story||{});s.lv=Math.m
  const st=Object.assign({games:0,ans:0,cor:0,best:0,hi:0},p.stats||{});for(const k in st)st[k]=Number(st[k])||0;
  const ex=Object.assign({best:0,passed:false,date:''},p.exam||{});
  let nm=NAMES.tidy(p.name).slice(0,12)||'Player';if(NAMES.bad(nm))nm='Player';const cn=NAMES.tidy(p.certName).slice(0,32);
- return{id:String(p.id),name:nm,certName:NAMES.bad(cn)?'':cn,av:cleanAv(p.av),stats:st,story:s,exam:{best:Number(ex.best)||0,passed:!!ex.passed,date:String(ex.date||'')}}}
+ return{id:String(p.id),name:nm,certName:NAMES.bad(cn)?'':cn,av:cleanAv(p.av),stats:st,story:s,exam:{best:Number(ex.best)||0,passed:!!ex.passed,date:String(ex.date||'')},daily:normDaily(p.daily)}}
 (function(){const a=store.get('profiles',[]);PROFS=Array.isArray(a)?a.filter(p=>p&&typeof p==='object'&&p.id).slice(0,6).map(normProf):[];if(!PROFS.find(p=>p.id===activeId))activeId=PROFS[0]?PROFS[0].id:'';
  const hs=store.get('scores',[]);if(Array.isArray(hs)&&hs.some(h=>h&&NAMES.bad(h.name)))store.set('scores',hs.map(h=>h&&NAMES.bad(h.name)?Object.assign({},h,{name:'Player'}):h))})();
 function saveProfs(){store.set('profiles',PROFS);store.set('active',activeId)}
@@ -2365,10 +2382,11 @@ function pickQs(cat,n){const W=G.cfg.w||[2,5,3];const reg=cat.startsWith('r_')?c
 function newPlayer(o,i){return{name:o.name,pid:o.pid||'',av:o.av||GUEST_AV,i,score:0,correct:0,answered:0,streak:0,best:0,rPts:0,rCorrect:0,rAns:0,life:{fifty:true,chai:true}}}
 function startGame(cfg){G={cfg,ps:cfg.players.map(newPlayer),rounds:cfg.rounds.slice(),ri:0,qi:0,qs:[],used:new Set(),phase:'intro',cur:null,recorded:false};paused=false;$('#pause').hidden=true;$('#sGame').classList.toggle('many',G.ps.length>2);startRound()}
 function roundInfo(cat){const c=G.cfg;
+ if(c.mode==='daily')return{num:`Daily 5 · ${dayPretty(c.day)}`,title:"Today's questions",blurb:'The same five questions for every Pakdaan player today. You get one go, so make it count.',first:`5 questions, ${c.t} seconds each.`};
  if(c.mode==='story'){const L=LV[c.level],st=STOPS[L.st];return{num:`Level ${L.n} of 100 · ${CH[L.ch].n}`,title:st.n,blurb:st.b,first:`5 questions, ${L.t} seconds each. ${L.boss?'Boss level: get 4 right to pass.':'Get 3 right to pass.'}`,scene:QMAP[L.qs[0]].s}}
  if(c.mode==='exam')return{num:'The Pakistan Exam',title:'50 questions',blurb:'Everything from Karachi to Gilgit. Score 35 or more (70%) to earn your certificate.',first:`${c.t} seconds per question. One 50:50 and one chai break for the whole exam.`};
  const each=Math.floor(G.qs.length/G.ps.length);return{num:`Round ${G.ri+1} of ${G.rounds.length}`,title:CATS[cat].n,blurb:CATS[cat].b,first:G.ps.length>1?`${G.ps[0].name} goes first. Turns rotate, ${each} question${each>1?'s':''} each.`:`${G.qs.length} questions. Read the scene behind each one.`}}
-function roundLabel(){const c=G.cfg;if(c.mode==='story')return`Level ${c.level} · ${STOPS[LV[c.level].st].n}`;if(c.mode==='exam')return'Pakistan Exam';return`Round ${G.ri+1}/${G.rounds.length} · ${CATS[G.rounds[G.ri]].n}`}
+function roundLabel(){const c=G.cfg;if(c.mode==='daily')return`Daily 5 · ${dayPretty(c.day)}`;if(c.mode==='story')return`Level ${c.level} · ${STOPS[LV[c.level].st].n}`;if(c.mode==='exam')return'Pakistan Exam';return`Round ${G.ri+1}/${G.rounds.length} · ${CATS[G.rounds[G.ri]].n}`}
 function startRound(){const cat=G.rounds[G.ri],cfg=G.cfg;G.qs=cfg.preset?cfg.preset.slice():pickQs(cat,cfg.per*G.ps.length);
  if(!G.qs.length){G.ri++;if(G.ri>=G.rounds.length){finish();return}startRound();return}
  G.qi=0;G.ps.forEach(p=>{p.rPts=0;p.rCorrect=0;p.rAns=0;p.life={fifty:true,chai:true}});G.phase='intro';
@@ -2387,7 +2405,7 @@ function nextQuestion(){const q=G.qs[G.qi];if(!q){endRound();return}{const qc=do
  $('#tbar').style.transform='scaleX(1)';$('#tbar').style.background='var(--p1)';$('#tnum').textContent=t;aimStage()}
 function worth(c,frac){const base=[100,200,300][c.q.d-1],st=c.p.streak+1,m=st>=5?1.5:st>=3?1.25:1;let tot=(base+Math.round(base*frac))*m;if(c.fifty)tot*=.5;return Math.round(tot/5)*5}
 function answer(i){if(!G||G.phase!=='ask'||paused)return;const c=G.cur,p=c.p,q=c.q;G.phase='reveal';
- const ok=i>=0&&c.opts[i].ok,base=[100,200,300][q.d-1];let pts=0,detail='';p.answered++;p.rAns++;
+ const ok=i>=0&&c.opts[i].ok,base=[100,200,300][q.d-1];let pts=0,detail='';(G.marks||(G.marks=[])).push(!!ok);p.answered++;p.rAns++;
  if(ok){const frac=Math.max(0,Math.min(1,c.left/c.t)),speed=Math.round(base*frac),st=p.streak+1,m=st>=5?1.5:st>=3?1.25:1;let tot=(base+speed)*m;if(c.fifty)tot*=.5;pts=Math.round(tot/5)*5;c.fast=frac>=.75;
   p.streak=st;p.best=Math.max(p.best,st);p.correct++;p.rCorrect++;detail=`${base} + ${speed} for speed`+(m>1?` · streak ×${m}`:'')+(c.fifty?' · 50:50 ×½':'')+` = ${pts}`}
  else{pts=-Math.round(base*(G.cfg.pen||0)/5)*5;p.streak=0;detail=pts<0?`Hard mode penalty: ${pts}`:'No points this time'}
@@ -2400,7 +2418,7 @@ function answer(i){if(!G||G.phase!=='ask'||paused)return;const c=G.cur,p=c.p,q=c
  const last=G.qi+1>=G.qs.length,solo=G.cfg.mode==='story'||G.cfg.mode==='exam';$('#bNext').textContent=last?(solo?'See results':'See round results'):(G.ps.length>1?`Next: ${G.ps[(G.qi+1)%G.ps.length].name}`:'Next question');
  seen.add(q.id);store.set('seen',[...seen]);ok?SFX.ok():SFX.bad();setTimeout(()=>{if(G&&G.phase==='reveal')$('#bNext').focus({preventScroll:true})},60)}
 function nextStep(){if(!G||G.phase!=='reveal')return;G.qi++;if(G.qi>=G.qs.length)endRound();else nextQuestion()}
-function endRound(){const m=G.cfg.mode;if(m==='story'){levelEnd();return}if(m==='exam'){examEnd();return}
+function endRound(){const m=G.cfg.mode;if(m==='story'){levelEnd();return}if(m==='daily'){dailyEnd();return}if(m==='exam'){examEnd();return}
  G.phase='roundEnd';const cat=G.rounds[G.ri];$('#reNum').textContent=`Round ${G.ri+1} of ${G.rounds.length} complete`;$('#reTitle').textContent=CATS[cat].n;
  const rows=G.ps.slice().sort((a,b)=>b.score-a.score);
  $('#reTable').innerHTML=`<thead><tr><th>Player</th><th class="n">Correct</th><th class="n">Round</th><th class="n">Total</th></tr></thead><tbody>${rows.map(p=>`<tr><td style="color:var(--p${p.i+1})"><img class="tav" src="${avURL(p.av)}" alt="">${esc(p.name)}</td><td class="n">${p.rCorrect}/${p.rAns}</td><td class="n">+${p.rPts}</td><td class="n">${p.score.toLocaleString()}</td></tr>`).join('')}</tbody>`;
@@ -2425,12 +2443,37 @@ function levelEnd(){G.phase='done';recordStats();const p=G.ps[0],L=LV[G.cfg.leve
  if(pr){const s=pr.story,k=String(L.n);s.stars[k]=Math.max(s.stars[k]||0,stars);s.best[k]=Math.max(s.best[k]||0,p.score);
   if(pass&&L.n===s.lv){s.lv=L.n+1;pendingWalk={from:L.n,to:L.n+1};const ch=CH[L.ch];if(L.n===ch.to&&L.ch+1<CH.length){s.anim=L.ch+1;unlocked=CH[L.ch+1].n}}saveProfs()}
  G.leUnlocked=unlocked;G.lePass=pass;
+ G.leShare=pass?`I cleared level ${L.n} of 100 in Pakdaan (${STOPS[L.st].n}) with ${'★'.repeat(stars)}${'☆'.repeat(3-stars)}. How far across Pakistan can you get?`:'';$('#bShareLevel').hidden=!pass;if(pr)CLOUD.level(pr,L.n,c);
  $('#leNum').textContent=`Level ${L.n} of 100 · ${STOPS[L.st].n}`;$('#leTitle').textContent=pass?(stars===3?'Perfect!':'Level cleared!'):'Not this time';
  $('#leStars').innerHTML=[0,1,2].map(i=>`<span class="star${i<stars?' on':''}" style="animation-delay:${(.15+i*.25).toFixed(2)}s">★</span>`).join('');$('#leStars').hidden=false;
  $('#leInfo').textContent=`${c} of 5 correct · ${p.score.toLocaleString()} points`+(pr&&pr.story.best[String(L.n)]>p.score?` · best ${pr.story.best[String(L.n)].toLocaleString()}`:'');
  $('#leNext').textContent=!pass?`You need ${need} correct to pass${L.boss?' this boss level':''}. Read the explanations and try again: the same 5 questions come back, so this is how you learn them.`:L.n===100?'That was the final level. The Pakistan Exam is now unlocked!':unlocked?`${CH[L.ch].n} complete! ${unlocked} is now unlocked on the map.`:stars<3?'Get all 5 right for three stars.':'Flawless. On to the next one.';
  const nb=$('#bNextLevel');nb.hidden=!pass;nb.textContent=L.n===100?'Take the exam':unlocked?'See the map':'Next level';$('#bRetry').textContent='Retry level';
  setScene('pakistan');show('sLevelEnd');pass?SFX.win():SFX.round()}
+
+/* ---- daily 5: the same five questions for everyone on a Pakistan calendar day ---- */
+function PKDAY(d){d=d||new Date();try{return d.toLocaleDateString('en-CA',{timeZone:'Asia/Karachi'})}catch(e){return new Date(d.getTime()+5*36e5).toISOString().slice(0,10)}}
+function dayNum(k){return Math.round(Date.parse(k+'T00:00:00Z')/864e5)}
+function dayPretty(k){const d=new Date(k+'T00:00:00Z');return`${d.getUTCDate()} ${d.toLocaleString('en',{month:'short',timeZone:'UTC'})}`}
+function normDaily(o){o=o&&typeof o==='object'?o:{};return{day:/^\d{4}-\d{2}-\d{2}$/.test(o.day)?o.day:'',streak:Math.max(0,Number(o.streak)||0),best:Math.max(0,Number(o.best)||0),score:o.score==null?null:Math.max(0,Math.min(5,Number(o.score)||0)),marks:typeof o.marks==='string'?o.marks.slice(0,5):''}}
+function dailyQs(k){const r=rnd(dayNum(k)*7919+17),pick=[];
+ for(const d of[1,1,2,2,3]){const pool=QS.filter(q=>q.d===d&&!pick.includes(q));if(pool.length)pick.push(pool[Math.floor(r()*pool.length)])}
+ return pick}
+function dailyStreak(p){const d=p&&p.daily;if(!d||!d.day)return 0;return dayNum(PKDAY())-dayNum(d.day)<=1?d.streak:0}
+function startDaily(){const p=prof();if(!p){openCreator(null,'modes');return}const k=PKDAY(),d=p.daily;
+ if(d.day===k){toast(d.score==null?'You started today\'s 5 already. New questions tomorrow.':`You got ${d.score}/5 today. New questions tomorrow.`);return}
+ const gap=d.day?dayNum(k)-dayNum(d.day):99;d.streak=gap===1?d.streak+1:1;d.best=Math.max(d.best,d.streak);d.day=k;d.score=null;d.marks='';saveProfs();
+ startGame({mode:'daily',day:k,players:[{name:p.name,pid:p.id,av:p.av}],rounds:['daily'],per:5,t:DIFF.medium.t,pen:0,preset:dailyQs(k)})}
+function dailyEnd(){G.phase='done';recordStats();const p=G.ps[0],pr=profById(p.pid),c=p.correct,marks=(G.marks||[]).map(m=>m?'1':'0').join('');
+ if(pr&&pr.daily.day===G.cfg.day){pr.daily.score=c;pr.daily.marks=marks;saveProfs()}
+ const st=pr?pr.daily.streak:1;
+ $('#dyNum').textContent=`Daily 5 · ${dayPretty(G.cfg.day)}`;$('#dyTitle').textContent=c===5?'Perfect day!':`${c} of 5 today`;
+ $('#dyStreak').textContent=st>1?`${st}-day streak. Come back tomorrow to make it ${st+1}.`:'Day 1 of your streak. Come back tomorrow for five new questions.';
+ $('#dyInfo').textContent=`${p.score.toLocaleString()} points`;
+ G.dyShare=`Pakdaan Daily 5, ${dayPretty(G.cfg.day)}: ${c}/5 ${marks.split('').map(m=>m==='1'?'🟩':'🟥').join('')}${st>1?` · ${st}-day streak`:''}`;
+ setScene('pakistan');show('sDaily');c>=3?SFX.win():SFX.round()}
+{const _rm=renderModes;renderModes=function(){_rm();const p=prof(),el=$('#mDaily');if(!el)return;const d=p&&p.daily,k=PKDAY();
+ el.textContent=!d?'':d.day===k?(d.score==null?'Played today':`Today: ${d.score}/5`)+(d.streak>1?` · ${d.streak}-day streak`:''):dailyStreak(p)?`${dailyStreak(p)}-day streak: play today to keep it`:'New questions today'}}
 
 /* ---- exam ---- */
 const EXAM_Q=[6,8,6,13,9,8];
@@ -2440,7 +2483,7 @@ function startExam(){const p=prof();if(!examUnlocked(p)){toast('Finish all 100 s
   for(let k=0;k<EXAM_Q[ci]&&bag.length;k++){let tot=bag.reduce((s,q)=>s+w(q),0),r=Math.random()*tot,i=0;for(;i<bag.length-1;i++){r-=w(bag[i]);if(r<=0)break}out.push(bag.splice(i,1)[0])}});
  for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]]}
  startGame({mode:'exam',players:[{name:p.name,pid:p.id,av:p.av}],rounds:['exam'],per:50,t:20,pen:0,preset:out})}
-function examEnd(){G.phase='done';recordStats();const p=G.ps[0],pr=profById(p.pid),c=p.correct,pct=Math.round(c/50*100),pass=c>=35,date=today();
+function examEnd(){G.phase='done';recordStats();const p=G.ps[0],pr=profById(p.pid),c=p.correct,pct=Math.round(c/50*100),pass=c>=35,date=today();$('#bShareLevel').hidden=true;if(pr)CLOUD.exam(pr,c);
  if(pr){const e=pr.exam;if(pass&&c>=e.best)e.date=date;e.best=Math.max(e.best,c);if(pass)e.passed=true;saveProfs()}
  if(pass){const b=pr?pr.exam.best:c;renderCert(pr||{name:p.name},b,pr?pr.exam.date:date,c<b?`You got ${c}/50 this time. Your certificate keeps your best, ${b}/50.`:'');setScene('pakistan');show('sCert');SFX.win();return}
  G.leUnlocked='';G.lePass=false;$('#leNum').textContent='The Pakistan Exam';$('#leTitle').textContent='Not certified yet';$('#leStars').hidden=true;
@@ -3036,7 +3079,7 @@ const ACT={
  howto(){backTo=screen;show('sHow')},scores(){backTo=screen==='sFinal'||screen==='sLevelEnd'?screen:'sTitle';BV.tab=backTo==='sFinal'?'local':'online';show('sScores');renderScores()},
  back(){if(backTo!=='sTitle'&&G)show(backTo);else goTitle();backTo='sTitle'},
  menu(){goTitle()},toModes(){openModes()},
- mode(b){const v=b.dataset.v;if(v==='single'||v==='multi')openSetup(v);else if(v==='story'){if(!prof())openCreator(null,'story');else openGlobe()}else if(v==='exam')startExam()},
+ mode(b){const v=b.dataset.v;if(v==='single'||v==='multi')openSetup(v);else if(v==='story'){if(!prof())openCreator(null,'story');else openGlobe()}else if(v==='exam')startExam();else if(v==='daily')startDaily()},
  mpn(b){readSlots();S.mp.n=+b.dataset.v;saveSettings();renderSetup()},
  set(b){readSlots();const k=b.dataset.k,v=b.dataset.v;S[k]=k==='diff'?v:+v;saveSettings();renderSetup()},
  what(b){readSlots();S.what=b.dataset.v;if(S.what==='all'){S.tcats=CORDER.slice();S.ccats=RORDER.slice()}saveSettings();renderSetup()},
@@ -3074,7 +3117,7 @@ const ACT={
  delProf(b){if(!armed(b,'Tap again to delete'))return;const p=prof(),his=scoresOf(p,p.name);store.set('scores',store.get('scores',[]).filter(h=>!his(h)));PROFS=PROFS.filter(x=>x!==p);S.mp.slots.forEach(s=>{if(s.pid===p.id)s.pid=''});saveSettings();activeId=PROFS[0]?PROFS[0].id:'';saveProfs();CLOUD.push(0);CLOUD.story(0);toast(`${p.name} deleted`);if(PROFS.length){renderProfiles();show('sProfiles')}else goTitle()},
  certView(){const p=prof();if(p&&p.exam.passed){renderCert(p,p.exam.best,p.exam.date||today());show('sCert')}},
  toProfile(){G=null;ACT.profile()}};
-function restartGame(){if(!G)return;const c=G.cfg;if(c.mode==='exam'){startExam();return}if(c.mode==='story'){playLevel(c.level);return}if(c.preset)startGame(c);else startGame(Object.assign({},c,{rounds:c.rounds.slice()}))}
+function restartGame(){if(!G)return;const c=G.cfg;if(c.mode==='daily'){G=null;openModes();return}if(c.mode==='exam'){startExam();return}if(c.mode==='story'){playLevel(c.level);return}if(c.preset)startGame(c);else startGame(Object.assign({},c,{rounds:c.rounds.slice()}))}
 function renderScores(){const hs=store.get('scores',[]);$('#scoreList').innerHTML=hs.length?`<table class="tbl"><thead><tr><th>#</th><th>Name</th><th>Level</th><th class="n">Acc.</th><th class="n">Score</th></tr></thead><tbody>${hs.map((h,i)=>`<tr><td>${i+1}</td><td>${esc(h.name)}<br><small style="color:var(--muted)">${esc(h.date||'')}</small></td><td>${esc((DIFF[h.diff]||{}).n||'')}</td><td class="n">${Number(h.acc)||0}%</td><td class="n">${(Number(h.score)||0).toLocaleString()}</td></tr>`).join('')}</tbody></table>`:'<p class="hint">No scores yet. Play a single or multiplayer game and your name lands here.</p>';
  const b=$('#bClear');b.disabled=!hs.length;b.textContent='Clear scores';delete b.dataset.armed}
 /* iPhone has no full-screen API for websites; the Home Screen icon is the way in. Once opened from there the button is not needed. */
@@ -3162,6 +3205,10 @@ const CERT_A={n:'Shahi',fonts:['900 60px Cinzel','700 60px Cinzel','600 60px Cin
   cText(x,'No. '+d.no,196,1275,'700 23px "Cormorant Garamond",serif','#5a4718',{a:'left'});cText(x,CSITE,CW-196,1275,'700 23px "Cormorant Garamond",serif','#5a4718',{a:'right'});
   cText(x,CFOOT,mid,1275,'500 21px "Cormorant Garamond",serif','#5a4718')}};
 /* certificate screen: name, PDF, picture, share */
+let SHR='';
+async function shareText(txt){SHR=txt;if(navigator.share){try{await navigator.share({title:'Pakdaan',text:txt,url:CLINK});return}catch(e){if(e.name==='AbortError')return}}
+ const t=encodeURIComponent(txt),u=encodeURIComponent(CLINK);$('#shWa').href=`https://wa.me/?text=${t}%20${u}`;$('#shX').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;$('#shIn').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+ $('#shHint').textContent='These apps take text and a link.';$('#shareTo').hidden=false;$('#shareTo .btn').focus()}
 const CLINK='https://'+CSITE+'/',CT={d:null,p:null,png:null,pdf:null,seq:0};
 const cvBlob=(v,t,q)=>new Promise((ok,no)=>v.toBlob(b=>b?ok(b):no(new Error('no picture')),t,q));
 /* the certificate's fonts are fetched the first time one is opened, not when the game loads */
@@ -3195,15 +3242,15 @@ Object.assign(ACT,{
  certPng:b=>certDo(b,async()=>saveFile(CT.png||await cvBlob($('#certCv'),'image/png'),certFile('png'))),
  certShare:b=>certDo(b,async()=>{const f=CT.png&&new File([CT.png],certFile('png'),{type:'image/png'});
   if(f&&canShareFile(f)&&!CT.noShare){try{await navigator.share({files:[f],title:'My Pakdaan certificate',text:certSay()+' '+CLINK});return}catch(e){if(e.name==='AbortError')return}}
-  const t=encodeURIComponent(certSay()),u=encodeURIComponent(CLINK);$('#shWa').href=`https://wa.me/?text=${t}%20${u}`;$('#shX').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;$('#shIn').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
+  SHR=certSay();$('#shHint').textContent='These apps take text and a link. To show the certificate itself, save the image first and add it to your post.';const t=encodeURIComponent(certSay()),u=encodeURIComponent(CLINK);$('#shWa').href=`https://wa.me/?text=${t}%20${u}`;$('#shX').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;$('#shFb').href='https://www.facebook.com/sharer/sharer.php?u='+u;$('#shIn').href='https://www.linkedin.com/sharing/share-offsite/?url='+u;
   $('#shareTo').hidden=false;$('#shareTo .btn').focus()}),
  shareClose(){$('#shareTo').hidden=true},
- async shareCopy(){try{await navigator.clipboard.writeText(certSay()+' '+CLINK);toast('Text copied')}catch(e){toast(CLINK)}},
+ async shareCopy(){try{await navigator.clipboard.writeText((SHR||certSay())+' '+CLINK);toast('Text copied')}catch(e){toast(CLINK)}},
  certBig(){const a=$('#certBigCv'),v=$('#certCv');a.width=CW;a.height=CH_;a.getContext('2d').drawImage(v,0,0);$('#certBig').hidden=false},
  certSmall(){$('#certBig').hidden=true;$('#certBigCv').width=1}});
 function openIos(){drawEmblem($('#iosIco').getContext('2d'),32);$('#iosN').textContent=/FBAN|FBAV|Instagram|WhatsApp|Snapchat|TikTok|Line\//i.test(navigator.userAgent)?'You are inside another app right now. Open this page in Safari first.':'Your progress in Safari stays in Safari, so do this before you start a long journey.';if(screen==='sGame'&&G&&G.phase==='ask')pause();$('#iosfs').hidden=false}
 if(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))$('#bFs').hidden=true;
-function pause(){if(!G||screen!=='sGame'||paused)return;paused=true;$('#pause').hidden=false;['#bRestart','#bQuit'].forEach(s=>{const b=$(s);delete b.dataset.armed});const m=G.cfg.mode;$('#bRestart').textContent=m==='story'?'Restart level':m==='exam'?'Restart exam':'Restart game';$('#bQuit').textContent=m==='story'||m==='exam'?'Quit to map':'Quit to menu';setTimeout(()=>$('#pause .btn').focus({preventScroll:true}),30)}
+function pause(){if(!G||screen!=='sGame'||paused)return;paused=true;$('#pause').hidden=false;$('#bRestart').hidden=G.cfg.mode==='daily';['#bRestart','#bQuit'].forEach(s=>{const b=$(s);delete b.dataset.armed});const m=G.cfg.mode;$('#bRestart').textContent=m==='story'?'Restart level':m==='exam'?'Restart exam':'Restart game';$('#bQuit').textContent=m==='story'||m==='exam'?'Quit to map':'Quit to menu';setTimeout(()=>$('#pause .btn').focus({preventScroll:true}),30)}
 function resume(){paused=false;$('#pause').hidden=true}
 function armed(b,label){if(b.dataset.armed)return true;b.dataset.armed='1';b.textContent=label;return false}
 let backTo='sTitle';
@@ -3277,7 +3324,7 @@ const CLOUD=(()=>{
     sb=sb||window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'pakdaan.auth'}});
     const {data}=await sb.auth.getSession();user=data&&data.session&&data.session.user;
     if(!user){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;user=r.data.user}
-    state='on';await pull();story(1000);return true}
+    state='on';await pull();story(1000);flushLv();return true}
    catch(e){state='off';failAt=Date.now();return false}finally{ready=null}})();
   return ready}
  function snap(){const o={v:1};KEYS.forEach(k=>o[k]=store.get(k,null));return o}
@@ -3286,19 +3333,27 @@ const CLOUD=(()=>{
   if(d&&Array.isArray(d.profiles)&&d.profiles.length&&!Array.isArray(local)){
    KEYS.forEach(k=>{if(d[k]!=null)store.set(k,d[k])});const back=store.get('profiles',[]);if(Array.isArray(back)&&back.length){location.reload();return}}
   pulled=true;push(800)}
- function push(ms){if(state!=='on')return;clearTimeout(pushT);pushT=setTimeout(()=>{sb.from('saves').upsert({user_id:user.id,data:snap(),updated_at:new Date().toISOString()}).then(()=>{},()=>{})},ms==null?4000:ms)}
+ function push(ms){if(state!=='on'||!PROFS.length)return;clearTimeout(pushT);pushT=setTimeout(()=>{if(!PROFS.length)return;sb.from('saves').upsert({user_id:user.id,data:snap(),updated_at:new Date().toISOString()}).then(()=>{},()=>{})},ms==null?4000:ms)}
  // an empty list is only believed once the backup has been read, so a cleared browser can't wipe the board
  function sendStory(){storyT=0;return sending=sending.then(async()=>{if(!PROFS.length&&!pulled)return;
-  const list=PROFS.map(p=>{const lv=passedLv(p);return{player:p.name,levels:lv,stars:Math.min(starTotal(p),lv*3),exam_best:p.exam.best||null}}).filter(x=>x.levels||x.exam_best),k=JSON.stringify(list);if(k===sent)return;
+  const list=PROFS.slice(0,9).map(p=>({pid:p.id,player:p.name})),k=JSON.stringify(list);if(k===sent)return;
   try{const r=await sb.rpc('sync_story_progress',{p_players:list});if(!r.error)sent=k}catch(e){}})}
+ // each finished story level goes to the server, which keeps the Story board and a pass/fail log
+ let lvBusy=false;
+ function level(p,n,c){const q=store.get('levelq',[]),a=Array.isArray(q)?q:[];a.push({p_pid:p.id,p_player:p.name,p_level:n,p_correct:c});store.set('levelq',a.slice(-30));flushLv()}
+ async function flushLv(){if(state!=='on'||lvBusy)return;lvBusy=true;try{let q=store.get('levelq',[]);
+   while(Array.isArray(q)&&q.length){const r=await sb.rpc('record_level',q[0]).catch(e=>({error:e}));if(r&&r.error&&/fetch|network|load failed/i.test(r.error.message||''))break;q.shift();store.set('levelq',q)}}
+  finally{lvBusy=false}}
+ function exam(p,score){if(state!=='on')return;sb.rpc('record_exam',{p_pid:p.id,p_player:p.name,p_score:score}).then(()=>{},()=>{})}
  function story(ms){if(state!=='on')return;clearTimeout(storyT);storyT=setTimeout(sendStory,ms==null?5000:ms)}
  async function board(){const ok=await init();if(!ok)return{off:true};if(storyT){clearTimeout(storyT);sendStory()}await sending;
   try{const r=await sb.rpc('get_story_leaderboard',{p_limit:50});return r.error?{off:true}:{rows:(r.data||[]).filter(x=>x&&!NAMES.bad(x.player)&&!(x.mine&&!PROFS.some(p=>p.name===x.player)))}}catch(e){return{off:true}}}
- return{init,push,story,board,get on(){return state==='on'},get state(){return state}}})();
+ return{init,push,story,board,level,exam,get on(){return state==='on'},get state(){return state}}})();
 
+Object.assign(ACT,{shareLevel(){if(G&&G.leShare)shareText(G.leShare)},shareDaily(){if(G&&G.dyShare)shareText(G.dyShare)},dailyStory(){G=null;ACT.mode({dataset:{v:'story'}})}});
 const BV={tab:'online'};let bSeq=0;
 ACT.board=b=>{BV.tab=b.dataset.v;renderScores()};
-{const _sp=saveProfs;saveProfs=function(){_sp();CLOUD.push();CLOUD.story()}}
+{const _sp=saveProfs;saveProfs=function(){_sp();if(PROFS.length&&CLOUD.state!=='on')CLOUD.init();CLOUD.push();CLOUD.story()}}
 try{localStorage.removeItem('pakdaan.cloudq')}catch(e){}
 {const _rs=renderScores;renderScores=function(){const on=BV.tab==='online';
  document.querySelectorAll('#segBoard .btn').forEach(b=>b.classList.toggle('sel',b.dataset.v===BV.tab));$('#bClear').hidden=on;
@@ -3309,8 +3364,10 @@ async function renderOnline(){const seq=++bSeq,L=$('#scoreList');L.innerHTML='<p
  if(r.off){L.innerHTML='<p class="hint">The Story board can\'t be reached right now. Your own progress is safe on this device.</p>';return}
  if(!r.rows.length){L.innerHTML='<p class="hint">Nobody is on the board yet. Pass a story level to be the first.</p>';return}
  L.innerHTML=`<table class="tbl"><thead><tr><th>#</th><th>Name</th><th class="n">Levels</th><th class="n">Stars</th></tr></thead><tbody>${r.rows.map((x,i)=>`<tr${x.mine?' class="me"':''}><td>${i+1}</td><td>${esc(x.player)}${x.mine?' <small>(you)</small>':''}${Number(x.exam_best)>=35?' <span class="badge">Certified</span>':''}</td><td class="n">${Number(x.levels)||0}</td><td class="n">★ ${Number(x.stars)||0}</td></tr>`).join('')}</tbody></table>`}
-addEventListener('online',()=>CLOUD.init());
-setTimeout(()=>CLOUD.init(),1500);
+// guests are only signed in once this device has a player (or an earlier sign-in to restore from)
+const cloudWanted=()=>{try{return PROFS.length>0||!!localStorage.getItem('pakdaan.auth')}catch(e){return PROFS.length>0}};
+addEventListener('online',()=>{if(cloudWanted())CLOUD.init()});
+setTimeout(()=>{if(cloudWanted())CLOUD.init()},1500);
 window.__QZT={CLOUD,startGame,roundList,DIFF,cleanAv,ACT,store,get G(){return G},finish:()=>finish()};
 }
 </script>
