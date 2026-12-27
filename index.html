@@ -2105,7 +2105,416 @@ music:[
 [2,'pakistan',"Noor Jehan, the Queen of Melody, was born in which town?","Kasur","Lahore","Multan","Gujranwala","Noor Jehan was born in Kasur in 1926, the town of Bulleh Shah, and became the greatest voice of Pakistani film music.","pun"]],show:[]};
 for(const Qx of [QD4,QD5])for(const c in Qx)if(QD[c])QD[c].push(...Qx[c]);
 
-const QS=[];for(const c of CORDER)QD[c].forEach((a,i)=>QS.push({id:c+i,c,d:a[0],s:a[1],q:a[2],a:a[3],w:[a[4],a[5],a[6]],f:a[7],st:a[8]||''}));
+/* 410 questions added in December 2026, each checked against sources and against the questions above */
+const QD6={"hist":[[1,"lahore","Allama Iqbal is buried beside which Lahore mosque?","Badshahi Mosque","Wazir Khan Mosque","Data Darbar Mosque","Masjid-e-Shuhada","His tomb, the Mazar-e-Iqbal, stands in the Hazuri Bagh at the mosque's steps."],
+[1,"pakistan","Iqbal Day, the poet's birthday, falls on which date?","9 November","23 March","14 August","25 December","Allama Iqbal was born in Sialkot on 9 November 1877."],
+[2,"pakistan","Who became Pakistan's second Governor-General after Jinnah died?","Khawaja Nazimuddin","Liaquat Ali Khan","Ghulam Muhammad","Iskander Mirza","He later also served as Prime Minister."],
+[3,"pakistan","Who was Pakistan's first Chief Justice?","Sir Abdul Rashid","Muhammad Munir","A.R. Cornelius","Hamoodur Rahman","He took office in 1949, when the Federal Court began work."],
+[2,"pakistan","The boundary drawn between Pakistan and India in 1947 is named after whom?","Cyril Radcliffe","Lord Mountbatten","Henry Durand","John Jacob","Radcliffe had only about five weeks to draw the line."],
+[1,"islamabad","The Pakistan Army's General Headquarters (GHQ) is in which city?","Rawalpindi","Islamabad","Lahore","Abbottabad","GHQ has been in Rawalpindi since 1947."],
+[2,"lahore","PTV made its first broadcast in 1964 from which city?","Lahore","Karachi","Islamabad","Rawalpindi","It began as a small black-and-white station."],
+[2,"karachi","PIA, the national airline, was formed in which year?","1955","1947","1951","1961","It grew out of Orient Airways, which moved to Karachi in 1947."],
+[1,"islamabad","The Kahuta research labs near Islamabad are named after which scientist?","Dr Abdul Qadeer Khan","Dr Abdus Salam","Dr Samar Mubarakmand","Dr Ishrat Hussain","They are called Dr. A.Q. Khan Research Laboratories."],
+[1,"pakistan","Rashid Minhas, the youngest Nishan-e-Haider, served in which force?","Air Force","Army","Navy","Police","He was a 20-year-old pilot officer in 1971."],
+[2,"north","Havildar Lalak Jan received the Nishan-e-Haider for bravery in which conflict?","Kargil, 1999","The 1965 war","The 1971 war","The 1948 war","He came from Ghizer in Gilgit-Baltistan."],
+[2,"pakistan","Faiz Ahmed Faiz won which international award in 1962?","Lenin Peace Prize","Nobel Prize in Literature","Pulitzer Prize","Booker Prize","He was the first Asian poet to receive it."],
+[1,"karachi","Jinnah opened the State Bank of Pakistan in 1948 in which city?","Karachi","Lahore","Dhaka","Rawalpindi","It was one of his last public events."],
+[3,"multan","The 1848 revolt at Multan started which war?","The Second Anglo-Sikh War","The First Afghan War","The Battle of Plassey","The 1857 War of Independence","After it, the British took over the whole of Punjab."],
+[3,"multan","Which Sikh ruler captured Multan in 1818?","Ranjit Singh","Hari Singh Nalwa","Kharak Singh","Sher Singh","It ended Afghan rule over the city."],
+[2,"islamabad","Chanakya, author of the Arthashastra, is linked with which ancient city near Islamabad?","Taxila","Harappa","Mohenjo-daro","Mehrgarh","Taxila was a great centre of learning over 2,000 years ago."],
+[1,"sindh","The Sindh town of Jacobabad is named after which British officer?","John Jacob","Charles Napier","Robert Sandeman","James Abbott","He founded it in 1847."],
+[3,"islamabad","The monument at the Margalla Pass near Islamabad honours which British officer?","John Nicholson","James Abbott","Charles Napier","Henry Lawrence","The obelisk stands beside the old Grand Trunk Road."],
+[3,"islamabad","Rawat Fort's name comes from the word 'rabat', which means what?","An inn for travellers","A royal palace","A prayer hall","A watchtower","The Gakhars later turned the old caravanserai into a fort."],
+[2,"islamabad","Which old station near Islamabad has been turned into a railway museum?","Golra Sharif","Rawalpindi","Taxila","Attock","It opened to visitors in 2003."],
+[3,"islamabad","Quaid-i-Azam University in Islamabad was founded in which year?","1967","1947","1955","1973","It was first called the University of Islamabad."],
+[3,"pakistan","Who was Pakistan's first Foreign Minister?","Sir Zafarullah Khan","Liaquat Ali Khan","Zulfikar Ali Bhutto","Agha Shahi","He later became a judge at the International Court of Justice."],
+[3,"pakistan","Choudhry Rahmat Ali's 1933 pamphlet that first used the word \"Pakistan\" was called what?","Now or Never","The Two Nations","Our Homeland","The Indus Call","He wrote it while studying at Cambridge."],
+[3,"pakistan","Hafeez Jalandhari's words for the national anthem were approved in which year?","1954","1947","1949","1956","The tune by Ahmed G. Chagla had been chosen earlier."],
+[1,"pakistan","SUPARCO is Pakistan's agency for what?","Space research","Atomic energy","Railways","Weather","It launched the country's first rocket, Rehbar-I, in 1962."],
+[3,"pakistan","Pakistan's first rocket, launched in 1962, was called what?","Rehbar-I","Badr-I","Shaheen-I","Ghauri-I","It was a weather rocket that studied the upper atmosphere."],
+[3,"multan","The tomb of Shah Rukn-e-Alam was first built by which ruler?","Ghiyath al-Din Tughluq","Akbar","Aurangzeb","Ranjit Singh","Legend says he built it for himself and it was later given to the saint."],
+[2,"pakistan","The poet-saint Sultan Bahu is buried near which city?","Jhang","Kasur","Multan","Pakpattan","His shrine is at Garh Maharaja on the Chenab."],
+[2,"pakistan","The Durand Line between Pakistan and Afghanistan dates from which year?","1893","1947","1857","1919","It is named after the British official Mortimer Durand."],
+[2,"karachi","Fatima Jinnah trained in which profession?","Dentist","Lawyer","Doctor","Teacher","She opened a dental clinic in Bombay in 1923."],
+[3,"pakistan","Ra'ana Liaquat Ali Khan founded which women's organisation in 1949?","APWA","Women's Action Forum","Pakistan Girl Guides","LUMS","The All Pakistan Women's Association still runs schools and centres."],
+[2,"pakistan","Pakistan's first general election on one-person-one-vote was held in which year?","1970","1956","1962","1977","Voters across both East and West Pakistan took part."],
+[3,"pakistan","The 1965 war saw one of the biggest tank battles since World War II, at which place?","Chawinda","Kargil","Chhamb","Kasur","It was fought near Sialkot in September 1965."],
+[2,"karachi","German-born doctor Ruth Pfau spent her life fighting which disease in Pakistan?","Leprosy","Polio","Malaria","Cholera","Pakistan declared leprosy under control in 1996 thanks largely to her work."],
+[1,"karachi","Hakim Muhammad Said founded which institution?","Hamdard","Edhi Foundation","Aga Khan Hospital","SIUT","He also started the children's magazine Hamdard Naunehal."],
+[1,"islamabad","Benazir Bhutto was assassinated in 2007 in which city?","Rawalpindi","Karachi","Lahore","Larkana","It happened at Liaquat Bagh, where Liaquat Ali Khan was also killed."],
+[3,"islamabad","The Supreme Court building in Islamabad was designed by which Japanese architect?","Kenzo Tange","Tadao Ando","Arata Isozaki","Kisho Kurokawa","It stands on Constitution Avenue."],
+[3,"islamabad","Parliament House in Islamabad was designed by an architect from which country?","United States","Turkey","Japan","Greece","Edward Durell Stone designed it in the 1970s."],
+[3,"islamabad","Margalla Hills National Park was set up in which year?","1980","1960","1995","2005","It covers the hills on Islamabad's northern edge."],
+[3,"islamabad","Murree was set up by the British in 1851 mainly as a what?","Hill sanatorium for troops","Tea plantation","Railway town","Prison","Major James Abbott first picked out the site in 1847."],
+[3,"multan","In the 15th century Multan was the capital of which sultanate?","The Langah Sultanate","The Tughluq Sultanate","The Delhi Sultanate","The Bahmani Sultanate","The Langahs ruled south Punjab for about 80 years."],
+[2,"multan","The shrine of Shah Shams Sabzwari is in which city?","Multan","Uch Sharif","Bahawalpur","Dera Ghazi Khan","It is one of the best-known Sufi shrines of the City of Saints."],
+[2,"multan","Bahawalpur's Sadiq Garh Palace was the home of which rulers?","The Nawabs of Bahawalpur","The Mirs of Hunza","The Khans of Kalat","The Mehtars of Chitral","It stands in Dera Nawab Sahib, near Ahmedpur East."],
+[2,"pakistan","Jinnah's famous Fourteen Points were put forward in which year?","1929","1906","1940","1916","They set out Muslim demands for India's future constitution."],
+[2,"pakistan","Maulana Muhammad Ali Jauhar and his brother Shaukat Ali led which movement?","The Khilafat Movement","The Khudai Khidmatgar","The Aligarh Movement","The Reshmi Rumal Movement","The brothers were known as the Ali Brothers."],
+[1,"pakistan","Who was the last Viceroy of British India?","Lord Mountbatten","Lord Wavell","Lord Curzon","Lord Linlithgow","He announced the partition plan on 3 June 1947."],
+[2,"pakistan","The 3 June 1947 Plan for partition is also known by whose name?","Mountbatten","Attlee","Cripps","Wavell","It set the date for the British to leave."],
+[3,"karachi","Jinnah's ambulance broke down on the way from which airport in 1948?","Mauripur","Drigh Road","Chaklala","Walton","He had flown in from Quetta and died later that day."],
+[1,"pakistan","Jinnah's motto for the nation is \"Unity, Faith and\" what?","Discipline","Freedom","Progress","Honour","It is written on many official buildings and badges."],
+[2,"pakistan","In 1952, students in Dhaka marched to make which language a national language?","Bengali","Urdu","English","Sindhi","21 February is now International Mother Language Day."],
+[2,"pakistan","Fatima Jinnah ran for president in 1965 against whom?","Ayub Khan","Yahya Khan","Iskander Mirza","Zulfikar Ali Bhutto","Many cities voted for her, but Ayub won."],
+[3,"pakistan","Who was the first woman Speaker of Pakistan's National Assembly?","Fehmida Mirza","Benazir Bhutto","Shirin Mazari","Begum Ra'ana Liaquat","She took office in 2008."],
+[2,"lahore","Arfa Karim, from Faisalabad, became the world's youngest what in 2004?","Microsoft Certified Professional","Chess grandmaster","Published poet","Pilot","Lahore's Arfa Software Technology Park is named after her."],
+[2,"islamabad","Islamabad's Faisal Mosque was completed in which year?","1986","1966","1976","1996","Construction began in 1976."],
+[3,"islamabad","Islamabad's Saidpur village is named after whom?","Sultan Said Khan, a Gakhar chief","A Mughal general","A British officer","A Sufi saint","Emperor Akbar gave him the village in the 16th century."],
+[3,"multan","In 1006 Mahmud of Ghazni attacked Multan, ruled then by whom?","Abul Fateh Daud","Jayapala","Prithviraj","Raja Dahir","Daud was an Ismaili ruler of the city."],
+[2,"multan","The tomb of Jalaluddin Surkh-Posh Bukhari is in which town?","Uch Sharif","Multan","Pakpattan","Jhang","He was a Sufi saint of the 13th century."],
+[1,"islamabad","Benazir Bhutto International Airport served which city until 2018?","Islamabad","Karachi","Larkana","Lahore","It was replaced by the new Islamabad International Airport."],
+[2,"lahore","For about 14 years, Emperor Akbar ruled from which city?","Lahore","Agra","Delhi","Kabul","He held court in Lahore from 1585 to 1598."],
+[2,"lahore","Dulla Bhatti, the Punjabi folk hero, rebelled against which emperor?","Akbar","Aurangzeb","Babur","Jahangir","He is still remembered in Lohri songs."],
+[1,"pakistan","Who wrote the famous Punjabi poem \"Heer\"?","Waris Shah","Bulleh Shah","Sultan Bahu","Baba Farid","He wrote it in 1766."],
+[2,"pakistan","In the folk tale, Sohni swims across which river to meet Mahiwal?","Chenab","Indus","Ravi","Jhelum","She crossed on a clay pot that dissolved in the water."],
+[1,"pakistan","In the Punjabi love story, Mirza's beloved is called what?","Sahiban","Heer","Sohni","Sassi","Their tale is sung by folk singers across Punjab."],
+[3,"pakistan","Rai Ahmad Khan Kharal led a revolt against the British in which year?","1857","1919","1947","1848","He fought near Gogera, close to today's Sahiwal."],
+[1,"quetta","Mir Chakar Rind is a hero of which people?","The Baloch","The Pashtuns","The Sindhis","The Kalash","He led the Rind tribe in the 15th and 16th centuries."],
+[3,"lahore","The tomb of Malik Ayaz, a famous governor, is in which city?","Lahore","Multan","Peshawar","Ghazni","He was a trusted friend of Mahmud of Ghazni."],
+[2,"lahore","Qutb-ud-din Aibak died in 1210 after falling while playing what?","Polo","Cricket","Kabaddi","Wrestling","His tomb is near Anarkali in Lahore."],
+[1,"islamabad","Liaquat Ali Khan was assassinated in 1951 in which city?","Rawalpindi","Karachi","Lahore","Peshawar","He was shot at a rally in Company Bagh, later renamed Liaquat Bagh."],
+[3,"karachi","Jinnah's famous 11 August 1947 speech was made to which body?","Constituent Assembly of Pakistan","Muslim League session in Lahore","Sindh Assembly","Aligarh students","In it he said, \"You are free to go to your temples.\""],
+[2,"lahore","The 1974 Islamic Summit was held in which city?","Lahore","Karachi","Islamabad","Rawalpindi","Pakistan recognised Bangladesh during the summit."],
+[2,"multan","The tombs of Bahauddin Zakariya and Shah Rukn-e-Alam stand on the site of which old fort?","Multan Fort","Derawar Fort","Rohtas Fort","Ranikot Fort","Little of the fort is left, and the area is now known as Qasim Bagh."]],"gen":[[1,"pakistan","Haleem is slow-cooked meat with what?","Wheat and lentils","Rice and peas","Potatoes and eggs","Yogurt and mint","It cooks for hours until the meat and grain blend together."],
+[1,"pakistan","Kashmiri chai is famous for which colour?","Pink","Green","Golden","Blue","A pinch of baking soda and long brewing give it the colour."],
+[2,"lahore","Paye, a slow-cooked breakfast dish, is made from what?","Trotters","Liver","Fish","Lentils","It is a winter favourite in Lahore, eaten with naan."],
+[1,"karachi","Gola ganda is what kind of treat?","Crushed ice with syrup","Fried dough","Frozen yogurt","Sugar cane sweets","It is a summer favourite on Karachi's beaches."],
+[1,"karachi","Bun kebab is a famous street snack of which city?","Karachi","Peshawar","Quetta","Multan","It is a spicy lentil and meat patty in a soft bun."],
+[2,"sindh","Sindhi biryani is known for adding which two things?","Potatoes and dried plums","Eggs and peas","Carrots and raisins","Cream and nuts","It is spicier than most biryanis."],
+[1,"lahore","Sarson ka saag is usually eaten with which bread?","Makki ki roti","Naan","Sheermal","Puri","Makki ki roti is made from maize flour."],
+[2,"lahore","Phirni is traditionally served in what?","Small clay bowls","Glass jars","Banana leaves","Copper plates","The clay keeps it cool and adds an earthy taste."],
+[1,"karachi","Rooh Afza is a famous what?","Rose-flavoured syrup","Spice mix","Tea brand","Pickle","It is mixed with milk or water, especially in Ramadan."],
+[1,"quetta","Chilgoza, a prized winter snack, is a kind of what?","Pine nut","Almond","Walnut","Pistachio","It grows in pine forests of Balochistan, KP and Gilgit-Baltistan."],
+[1,"lahore","Pakistan's famous basmati rice grows mainly in which province?","Punjab","Sindh","Balochistan","Khyber Pakhtunkhwa","The best is said to come from the belt around Gujranwala and Sheikhupura."],
+[2,"multan","Multan is famous for lamps made from what?","Camel skin","Glass","Brass","Clay","The thin skin is painted with gold patterns, a craft called naqashi."],
+[2,"pakistan","Physicist Nergis Mavalvala helped detect what in 2015?","Gravitational waves","The Higgs boson","A new planet","Dark matter","She was raised in Karachi and later led MIT's School of Science."],
+[3,"pakistan","Neurosurgeon Ayub Ommaya invented a device used for what?","Delivering medicine to the brain","Measuring blood pressure","Testing eyesight","Mending bones","The Ommaya reservoir is still used around the world."],
+[3,"karachi","Chemist Salimuzzaman Siddiqui studied medicines from which tree?","Neem","Deodar","Banyan","Mango","He founded Pakistan's Council of Scientific and Industrial Research labs."],
+[2,"karachi","The ride-hailing app Careem was co-founded by which Pakistani?","Mudassir Sheikha","Umar Saif","Jehan Ara","Monis Rahman","Uber bought Careem in 2020."],
+[3,"pakistan","Pakistan's iCube-Qamar satellite flew to the Moon in 2024 on which mission?","China's Chang'e-6","NASA's Artemis I","India's Chandrayaan-3","Japan's SLIM","It was Pakistan's first mission to the Moon."],
+[2,"karachi","Pakistan's first nuclear power plant, opened in 1972, is near which city?","Karachi","Chashma","Islamabad","Lahore","It is called KANUPP."],
+[3,"pakistan","The Thal desert lies between which two rivers?","Indus and Jhelum","Ravi and Sutlej","Chenab and Ravi","Kabul and Swat","It lies in western Punjab."],
+[2,"quetta","The Kharan desert is in which province?","Balochistan","Sindh","Punjab","Khyber Pakhtunkhwa","Pakistan's second nuclear test was held near it in 1998."],
+[2,"karachi","Churna Island, off Karachi, is popular for what?","Snorkelling and diving","Skiing","Camel races","Rock climbing","It lies near the mouth of the Hub River."],
+[2,"sindh","Haleji Lake near Thatta is famous as a sanctuary for what?","Birds","Crocodiles","Dolphins","Deer","Thousands of migrating birds winter there."],
+[2,"islamabad","Simly Dam supplies drinking water to which city?","Islamabad","Rawalpindi","Murree","Attock","It sits in the hills east of the city."],
+[2,"islamabad","Khanpur Dam, near Islamabad, is built on which river?","Haro","Soan","Kunhar","Jhelum","It is popular for boating and cliff jumping."],
+[1,"islamabad","Lake View Park in Islamabad lies beside which lake?","Rawal Lake","Simly Lake","Khanpur Lake","Mangla Lake","It has a bird park, rides and picnic spots."],
+[2,"islamabad","Islamabad's F-9 Park is also known as what?","Fatima Jinnah Park","Lake View Park","Shakarparian","Daman-e-Koh","It is one of the biggest parks in South Asia."],
+[1,"islamabad","Islamabad's Blue Area is mainly what?","The business district","A lake","A forest","A cricket ground","It runs along Jinnah Avenue."],
+[1,"islamabad","Pir Sohawa, a famous viewpoint, sits on top of which hills?","Margalla Hills","Murree Hills","Salt Range","Kirthar Range","You can see all of Islamabad from its restaurants."],
+[2,"islamabad","Ayub National Park, with its big lake and play areas, is in which city?","Rawalpindi","Islamabad","Murree","Abbottabad","It is named after President Ayub Khan."],
+[2,"multan","An old Persian saying calls Multan famous for dust, heat, beggars and what?","Graveyards","Mangoes","Rivers","Kings","In Persian it is \"gard, garma, gada o goristan\"."],
+[1,"multan","Bahauddin Zakariya University is in which city?","Multan","Bahawalpur","Faisalabad","Sahiwal","It is named after the 13th-century Sufi saint of Multan."],
+[1,"multan","Nishtar Hospital, one of Pakistan's largest, is in which city?","Multan","Lahore","Karachi","Peshawar","It is named after Sardar Abdur Rab Nishtar."],
+[2,"multan","Taunsa Barrage, near Dera Ghazi Khan, is built on which river?","Indus","Chenab","Jhelum","Sutlej","The area around it is a protected wetland."],
+[2,"pakistan","Urdu is usually written in which style of script?","Nastaliq","Naskh","Kufic","Devanagari","Nastaliq's sloping letters were perfected in Persia."],
+[1,"islamabad","Lok Mela, a festival of crafts and folk music, is held in which city?","Islamabad","Lahore","Karachi","Multan","It takes place every year at Lok Virsa."],
+[1,"lahore","Phulkari is a famous what from Punjab?","Embroidery","Dance","Sweet","Shoe","Its name means \"flower work\"."],
+[1,"pakistan","Which board game uses a striker and small round pieces?","Carrom","Ludo","Chess","Snakes and ladders","Players flick the striker to send pieces into the corner pockets."],
+[1,"lahore","Luddi is a folk dance from which province?","Punjab","Sindh","Balochistan","Gilgit-Baltistan","It is danced at weddings and celebrations."],
+[2,"multan","Jhumar is a folk dance especially loved in which region?","South Punjab","Hunza","Makran","Swat","It is danced in a circle to the beat of the dhol."],
+[2,"peshawar","The Khattak dance from Khyber Pakhtunkhwa is famous for what?","Swords","Fire","Masks","Sticks on drums","It began as a war dance of the Khattak tribe."],
+[1,"pakistan","Whose portrait appears on Pakistan's banknotes?","Quaid-e-Azam","Allama Iqbal","Liaquat Ali Khan","Fatima Jinnah","Jinnah's portrait has been on the notes since the 1950s."],
+[2,"karachi","Pakistan's first railway line, opened in 1861, linked Karachi with which town?","Kotri","Hyderabad","Multan","Lahore","Kotri lies across the Indus from Hyderabad."],
+[1,"lahore","Lahore's Orange Line is what kind of transport?","A metro train","A bus","A tram","A cable car","It opened in 2020 as Pakistan's first metro train."],
+[1,"karachi","The Pakistan Stock Exchange is based in which city?","Karachi","Lahore","Islamabad","Rawalpindi","It was formed in 2016 by joining the Karachi, Lahore and Islamabad exchanges."],
+[2,"peshawar","The Kohat Tunnel is on the road between Kohat and which city?","Peshawar","Bannu","Mardan","Dera Ismail Khan","It was built with help from Japan."],
+[1,"pakistan","Besides footballs, Sialkot is world-famous for making what?","Surgical instruments","Carpets","Glass bangles","Tiles","Its workshops also make sports gloves and musical instruments."],
+[2,"lahore","The Punjab city of Gujrat is famous for making what?","Electric fans","Footballs","Cutlery","Carpets","Many of Pakistan's ceiling fan makers are based there."],
+[3,"sindh","The town of Hala in Sindh is famous for which crafts?","Glazed pottery and tiles","Glass bangles","Footballs","Carpets","Hala's blue and white pottery is sold all over Sindh."],
+[1,"lahore","Kasuri methi, used in curries, is dried what?","Fenugreek leaves","Mint leaves","Coriander","Curry leaves","It is named after the town of Kasur."],
+[1,"multan","The Sahiwal is a famous breed of what?","Cow","Buffalo","Goat","Horse","It is prized for its milk and copes well with heat."],
+[3,"lahore","Nili-Ravi is a famous breed of what?","Buffalo","Cow","Camel","Sheep","It is named after the Ravi river region where it was bred."],
+[2,"peshawar","Kumrat Valley is in which district?","Upper Dir","Swat","Chitral","Mansehra","Its pine forests and the Panjkora river draw campers every summer."],
+[1,"karachi","Port Qasim near Karachi is named after whom?","Muhammad bin Qasim","Qasim Ali Shah","Qasim Khan","Qasim Jan","It is Pakistan's second-busiest port."],
+[1,"lahore","Lahore's Fort Road Food Street looks out at which mosque?","Badshahi Mosque","Wazir Khan Mosque","Faisal Mosque","Masjid-e-Shuhada","Its rooftop restaurants face the mosque's domes."],
+[3,"lahore","Lahore Zoo, one of the oldest in South Asia, opened in which year?","1872","1947","1920","1965","It stands on The Mall, now Shahrah-e-Quaid-e-Azam."],
+[3,"islamabad","About how many worshippers can the Faisal Mosque hold with its courtyards?","300,000","10,000","50,000","1,000,000","Its prayer hall alone holds about 10,000 people."],
+[2,"islamabad","The caves of Shah Allah Ditta, with old Buddhist paintings, are near which city?","Islamabad","Peshawar","Quetta","Lahore","The village sits at the foot of the Margalla Hills."],
+[1,"islamabad","In Islamabad, what is a sector's \"Markaz\"?","Its central market","Its main park","Its mosque","Its police station","Each sector's markaz has shops, banks and places to eat."],
+[3,"islamabad","Islamabad's Diplomatic Enclave, with most embassies, is in which sector?","G-5","F-6","E-7","H-8","It sits near Constitution Avenue."],
+[1,"islamabad","In Islamabad, what does PIMS stand for?","Pakistan Institute of Medical Sciences","Pakistan Information and Media Service","Punjab Institute of Management Studies","Public Interest Media Society","It is the capital's biggest public hospital."],
+[2,"islamabad","The ancient city ruins of Sirkap are near which town?","Taxila","Attock","Murree","Jhelum","Sirkap was laid out by the Indo-Greeks over 2,000 years ago."],
+[2,"islamabad","Gurdwara Panja Sahib, a major Sikh shrine, is in which town?","Hasan Abdal","Nankana Sahib","Kartarpur","Eminabad","It holds a rock said to bear Guru Nanak's handprint."],
+[2,"islamabad","Attock Fort on the Indus was built by which Mughal emperor?","Akbar","Babur","Shah Jahan","Aurangzeb","It was finished in 1583 to guard the river crossing."],
+[1,"lahore","Kallar Kahar, with its lake and peacocks, is on which motorway?","M-2","M-1","M-9","M-5","It is a favourite stop between Lahore and Islamabad."],
+[2,"multan","The shrine of Musa Pak Shaheed is in which city?","Multan","Uch Sharif","Bahawalpur","Jhang","He was a 16th-century saint of the Qadri order."],
+[3,"multan","In the Cholistan desert, a \"toba\" is what?","A rainwater pond","A sand dune","A camel fair","A desert fort","Herders and their animals depend on tobas in the dry months."],
+[2,"quetta","Which large desert bird draws Arab falconers to Balochistan in winter?","Houbara bustard","Ostrich","Peacock","Flamingo","It migrates from Central Asia to the plains of Pakistan."],
+[2,"sindh","Kirthar National Park is in which province?","Sindh","Balochistan","Punjab","Khyber Pakhtunkhwa","It protects ibex, urial and the Indus Valley's desert wildlife."],
+[2,"karachi","Pakistan's largest mangrove forests grow in which area?","The Indus delta","The Makran coast","Manchar Lake","The Thar desert","They shelter fish, crabs and shrimps that Karachi's fishermen rely on."],
+[1,"pakistan","Pakistan Standard Time is how many hours ahead of GMT?","5","3","6","4","Pakistan does not use summer daylight saving time today."],
+[1,"lahore","Rescue 1122, the emergency service, first started in which province?","Punjab","Sindh","Balochistan","Khyber Pakhtunkhwa","It began in Lahore in 2004."],
+[1,"karachi","Pakistan Steel Mills is near which city?","Karachi","Lahore","Faisalabad","Gwadar","It was built with help from the Soviet Union."],
+[1,"lahore","LUMS, a well-known university, is in which city?","Lahore","Karachi","Islamabad","Peshawar","LUMS stands for Lahore University of Management Sciences."],
+[1,"islamabad","NUST, the National University of Sciences and Technology, has its main campus in which city?","Islamabad","Rawalpindi","Lahore","Karachi","Its main campus is in sector H-12."],
+[1,"karachi","Aga Khan University Hospital is in which city?","Karachi","Lahore","Islamabad","Gilgit","The university opened its medical college in 1983."],
+[1,"lahore","Shaukat Khanum Memorial Cancer Hospital in Lahore is named after whose mother?","Imran Khan's","Abdul Sattar Edhi's","Allama Iqbal's","Quaid-e-Azam's","It opened in 1994 and treats many patients free of charge."],
+[2,"karachi","SIUT, the free kidney and transplant hospital in Karachi, was led for decades by whom?","Dr Adibul Hasan Rizvi","Dr Ruth Pfau","Dr Abdul Qadeer Khan","Dr Atta-ur-Rahman","SIUT stands for Sindh Institute of Urology and Transplantation."],
+[1,"karachi","The Indus Hospital in Karachi is known for treating patients how?","Completely free","Only at night","Only children","Only by video call","It opened in Korangi in 2007."],
+[2,"lahore","Who wrote the Urdu novel \"Raja Gidh\"?","Bano Qudsia","Umera Ahmed","Qurratulain Hyder","Khadija Mastoor","She was married to writer Ashfaq Ahmed."],
+[3,"lahore","Who wrote the Urdu novel \"Aangan\"?","Khadija Mastoor","Bano Qudsia","Ismat Chughtai","Fatima Surayya Bajia","It tells of a family torn by politics before 1947."],
+[3,"pakistan","Who wrote the Urdu novel \"Udaas Naslain\"?","Abdullah Hussain","Intizar Husain","Mustansar Hussain Tarar","Ashfaq Ahmed","It won the Adamjee Literary Award."],
+[1,"lahore","Who wrote the famous short story \"Toba Tek Singh\"?","Saadat Hasan Manto","Ismat Chughtai","Ashfaq Ahmed","Faiz Ahmed Faiz","It is about a mental hospital at the time of Partition."],
+[1,"pakistan","Ibn-e-Safi is best known for which kind of books?","Detective novels","Poetry","Cookbooks","Travel guides","His \"Imran Series\" has thrilled readers since the 1950s."],
+[1,"karachi","Mushtaq Ahmad Yusufi is famous for what kind of writing?","Humour","Poetry","Crime fiction","History","His books like \"Aab-e-Gum\" are full of gentle wit."],
+[2,"karachi","What was poet Parveen Shakir's first book called?","Khushbu","Sad-barg","Khud-kalami","Inkaar","It came out in 1976 and won the Adamjee Award."],
+[2,"pakistan","Mohammed Hanif's first novel was \"A Case of Exploding\" what?","Mangoes","Dreams","Bombs","Rivers","It is a dark comedy set in the 1980s."],
+[3,"karachi","Kamila Shamsie's novel \"Home Fire\" won which prize in 2018?","The Women's Prize for Fiction","The Booker Prize","The Nobel Prize","The Pulitzer Prize","She was born and raised in Karachi."],
+[3,"lahore","Bapsi Sidhwa's novel \"Ice Candy Man\" became which film?","Earth","Fire","Water","Air","Deepa Mehta made it in 1998."],
+[1,"lahore","Mohsin Hamid wrote which novel about a young Pakistani in New York?","The Reluctant Fundamentalist","Home Fire","Burnt Shadows","Moth Smoke","It was made into a film by Mira Nair in 2012."],
+[3,"lahore","Which Urdu writer was shortlisted for the Man Booker International Prize in 2013?","Intizar Husain","Mushtaq Ahmad Yusufi","Bano Qudsia","Abdullah Hussain","He wrote the novel \"Basti\"."],
+[2,"lahore","Ashfaq Ahmed hosted which much-loved PTV talk show?","Zavia","Loose Talk","Neelam Ghar","Kasauti","He talked about everyday life, faith and kindness."],
+[1,"islamabad","The Patriata chairlift and cable car are near which hill town?","Murree","Nathia Gali","Abbottabad","Muzaffarabad","Patriata is also called New Murree."],
+[2,"sindh","The old Lansdowne Bridge crosses the Indus at which city?","Sukkur","Hyderabad","Attock","Dera Ismail Khan","When it opened in 1889 it was one of the longest bridges of its kind."],
+[3,"sindh","The Kotri Barrage near Hyderabad was first named after whom?","Ghulam Muhammad","Liaquat Ali Khan","Ayub Khan","Lord Lloyd","Pakistan's third Governor-General opened it in 1955."],
+[1,"lahore","Lahori chargha is a whole what, steamed then deep-fried?","Chicken","Fish","Goat","Duck","It is rubbed with spices and lemon before cooking."],
+[1,"pakistan","What is \"doodh patti\" chai?","Tea brewed in milk, with no water","Green tea with mint","Tea with lemon","Cold sweet tea","Truck stops across Pakistan serve it all night."],
+[1,"pakistan","Sheer khurma is traditionally made for which festival?","Eid ul-Fitr","Basant","Independence Day","New Year","It is made with vermicelli, milk and dates."],
+[1,"lahore","Falsa, a summer fruit often made into juice, is a kind of what?","Small berry","Melon","Citrus","Banana","Its sweet-and-sour juice is a Lahori summer favourite."],
+[2,"sindh","The Sindhri mango comes mainly from which district?","Mirpur Khas","Multan","Rahim Yar Khan","Sargodha","Mirpur Khas holds a famous mango festival."],
+[1,"islamabad","The National Art Gallery of Pakistan is in which city?","Islamabad","Lahore","Karachi","Peshawar","It opened in 2007 near Parliament House."],
+[1,"islamabad","Islamabad's Rose and Jasmine Garden is famous for its yearly what?","Flower show","Book fair","Kite festival","Car rally","Its rose beds are at their best in spring."],
+[1,"islamabad","Pindi Point, with a famous chairlift, is in which hill town?","Murree","Nathia Gali","Abbottabad","Shogran","It looks out towards Rawalpindi on clear days."],
+[1,"lahore","Which is Pakistan's second-largest city?","Lahore","Faisalabad","Rawalpindi","Islamabad","Only Karachi has more people."],
+[1,"islamabad","The Pakistan Day parade on 23 March is held in which city?","Islamabad","Lahore","Karachi","Rawalpindi","It takes place at the Shakarparian parade ground."],
+[2,"lahore","The University of the Punjab, Pakistan's oldest university, was founded in which year?","1882","1947","1900","1921","Its old campus is on The Mall in Lahore."],
+[3,"karachi","The University of Karachi was founded in which year?","1951","1947","1965","1882","It is one of Pakistan's largest universities."],
+[3,"lahore","King Edward Medical University in Lahore was founded in which year?","1860","1947","1920","1890","It began as the Lahore Medical School."],
+[2,"lahore","The Quaid-e-Azam Library stands in which Lahore park?","Bagh-e-Jinnah","Jilani Park","Model Town Park","Iqbal Park","It is housed in the old Montgomery Hall."],
+[3,"lahore","Lahore's Race Course Park, famous for its spring flower show, is now called what?","Jilani Park","Bagh-e-Jinnah","Gulshan-e-Iqbal","Shalamar Park","It hosts the Jashn-e-Baharan festival."],
+[1,"pakistan","What does \"Pakistan Zindabad\" mean?","Long live Pakistan","Pakistan is free","Pakistan is strong","Welcome to Pakistan","It is the most common cheer at national events."],
+[1,"pakistan","The saying \"Der aaye, durust aaye\" means what?","Better late than never","Slow and steady wins","Haste makes waste","Time is money","It is said when someone finally gets it right."],
+[1,"pakistan","\"Ab pachtaye kya hot, jab chidiya chug gayi khet\" is about what?","Regret that comes too late","Hard work paying off","Greedy birds","Sharing with friends","The birds have already eaten the field."],
+[2,"pakistan","\"Naach na jaane, aangan tedha\" mocks someone who does what?","Blames others for their own failure","Dances well","Fixes houses","Brags about money","The dancer blames the uneven courtyard."],
+[1,"pakistan","\"Bandar kya jaane adrak ka swaad\" describes someone who what?","Can't value something fine","Loves spicy food","Works very hard","Is always late","A monkey can't enjoy the taste of ginger."],
+[1,"pakistan","\"Jitni chadar ho, utne paon phailao\" gives which advice?","Live within your means","Sleep early","Help your neighbours","Never give up","Stretch your legs only as far as your sheet."],
+[1,"pakistan","\"Ghar ki murgi, daal barabar\" means what?","We undervalue what we already have","Home food is best","Chicken is cheap","Share your food","Even chicken at home seems as plain as lentils."],
+[2,"pakistan","\"Oont ke munh mein zeera\" describes what?","Far too little for the need","A big surprise","A tasty snack","A lazy person","A cumin seed in a camel's mouth."],
+[1,"pakistan","\"Ek anar, sau bimar\" describes what?","One thing that many people want","A very healthy fruit","A busy hospital","A rich harvest","One pomegranate, a hundred patients."],
+[1,"pakistan","\"Hathi ke daant khane ke aur, dikhane ke aur\" describes what?","Saying one thing and doing another","Strong teeth","Good manners","Big appetite","An elephant's tusks are for show, not for eating."],
+[1,"pakistan","\"Apne munh miyan mitthu\" describes someone who does what?","Praises themselves","Talks to parrots","Eats sweets","Keeps quiet","Mitthu is a pet parrot's name."],
+[1,"pakistan","\"Ulta chor kotwal ko daante\" means what?","The guilty one blames the innocent","Thieves are clever","Police are strict","Crime never pays","The thief scolds the police chief."],
+[1,"pakistan","\"Doodh ka jala, chhaas bhi phoonk phoonk kar peeta hai\" matches which English saying?","Once bitten, twice shy","Don't cry over spilt milk","Too many cooks spoil the broth","Every cloud has a silver lining","Burnt by milk, you blow even on buttermilk."],
+[1,"pakistan","\"Bang-e-Dra\" and \"Bal-e-Jibril\" are poetry books by whom?","Allama Iqbal","Faiz Ahmed Faiz","Mirza Ghalib","Ahmed Faraz","\"Bang-e-Dra\" means \"The Call of the Marching Bell\"."],
+[1,"pakistan","Allama Iqbal wrote \"Shikwa\" and which reply poem?","Jawab-e-Shikwa","Tarana-e-Hind","Saare Jahan Se Accha","Lab Pe Aati Hai Dua","In \"Shikwa\" he complains to God, and in the reply God answers."],
+[2,"karachi","Which poet, known for his long hair and wit, wrote the collection \"Shayad\"?","Jaun Elia","Ahmed Faraz","Munir Niazi","Habib Jalib","He lived in Karachi from 1957."],
+[2,"lahore","Habib Jalib's poem \"Dastoor\" was written against what?","Ayub Khan's 1962 constitution","British rule","The 1965 war","Partition","Its line \"Aise dastoor ko, subh-e-be-noor ko, main nahi manta\" became a protest anthem."],
+[2,"karachi","Josh Malihabadi was given which title?","Shair-e-Inquilab","Shair-e-Mashriq","Bulbul-e-Pakistan","Malik-ul-Shuara","It means \"Poet of the Revolution\"."],
+[2,"karachi","Sadequain was famous as a painter and what?","Calligrapher","Architect","Singer","Sculptor of statues","His huge murals hang in Frere Hall and Lahore Museum."],
+[1,"lahore","Abdur Rahman Chughtai is famous as what?","A painter","A poet","A cricketer","A singer","His flowing style drew on Mughal and Persian miniatures."],
+[2,"lahore","Artist Gulgee was best known for what kind of art?","Calligraphy paintings","Truck art","Pottery","Photography","He was born in Peshawar and trained as an engineer before turning to art."],
+[2,"peshawar","In Pashtunwali, the Pashtun code of life, what is \"melmastia\"?","Hospitality to guests","Revenge","Courage in battle","Respect for elders","A Pashtun host will look after any guest, even a stranger."],
+[2,"quetta","Landi, a winter dish of Balochistan and KP, is what kind of meat?","Dried, salted lamb","Smoked fish","Minced beef kebab","Fried chicken","Whole sheep are salted and hung to dry in the cold winds."],
+[1,"karachi","Mazar-e-Quaid in Karachi is covered in what?","White marble","Red sandstone","Blue tiles","Grey granite","Its arches are fitted with copper grilles."],
+[1,"pakistan","\"Jaisi karni, waisi bharni\" means what?","You reap what you sow","Work hard, play hard","Waste not, want not","Slow and steady wins","Whatever you do comes back to you."],
+[2,"pakistan","\"Khoda pahar, nikla chooha\" describes what?","A big effort with a tiny result","A brave mouse","A hard climb","A hidden treasure","They dug up a mountain and found a mouse."],
+[2,"pakistan","\"Aasman se gira, khajoor mein atka\" means what?","Out of one trouble into another","A lucky escape","A sweet surprise","Reaching the top","Fell from the sky and got stuck in a date palm."],
+[1,"pakistan","\"Ek aur ek gyarah\" means what?","Together we are stronger","Maths is easy","Count your blessings","Two is company","One and one side by side make eleven."],
+[2,"pakistan","\"Sau sunar ki, ek lohar ki\" means what?","One strong blow beats many small ones","Gold is better than iron","Hard work pays","Many hands make light work","A hundred taps of the goldsmith, one blow of the blacksmith."],
+[1,"pakistan","\"Daal mein kuch kaala hai\" means what?","Something is suspicious","The food is burnt","Someone is hungry","It's dinner time","Something black in the lentils means something is not right."],
+[2,"pakistan","\"Naam bade aur darshan chhote\" describes what?","A big name with little behind it","A famous shrine","A tall person","A shy star","The name is grand, but the real thing disappoints."],
+[2,"pakistan","\"Saanp bhi mar jaye aur lathi bhi na toote\" describes what?","Solving a problem without any loss","A snake charmer's trick","A broken stick","Running away from danger","Kill the snake without breaking your stick."],
+[2,"pakistan","Amar Ayyar, from old Urdu tales, is a famous what?","Trickster hero","Mughal king","Cricketer","Poet","His magic bag, the zambeel, could hold anything."],
+[2,"lahore","\"Taleem-o-Tarbiat\" is a long-running what?","Children's magazine","TV channel","School in Lahore","Cricket team","It has been published since 1941."],
+[2,"multan","In Saraiki, the word \"meda\" means what?","My","Your","Our","Their","Pathanay Khan sang \"Meda Ishq Vi Tun\", meaning \"You are my love\"."],
+[1,"islamabad","What does the name \"Islamabad\" mean?","City of Islam","Land of the Pure","City of Gardens","Green Capital","\"Abad\" means a settled place, so the name means a place of Islam."],
+[2,"islamabad","Islamabad's Jinnah Super Market is in which sector?","F-7","F-6","G-9","E-7","Its official name is F-7 Markaz."],
+[1,"multan","Multani mitti, used in face packs, is a kind of what?","Clay","Sea salt","Rice flour","Sandalwood","This clay, also called fuller's earth, takes its name from Multan."],
+[3,"islamabad","The architect of Islamabad's Faisal Mosque came from which country?","Turkey","Saudi Arabia","Egypt","Iran","Vedat Dalokay shaped it like a desert tent."]],"sport":[[3,"pakistan","In 1999 Wasim Akram took hat-tricks in two Tests in a row against which team?","Sri Lanka","India","Bangladesh","Zimbabwe","Both came in the Asian Test Championship, a rare double for any bowler."],
+[1,"pakistan","Abdul Qadir was famous for which kind of bowling?","Leg-spin","Fast bowling","Off-spin","Swing bowling","His bouncing run-up and googly kept wrist spin alive in the 1980s."],
+[2,"pakistan","Shahid Afridi's 37-ball ODI hundred in 1996 came against which team?","Sri Lanka","India","Kenya","Zimbabwe","It came in Nairobi in his first ODI innings and stood as the world record for over 17 years."],
+[2,"pakistan","How did Misbah-ul-Haq celebrate his 2016 Test hundred at Lord's?","Push-ups","A cartwheel","A dance","Kneeling","It was a thank-you to the army trainers who got the team fit before the tour."],
+[2,"pakistan","Imran Khan's last international match was which game?","The 1992 World Cup final","The 1987 World Cup semi-final","The 1996 World Cup final","A 1994 Test in Lahore","He was 39 and lifted the trophy in Melbourne."],
+[3,"pakistan","Who took the catch that won the 1992 World Cup final?","Ramiz Raja","Wasim Akram","Moin Khan","Aamir Sohail","He caught Richard Illingworth off Imran Khan's bowling."],
+[1,"pakistan","Before 2005, Mohammad Yousuf played under which name?","Yousuf Youhana","Yousuf Khan","Yousuf Ahmed","Yousuf Malik","In 2006 he scored 1,788 Test runs in a single calendar year."],
+[1,"karachi","Karachi's main international cricket ground is called what?","National Stadium","Gaddafi Stadium","Niaz Stadium","Iqbal Stadium","Its first Test, in 1955, was against India. Since 2022 it has also carried the name National Bank Cricket Arena."],
+[2,"lahore","Babar Azam is a cousin of which cricketing brothers?","The Akmals","The Mohammads","The Elahis","The Malik brothers","Kamran, Umar and Adnan Akmal all played for Pakistan."],
+[1,"pakistan","Waqar Younis was famous for which deadly ball?","The inswinging yorker","The googly","The doosra","The slower bouncer","Late reverse swing took many of his wickets bowled or LBW."],
+[2,"pakistan","Which Pakistani batter was nicknamed the \"Asian Bradman\"?","Zaheer Abbas","Javed Miandad","Hanif Mohammad","Inzamam-ul-Haq","He is the only Asian batter to score 100 first-class hundreds."],
+[2,"lahore","Lahore Qalandars won their first PSL title in which year?","2022","2019","2020","2024","Shaheen Shah Afridi was captain, and they won again in 2023."],
+[2,"karachi","Karachi Kings won their first PSL title in which year?","2020","2016","2018","2023","The final was played at home, in Karachi."],
+[2,"peshawar","\"Zalmi\", as in Peshawar Zalmi, is Pashto for what?","Youth","Lions","Warriors","Eagles","The team's name is a nod to its young fans."],
+[2,"multan","Multan Sultans joined the PSL in which season?","2018","2016","2017","2020","They became the league's sixth team."],
+[2,"pakistan","Pakistan's third Olympic hockey gold came at which Games?","Los Angeles 1984","Moscow 1980","Seoul 1988","Munich 1972","The first two came in Rome 1960 and Mexico City 1968."],
+[2,"pakistan","Hassan Sardar, star of the 1982 Hockey World Cup, played in which position?","Centre-forward","Goalkeeper","Full-back","Defensive midfielder","Pakistan won that World Cup in Bombay."],
+[3,"lahore","Pakistan hosted the 1990 Hockey World Cup in which city?","Lahore","Karachi","Islamabad","Faisalabad","Pakistan reached the final but lost to the Netherlands."],
+[2,"pakistan","The Champions Trophy in hockey was the idea of which Pakistani?","Air Marshal Nur Khan","Abdul Hafeez Kardar","Ayub Khan","Islahuddin Siddiqui","The first one was played in Lahore in 1978."],
+[1,"pakistan","Shahbaz Ahmed, a 1994 World Cup winner, played which sport?","Hockey","Squash","Cricket","Football","He was named player of the tournament at the 1990 and 1994 World Cups."],
+[2,"pakistan","Hockey star Sohail Abbas was famous for scoring from what?","Penalty corners","Free kicks","Long shots","Headers","His drag-flicks made him one of the highest scorers in hockey history."],
+[2,"karachi","Squash legend Jahangir Khan won the British Open how many times in a row?","10","5","7","12","His run lasted from 1982 to 1991."],
+[2,"multan","Javelin champion Arshad Nadeem grew up near which town?","Mian Channu","Burewala","Okara","Sahiwal","Mian Channu is in Khanewal district, near Multan."],
+[2,"pakistan","Arshad Nadeem won Commonwealth Games gold in 2022 in which city?","Birmingham","Glasgow","Gold Coast","Delhi","His 90.18 m throw there was the first over 90 m by a South Asian."],
+[1,"pakistan","Pakistan's first Olympic medal, in 1956, came in which sport?","Hockey","Wrestling","Boxing","Athletics","It was a silver in Melbourne, after a final loss to India."],
+[3,"pakistan","Muhammad Bashir won Olympic bronze in 1960 in which sport?","Wrestling","Boxing","Weightlifting","Athletics","He was Pakistan's first individual Olympic medallist."],
+[1,"islamabad","Jinnah Stadium, Pakistan's main athletics stadium, is in which city?","Islamabad","Lahore","Karachi","Peshawar","It is part of the Pakistan Sports Complex."],
+[2,"islamabad","Leg-spinner Shadab Khan is from which city?","Mianwali","Islamabad","Sargodha","Attock","He made his Pakistan debut in 2017, aged 18."],
+[1,"pakistan","Fast bowler Hasan Ali is known for which wicket celebration?","The \"generator\"","The salute","The aeroplane","The bow","He was Player of the Tournament at the 2017 Champions Trophy."],
+[3,"pakistan","Pakistan's first ODI, in 1973, was against which team?","New Zealand","England","Australia","India","It was played in Christchurch."],
+[1,"pakistan","Pakistan lost the 1999 World Cup final to which team?","Australia","South Africa","India","Sri Lanka","The final was played at Lord's."],
+[1,"pakistan","Pakistan lost the 2022 T20 World Cup final to which team?","England","India","Australia","New Zealand","It was played at the MCG in Melbourne, where Pakistan won in 1992."],
+[1,"pakistan","Pakistan co-hosted the 1996 Cricket World Cup with India and which country?","Sri Lanka","Bangladesh","UAE","Kenya","Sri Lanka also went on to win the tournament."],
+[2,"lahore","The 1996 Cricket World Cup final was played in which city?","Lahore","Karachi","Kolkata","Colombo","Sri Lanka beat Australia at the Gaddafi Stadium."],
+[2,"pakistan","Saeed Anwar's famous 194 in 1997 came against which team?","India","Australia","Sri Lanka","England","It came in Chennai and stayed the highest score in men's ODIs for almost 13 years."],
+[1,"pakistan","Who was the first bowler to take 500 ODI wickets?","Wasim Akram","Waqar Younis","Muttiah Muralitharan","Shoaib Akhtar","He reached it at the 2003 World Cup."],
+[1,"pakistan","The 1992 Cricket World Cup was held in Australia and which country?","New Zealand","South Africa","England","Sri Lanka","It was the first World Cup with coloured clothes and a white ball."],
+[3,"pakistan","Pakistan won the 1994 Hockey World Cup in which city?","Sydney","Lahore","London","Utrecht","They beat the Netherlands on penalty strokes in the final."],
+[2,"islamabad","Islamabad United won their second PSL title in which year?","2018","2017","2019","2021","They won a third title in 2024."],
+[1,"islamabad","What is Islamabad United's team colour?","Red","Green","Blue","Yellow","They play their home matches at Pindi Cricket Stadium in Rawalpindi."],
+[2,"pakistan","Who captained Pakistan at the 1999 World Cup?","Wasim Akram","Moin Khan","Aamir Sohail","Saeed Anwar","Pakistan reached the final that year."],
+[3,"pakistan","Who was the top wicket-taker at the 2009 T20 World Cup?","Umar Gul","Saeed Ajmal","Shahid Afridi","Mohammad Aamer","He became the first bowler to take five wickets in a T20 international."],
+[2,"pakistan","Who was Player of the Match in the 2009 T20 World Cup final?","Shahid Afridi","Younis Khan","Umar Gul","Kamran Akmal","He made 54 not out against Sri Lanka at Lord's."],
+[3,"karachi","How many of the Mohammad brothers, including Hanif, played Test cricket for Pakistan?","Four","Two","Three","Five","Wazir, Hanif, Mushtaq and Sadiq all wore the Test cap."],
+[3,"lahore","Batter Majid Khan was a cousin of which Pakistan captain?","Imran Khan","Javed Miandad","Zaheer Abbas","Asif Iqbal","Majid also scored Pakistan's first ODI hundred."],
+[1,"pakistan","Pakistan lost the first T20 World Cup final, in 2007, to which team?","India","Australia","Sri Lanka","England","The final in Johannesburg went to the last over."],
+[2,"pakistan","Whose scoop shot was caught to end the 2007 T20 World Cup final?","Misbah-ul-Haq","Shoaib Malik","Younis Khan","Shahid Afridi","Pakistan lost by just 5 runs."],
+[3,"pakistan","Pakistan's women won cricket gold at the 2010 Asian Games in which city?","Guangzhou","Incheon","Doha","Dhaka","They won gold again at Incheon in 2014."],
+[1,"multan","Samiullah Khan, called the \"Flying Horse\", starred in which sport?","Hockey","Cricket","Squash","Athletics","The fast left winger was from Bahawalpur."],
+[3,"karachi","Jahangir Khan won his first World Open squash title at what age?","17","15","21","19","That 1981 win made him the youngest world champion."],
+[2,"pakistan","Sprinter Abdul Khaliq was nicknamed what?","The Flying Bird of Asia","The Rawalpindi Express","The Flying Horse","The Black Panther","He won 100 m gold at the 1954 Asian Games in Manila."],
+[3,"pakistan","Naseem Hameed was called South Asia's fastest woman after winning 100 m gold at which 2010 Games?","South Asian Games","Asian Games","Commonwealth Games","Olympic Games","She won the race in Dhaka."],
+[1,"pakistan","Arslan Ash is a world champion in which video game?","Tekken","FIFA","PUBG","Street Fighter","He won both EVO Japan and EVO in 2019."],
+[1,"islamabad","Pindi Cricket Stadium is in which city?","Rawalpindi","Islamabad","Attock","Jhelum","It hosted its first Test in 1993."],
+[2,"pakistan","Faisalabad's Test cricket ground is called what?","Iqbal Stadium","Niaz Stadium","Jinnah Stadium","Bugti Stadium","It is named after the poet Allama Iqbal."],
+[1,"quetta","Bugti Stadium is in which city?","Quetta","Sibi","Gwadar","Turbat","It was called the Racecourse Ground until 1989."],
+[1,"pakistan","The 2020 PSL was the first season played fully in which country?","Pakistan","UAE","Sri Lanka","Qatar","Earlier seasons were played mostly in the UAE."],
+[2,"pakistan","Inzamam-ul-Haq's quick 60 in the 1992 World Cup semi-final came against which team?","New Zealand","England","Australia","South Africa","The semi-final was played in Auckland."],
+[2,"lahore","Pakistan lost the 1987 World Cup semi-final in Lahore to which team?","Australia","England","India","West Indies","Pakistan co-hosted that World Cup with India."],
+[3,"pakistan","Who was Pakistan's captain when they won a Test series in India for the first time, in 1987?","Imran Khan","Javed Miandad","Zaheer Abbas","Wasim Akram","The deciding Test in Bangalore was won by 16 runs."],
+[2,"pakistan","Off-spinner Saeed Ajmal is from which city?","Faisalabad","Sialkot","Gujranwala","Sargodha","He was the world's top-ranked ODI bowler in the early 2010s."],
+[1,"karachi","Former Pakistan captain Sarfaraz Ahmed is from which city?","Karachi","Lahore","Quetta","Hyderabad","He led Pakistan to the 2017 Champions Trophy title."],
+[2,"pakistan","The first PSL season, in 2016, was played in which country?","UAE","Pakistan","Qatar","Sri Lanka","The matches were in Dubai and Sharjah, and Islamabad United won."],
+[3,"pakistan","Aisam-ul-Haq Qureshi's \"Indo-Pak Express\" doubles partner was who?","Rohan Bopanna","Leander Paes","Mahesh Bhupathi","Sania Mirza","The Pakistani and Indian pair reached the 2010 US Open doubles final together."],
+[2,"pakistan","Shoaib Akhtar's 161.3 km/h ball at the 2003 World Cup was bowled against which team?","England","India","Australia","South Africa","It was the first ball officially timed above 100 mph."],
+[1,"pakistan","Who was Man of the Match in the 1992 World Cup final?","Wasim Akram","Imran Khan","Inzamam-ul-Haq","Javed Miandad","He bowled Allan Lamb and Chris Lewis with two balls in a row."]],"music":[[2,"karachi","\"Sar Kiye Yeh Pahar\" was a hit for which band?","Strings","Vital Signs","Junoon","Noori","Strings formed in Karachi in 1988."],
+[1,"pakistan","Junaid Jamshed was the lead singer of which band?","Vital Signs","Strings","Junoon","Awaz","He sang \"Dil Dil Pakistan\" with them in 1987."],
+[2,"pakistan","The war song \"Ae Rah-e-Haq Ke Shaheedo\" was sung by whom?","Naseem Begum","Noor Jehan","Mehnaz","Runa Laila","It was written for the soldiers of the 1965 war."],
+[3,"pakistan","Who wrote the words of \"Dil Dil Pakistan\"?","Nisar Nasik","Hafeez Jalandhari","Ahmed Faraz","Jamiluddin Aali","Vital Signs released it in 1987."],
+[2,"lahore","Mustafa Zahid became famous as the singer of which band?","Roxen","Fuzon","Call","Noori","Roxen's songs became hits in Bollywood films like \"Awarapan\"."],
+[1,"pakistan","Ali Zafar made his Bollywood debut in which 2010 comedy?","Tere Bin Laden","Mere Brother Ki Dulhan","Kill Dil","London Paris New York","He played a young Pakistani reporter dreaming of America."],
+[2,"pakistan","Atif Aslam's song \"Woh Lamhe\" was used in which Bollywood film?","Zeher","Race","Murder","Tum Bin","The film came out in 2005 and made Atif a star in India."],
+[2,"pakistan","\"Purani Jeans\" was a 1990s hit for which singer?","Ali Haider","Ali Zafar","Jawad Ahmad","Haroon","It is still played at college farewells."],
+[2,"lahore","Fawad Khan was once lead singer of which band?","EP (Entity Paradigm)","Noori","Call","Roxen","EP reached the 2002 Pepsi Battle of the Bands final and lost narrowly to Aaroh."],
+[2,"lahore","\"Laree Chootee\" was a hit for which band?","Call","EP","Jal","Fuzon","It was used in the Bollywood film \"Ek Chalis Ki Last Local\"."],
+[1,"sindh","Sanam Marvi is best known for singing what?","Sufi folk music","Rap","Rock","Film ghazals","She comes from a family of folk singers in Sindh."],
+[2,"sindh","Folk singer Allan Faqir made \"Allah Hi Allah Kiya Karo\" famous with whom?","Muhammad Ali Shehki","Alamgir","Ahmed Rushdi","Mehdi Hassan","Allan Faqir was famous for dancing as he sang."],
+[3,"quetta","Akhtar Chanal Zehri is famous for singing in which languages?","Balochi and Brahui","Pashto and Dari","Sindhi and Siraiki","Punjabi and Hindko","His Coke Studio song \"Laili Jaan\" introduced him to a new generation."],
+[2,"pakistan","Sain Zahoor sings while playing which folk instrument?","Ektara","Sitar","Sarangi","Rubab","In 2006 the BBC named him Best Voice of the Year."],
+[3,"lahore","Which folk singer is famous for \"Saada Chirryan Da Chamba\"?","Tufail Niazi","Alam Lohar","Shaukat Ali","Inayat Hussain Bhatti","He often sang on PTV after it started in 1964."],
+[2,"multan","Pathanay Khan is famous for which Saraiki kafi?","Meda Ishq Vi Tun","Lambi Judaai","Tu Kuja Man Kuja","Sanu Ik Pal Chain","He came from Kot Addu in south Punjab."],
+[2,"islamabad","Attaullah Khan Esakhelvi takes his name from which town?","Isa Khel","Mianwali","Bhakkar","Layyah","Isa Khel is in Mianwali district."],
+[2,"pakistan","Which folk singer is famous for \"Mera Laung Gawacha\"?","Musarrat Nazir","Reshma","Naseebo Lal","Abida Parveen","She was also a well-known film actress in the 1950s."],
+[3,"pakistan","\"Insha Ji Utho\" is a famous ghazal sung by whom?","Ustad Amanat Ali Khan","Mehdi Hassan","Ghulam Ali","Jagjit Singh","The words are by the poet Ibn-e-Insha."],
+[3,"pakistan","Ustad Salamat Ali Khan belonged to which classical gharana?","Sham Chaurasi","Patiala","Gwalior","Kirana","He sang in duo with his brother Nazakat Ali Khan."],
+[1,"karachi","\"Bhar Do Jholi Meri\" is a famous qawwali by which group?","Sabri Brothers","Nusrat Fateh Ali Khan","Rizwan-Muazzam","Aziz Mian","The Sabri Brothers were from Karachi."],
+[1,"pakistan","Aziz Mian was a famous what?","Qawwal","Pop singer","Rock guitarist","Film composer","He was known for long, fiery qawwalis like \"Main Sharabi\"."],
+[3,"pakistan","Rahat Fateh Ali Khan's first Bollywood hit \"Man Ki Lagan\" was from which film?","Paap","Kalyug","Murder","Gangster","The film came out in 2003."],
+[3,"pakistan","The words of Coke Studio's \"Afreen Afreen\" were written by whom?","Javed Akhtar","Faiz Ahmed Faiz","Ahmed Faraz","Gulzar","Nusrat Fateh Ali Khan sang the original in 1996."],
+[2,"karachi","\"Tajdar-e-Haram\" was first made famous by which group?","Sabri Brothers","Nusrat Fateh Ali Khan","Abida Parveen","Fareed Ayaz","Atif Aslam's Coke Studio version came decades later."],
+[2,"pakistan","Singer Abdul Hannan is known for which song?","Bikhra","Pasoori","Kana Yaari","Jo Tu Na Mila","His soft indie songs spread on YouTube."],
+[2,"karachi","Nazia and Zoheb Hassan's 1981 album was called what?","Disco Deewane","Star","Young Tarang","Camera Camera","It was a hit across Asia and even in Brazil."],
+[2,"karachi","The Benjamin Sisters became famous on PTV for singing what?","National songs","Qawwalis","Rap","Film ghazals","Their \"Khayal Rakhna\" is a favourite on Independence Day."],
+[1,"pakistan","Runa Laila's most famous song is which Sufi classic?","Dama Dam Mast Qalandar","Bhar Do Jholi","Tajdar-e-Haram","Allah Hoo","She started her career in Karachi in the 1960s."],
+[1,"pakistan","The national song \"Watan Ki Mitti Gawah Rehna\" was sung by whom?","Nayyara Noor","Noor Jehan","Shahnaz Begum","Abida Parveen","It honours the soldiers who gave their lives for Pakistan."],
+[3,"karachi","Who composed the music for \"Jeevay Jeevay Pakistan\"?","Sohail Rana","Nisar Bazmi","Khwaja Khurshid Anwar","Robin Ghosh","He composed many national songs for PTV."],
+[2,"pakistan","Who sang the national song \"Jeevay Jeevay Pakistan\"?","Shahnaz Begum","Nayyara Noor","Noor Jehan","Mehnaz","Its words are by Jamiluddin Aali."],
+[2,"sindh","The alghoza, a Sindhi and Punjabi folk instrument, is a pair of what?","Flutes","Drums","Strings","Bells","The player blows both flutes at once."],
+[3,"sindh","The borindo is a folk instrument made of what?","Clay","Bamboo","Metal","Leather","It is a hollow clay ball with holes, played in Sindh."],
+[2,"pakistan","Ustad Rais Khan was a master of which instrument?","Sitar","Tabla","Sarangi","Santoor","He moved from India to Pakistan in 1986."],
+[1,"lahore","Ustad Tari Khan is a world-famous player of which instrument?","Tabla","Sitar","Flute","Harmonium","He was born in Lahore into the Punjab gharana."],
+[1,"lahore","Salman Ahmad plays guitar in which band?","Junoon","Strings","Noori","Vital Signs","Junoon's 1997 album \"Azadi\" sold over a million copies."],
+[2,"karachi","Singer Shehzad Roy runs which education charity?","Zindagi Trust","Edhi Foundation","The Citizens Foundation","Akhuwat","It turned around government schools in Karachi."],
+[2,"pakistan","Who sang \"Woh Humsafar Tha\", the title song of \"Humsafar\"?","Quratulain Balouch","Abida Parveen","Hadiqa Kiani","Meesha Shafi","The words come from a ghazal by Naseer Turabi."],
+[1,"lahore","Which band, with Atif Aslam on vocals, released \"Aadat\" in 2003?","Jal","Call","Noori","Strings","Atif left the band soon after and went solo."],
+[3,"pakistan","Mehdi Hassan's ghazal \"Ranjish Hi Sahi\" was written by which poet?","Ahmed Faraz","Faiz Ahmed Faiz","Parveen Shakir","Mirza Ghalib","Mehdi Hassan's version made it one of the best-known Urdu ghazals."],
+[2,"pakistan","Coke Studio's \"Tu Kuja Man Kuja\" was sung by Shiraz Uppal and whom?","Rafaqat Ali Khan","Rahat Fateh Ali Khan","Atif Aslam","Ali Zafar","The words are a Persian Sufi poem."],
+[2,"lahore","Abrar-ul-Haq's charity, which runs a hospital in Narowal, is called what?","Sahara for Life Trust","Shaukat Khanum Trust","The Indus Hospital","Akhuwat","The trust has run health services around Narowal since 1998."],
+[1,"pakistan","Rapper Bohemia raps mainly in which language?","Punjabi","Urdu","English","Pashto","He was born in Karachi, grew up in Peshawar and moved to the US at 13."],
+[2,"pakistan","Singer Arooj Aftab won a Grammy in 2022 for which song?","Mohabbat","Pasoori","Afreen","Sayonee","She was the first Pakistani woman to win a Grammy."],
+[3,"pakistan","Nusrat Fateh Ali Khan worked with which singer on the 1995 film \"Dead Man Walking\"?","Eddie Vedder","Peter Gabriel","Sting","Bono","Their songs together appeared on the film's soundtrack."],
+[3,"pakistan","Which British band remixed Nusrat Fateh Ali Khan's \"Mustt Mustt\"?","Massive Attack","Coldplay","Oasis","U2","The remix became a hit in British clubs."],
+[2,"lahore","Malika Pukhraj is famous for singing which nazm?","Abhi To Main Jawan Hoon","Lambi Judaai","Dama Dam Mast Qalandar","Chupke Chupke","Her daughter Tahira Syed also became a well-known singer."],
+[1,"peshawar","Gul Panra is a star of which music?","Pashto music","Balochi music","Sindhi music","Saraiki music","She is from Peshawar."],
+[2,"pakistan","\"Bin Tere Kya Hai Jeena\" was a hit for which singer?","Jawad Ahmad","Ali Haider","Ali Zafar","Haroon","He later went into politics."],
+[2,"pakistan","Haroon and Fakhir were members of which 1990s band?","Awaz","Strings","Vital Signs","Junoon","Both later had solo careers."],
+[1,"pakistan","\"Lab Pe Aati Hai Dua\", sung in schools, was written by whom?","Allama Iqbal","Faiz Ahmed Faiz","Hafeez Jalandhari","Ahmed Faraz","Iqbal wrote it as a children's prayer in 1902."],
+[1,"pakistan","\"Allah Hoo\" is a famous qawwali by which singer?","Nusrat Fateh Ali Khan","Abida Parveen","Mehdi Hassan","Atif Aslam","His version often ran for over half an hour."],
+[1,"karachi","Fareed Ayaz and Abu Muhammad are famous for what?","Qawwali","Rock music","Rap","Classical sitar","They come from the Qawwal Bachon Ka Gharana."],
+[1,"lahore","Rizwan and Muazzam, nephews of Nusrat Fateh Ali Khan, sing what?","Qawwali","Pop","Rock","Folk Pashto songs","They toured the world with their uncle's group."],
+[3,"pakistan","Mehdi Hassan's \"Gulon Mein Rang Bhare\" uses the words of which poet?","Faiz Ahmed Faiz","Ahmed Faraz","Allama Iqbal","Jaun Elia","It is one of his best-loved ghazals."],
+[3,"lahore","Madam Noor Jehan was born with which name?","Allah Wasai","Noor Bano","Zubaida Khanum","Mumtaz Begum","She took the name Noor Jehan when she began acting."],
+[2,"pakistan","\"Aankhon Ke Saagar\" was a hit for which singer?","Shafqat Amanat Ali","Rahat Fateh Ali Khan","Atif Aslam","Ali Zafar","It became one of the best-known Pakistani songs of the early 2000s."],
+[2,"lahore","The band Overload is famous for which instruments?","Drums and dhol","Violins","Flutes","Guitars only","Their shows mix rock with Punjabi drumming."],
+[2,"lahore","Soch The Band is known for which song?","Bol Hu","Sayonee","Pasoori","Dil Dil Pakistan","Its singer Adnan Dhool sings with a deep, folk-style voice."],
+[2,"pakistan","Sajjad Ali's 1990s hit \"Babia\" was sung in which style?","Pop","Qawwali","Classical","Rap","He is known for changing styles from album to album."],
+[1,"pakistan","Who sang the 1987 hit \"Hawa Hawa\"?","Hasan Jahangir","Alamgir","Ahmed Rushdi","Junaid Jamshed","It became a hit across South Asia and is still remixed today."],
+[2,"pakistan","Farida Khanum is best remembered for which ghazal?","Aaj Jaane Ki Zid Na Karo","Ranjish Hi Sahi","Chupke Chupke Raat Din","Hungama Hai Kyun Barpa","She sang it again on Coke Studio in 2015."],
+[1,"lahore","Which instrument does Arif Lohar play while he sings?","Chimta","Dhol","Tabla","Harmonium","The chimta is a pair of long metal tongs with jingles, made famous by his father Alam Lohar."],
+[2,"pakistan","Nusrat Fateh Ali Khan was born in which city?","Faisalabad","Lahore","Multan","Jhang","The city was still called Lyallpur when he was born there in 1948."]],"show":[[1,"karachi","Which long-running sitcom features Nabeel, Khoobsurat and Momo?","Bulbulay","Fifty Fifty","Khwaja and Son","Dhoom Machale","It first aired in 2009 on ARY Digital."],
+[1,"karachi","Who plays Khoobsurat in \"Bulbulay\"?","Ayesha Omar","Hina Dilpazeer","Mahira Khan","Saba Qamar","She is also a singer."],
+[2,"karachi","Who plays Momo in \"Bulbulay\"?","Hina Dilpazeer","Ayesha Omar","Bushra Ansari","Saba Qamar","She is known for playing many different characters in one show."],
+[1,"pakistan","\"Tere Bin\" (2022) starred Wahaj Ali and whom?","Yumna Zaidi","Hania Aamir","Sajal Aly","Mahira Khan","Its episodes drew huge audiences on YouTube."],
+[2,"pakistan","The drama \"Dastaan\" (2010) is set during which event?","The Partition of 1947","The 1965 war","The 1971 war","Mughal times","It was based on Razia Butt's novel \"Bano\"."],
+[2,"pakistan","Who directed the army drama \"Alpha Bravo Charlie\" (1998)?","Shoaib Mansoor","Haissam Hussain","Sarmad Khoosat","Bilal Lashari","It followed three young army officers."],
+[2,"pakistan","In the PTV classic \"Andheraa Ujaala\", Qavi Khan played what?","A police officer","A doctor","A teacher","A pilot","It aired on PTV in 1984 and 1985."],
+[2,"karachi","Which famous stage play made Umer Sharif a household name?","Bakra Qistoon Pe","Loose Talk","Fifty Fifty","Taleem-e-Balighan","Its video tapes travelled all over South Asia."],
+[2,"pakistan","Sajal Aly played Sridevi's daughter in which 2017 Bollywood film?","Mom","Hindi Medium","Raees","Khoobsurat","It was Sridevi's last film in a lead role."],
+[2,"karachi","In the film \"Cake\" (2018), Aamina Sheikh and Sanam Saeed play what?","Sisters","Best friends","Rival lawyers","Mother and daughter","It was Pakistan's entry for the Oscars that year."],
+[2,"lahore","The film \"Bol\" (2011) was directed by whom?","Shoaib Mansoor","Asim Abbasi","Nabeel Qureshi","Saim Sadiq","It starred Humaima Malick, Mahira Khan and Atif Aslam."],
+[1,"pakistan","Who played Teefa in \"Teefa in Trouble\" (2018)?","Ali Zafar","Fawad Khan","Humayun Saeed","Fahad Mustafa","It was his first lead role in a Pakistani film."],
+[2,"karachi","\"Na Maloom Afraad\" (2014) starred Fahad Mustafa, Javed Sheikh and whom?","Mohsin Abbas Haider","Hamza Ali Abbasi","Ahmed Ali Butt","Danish Taimoor","It was directed by Nabeel Qureshi."],
+[2,"karachi","In \"Actor in Law\" (2016), Fahad Mustafa played a young what?","Lawyer","Policeman","Doctor","Journalist","Indian actor Om Puri played his father."],
+[2,"pakistan","\"Superstar\" (2019) starred Mahira Khan and whom?","Bilal Ashraf","Fawad Khan","Humayun Saeed","Shehzad Sheikh","Its songs include \"In Dinon\", sung by Atif Aslam."],
+[3,"quetta","\"Moor\" (2015), about a railway station in Balochistan, was made by which director?","Jami","Bilal Lashari","Asim Abbasi","Saim Sadiq","\"Moor\" means \"mother\" in Pashto."],
+[1,"karachi","\"3 Bahadur\" (2015) was Pakistan's first what?","Animated feature film","Superhero TV series","3D horror film","Silent film","Sharmeen Obaid-Chinoy produced it."],
+[1,"pakistan","\"The Donkey King\" (2018) is what kind of film?","An animated comedy","A war film","A documentary","A horror film","Its hero is a donkey named Mangu."],
+[2,"karachi","Film star Waheed Murad was nicknamed what?","The Chocolate Hero","The King of Comedy","The Tragedy King","The Little Master","His 1966 film \"Armaan\" was a huge hit."],
+[3,"karachi","The 1977 film \"Aina\" is famous for what?","Being Pakistan's longest-running film in cinemas","Being the first colour film","Being shot in one day","Having no songs","It ran for about 400 weeks, with Nadeem and Shabnam in the lead."],
+[2,"lahore","Sohail Ahmed's famous character in \"Hasb-e-Haal\" is called what?","Azizi","Nastoor","Uncle Sargam","Momo","The show mixed news with comedy."],
+[1,"lahore","Aftab Iqbal hosted which comedy show?","Khabarnaak","Loose Talk","Jeeto Pakistan","Neelam Ghar","It mixed the news with comic sketches."],
+[2,"karachi","The series \"Churails\" (2020) was released on which platform?","ZEE5","Netflix","Amazon Prime","PTV","It was released under ZEE5's Zindagi label."],
+[2,"karachi","Iman Vellani, who plays Ms. Marvel, was born in which city?","Karachi","Lahore","Toronto","London","She grew up in Canada."],
+[2,"pakistan","Riz Ahmed won an Oscar for which short film?","The Long Goodbye","Sound of Metal","Mogul Mowgli","Four Lions","He is British-Pakistani and grew up in London."],
+[2,"pakistan","Sajal Aly starred in which 2022 British romantic comedy?","What's Love Got to Do with It?","Polite Society","Brick Lane","Bend It Like Beckham","Emma Thompson also starred in it."],
+[1,"pakistan","Imran Ashraf played the much-loved character \"Bhola\" in which drama?","Ranjha Ranjha Kardi","Alif","Suno Chanda","Raqs-e-Bismil","Iqra Aziz played his wife."],
+[2,"karachi","The Lux Style Awards began in which year?","2002","1995","2010","1987","They honour film, TV, music and fashion."],
+[2,"lahore","Pakistan's classic film awards, the Nigar Awards, were named after what?","A film magazine","An actress","A studio","A song","Nigar was a weekly Urdu film magazine."],
+[3,"karachi","\"Khuda Ki Basti\" was based on a novel by whom?","Shaukat Siddiqui","Umera Ahmed","Bano Qudsia","Ashfaq Ahmed","PTV made it into a famous drama in 1969."],
+[2,"karachi","\"Kuch Ankahi\" (2023) starred Sajal Aly and whom?","Bilal Abbas Khan","Wahaj Ali","Fahad Mustafa","Imran Ashraf","It aired on ARY Digital."],
+[2,"pakistan","\"Mann Mayal\" (2016) starred Hamza Ali Abbasi and whom?","Maya Ali","Mahira Khan","Sanam Baloch","Ayeza Khan","It aired on Hum TV."],
+[2,"north","The drama \"Diyar-e-Dil\" (2015) was set mostly in which region?","Gilgit-Baltistan","Karachi","Peshawar","Quetta","It starred Osman Khalid Butt and Maya Ali."],
+[3,"pakistan","The classic satire \"Taleem-e-Balighan\" was written by whom?","Khwaja Moinuddin","Anwar Maqsood","Ashfaq Ahmed","Imtiaz Ali Taj","The play pokes fun at an adult literacy class."],
+[2,"lahore","Who plays the lead in the PTV comedy \"Khwaja and Son\"?","Ali Ijaz","Moin Akhtar","Qavi Khan","Ismail Tara","Atta-ul-Haq Qasmi wrote it."],
+[1,"pakistan","\"Suno Chanda\" aired during which month each year?","Ramadan","Muharram","August","December","Its success led to a second season in 2019."],
+[1,"pakistan","The film \"Main Hoon Shahid Afridi\" (2013) is about which sport?","Cricket","Hockey","Squash","Football","Humayun Saeed starred as a coach."],
+[2,"pakistan","\"Load Wedding\" (2018) starred Fahad Mustafa and whom?","Mehwish Hayat","Mahira Khan","Saba Qamar","Hania Aamir","It poked fun at dowry."],
+[1,"pakistan","The film \"Parwaaz Hai Junoon\" (2018) is about cadets in which force?","Air Force","Navy","Army","Police","Hania Aamir and Ahad Raza Mir starred in it."],
+[2,"pakistan","\"Hum Tum\" (2022), a Ramadan drama, starred Sajal Aly and whom?","Ahad Raza Mir","Wahaj Ali","Feroze Khan","Bilal Abbas Khan","It aired on Hum TV during Ramadan."],
+[2,"pakistan","\"Chupke Chupke\" (2021) starred Ayeza Khan and whom?","Osman Khalid Butt","Danish Taimoor","Fahad Mustafa","Feroze Khan","It was a light Ramadan comedy."],
+[2,"pakistan","\"Khaani\" (2017) starred Sana Javed and whom?","Feroze Khan","Imran Abbas","Fawad Khan","Ahsan Khan","Sana Javed played the title role."],
+[2,"pakistan","\"Dhoop Ki Deewar\" (2021), about two families split by war, starred Sajal Aly and whom?","Ahad Raza Mir","Fawad Khan","Wahaj Ali","Feroze Khan","It was released on ZEE5."],
+[2,"pakistan","\"Raqs-e-Bismil\" (2020) starred Imran Ashraf and whom?","Sarah Khan","Mahira Khan","Sajal Aly","Iqra Aziz","It was based on a novel by Hashim Nadeem."],
+[2,"pakistan","\"Jo Bichar Gaye\" (2021) is set during which event?","The 1971 war","Partition in 1947","The 1965 war","The 2005 earthquake","It aired on Geo TV."],
+[2,"pakistan","The drama \"Sang-e-Mah\" (2022) is set among which people?","Pashtun tribes","Kalash villagers","Karachi fishermen","Thar herders","Its title song was sung by Atif Aslam."],
+[2,"lahore","PTV's \"Sunehray Din\" (1991) was about cadets at which academy?","Pakistan Military Academy, Kakul","Naval Academy","Air Force Academy, Risalpur","Police College","Shoaib Mansoor directed it."],
+[2,"quetta","The 1993 PTV drama \"Dasht\" was set in which province?","Balochistan","Sindh","Punjab","Gilgit-Baltistan","It was filmed in the desert landscapes of Balochistan."],
+[2,"lahore","\"Zinda Bhaag\" (2013) was about young men trying to do what?","Go abroad","Win a cricket match","Rob a bank","Climb K2","Naseeruddin Shah played a gangster in it."],
+[3,"pakistan","Which 1959 Pakistani film was set among fishermen in East Pakistan?","Jago Hua Savera","Armaan","Aina","Heer Ranjha","Faiz Ahmed Faiz wrote its screenplay."],
+[1,"lahore","\"Mah-e-Mir\" (2016) is about which poet?","Mir Taqi Mir","Mirza Ghalib","Allama Iqbal","Faiz Ahmed Faiz","Fahad Mustafa played the lead."],
+[2,"lahore","Who played Saadat Hasan Manto in the 2015 Pakistani film \"Manto\"?","Sarmad Khoosat","Fawad Khan","Humayun Saeed","Hamza Ali Abbasi","He also directed the film."],
+[2,"karachi","\"Laal Kabootar\" (2019) is a crime thriller set in which city?","Karachi","Lahore","Peshawar","Quetta","It starred Ahmed Ali Akbar and Mansha Pasha."],
+[3,"karachi","Which British actor played Jinnah in the 1998 film \"Jinnah\"?","Christopher Lee","Ben Kingsley","Anthony Hopkins","Michael Caine","Lee called it the most important role of his career."],
+[3,"sindh","\"Ramchand Pakistani\" (2008) tells of a boy from which region who strays across the border?","Thar","Kashmir","Kurram","Chitral","Nandita Das played his mother."],
+[2,"karachi","Zia Mohyeddin was famous for what?","Reading Urdu prose and poetry aloud","Singing ghazals","Playing cricket","Directing films","He also acted in the film \"Lawrence of Arabia\"."],
+[1,"pakistan","Which 2019 drama followed four friends from Lawrence College, Murree?","Ehd-e-Wafa","Alpha Bravo Charlie","Sunehray Din","Sinf-e-Aahan","It was made with ISPR and aired on Hum TV."],
+[2,"lahore","Who created and voiced the puppet Uncle Sargam?","Farooq Qaiser","Anwar Maqsood","Moin Akhtar","Ismail Tara","Uncle Sargam first appeared on PTV's \"Kaliyan\" in 1976."],
+[1,"karachi","In which PTV comedy did Moin Akhtar disguise himself as a woman?","Rozi","Alif Noon","Fifty Fifty","Tanhaiyan","It was based on the Hollywood film \"Tootsie\"."],
+[2,"pakistan","Fawad Khan made his Bollywood debut in which 2014 film?","Khoobsurat","Kapoor & Sons","Ae Dil Hai Mushkil","Raees","He starred opposite Sonam Kapoor."]]};
+for(const c in QD6)QD[c].push(...QD6[c]);
+
+const QS=[];for(const c of CORDER)QD[c].forEach((a,i)=>QS.push({id:c+i,i,c,d:a[0],s:a[1],q:a[2],a:a[3],w:[a[4],a[5],a[6]],f:a[7],st:a[8]||''}));
 
 /* ================= SOUND ================= */
 let AC=null,muted=store.get('muted',false);
@@ -2201,18 +2610,11 @@ const CH=[
   {k:'hun',n:'Hunza',lv:5,ll:[74.85,36.5],b:'Baltit Fort, apricot blossom, Attabad Lake and the road to China.'},
   {k:'gil',n:'Gilgit',lv:5,ll:[74.0,35.8],b:'The finale: Gilgit, Nanga Parbat, the KKH and the place where three mountain ranges meet.'}]}];
 const LV=[null],STOPS={};
-(function(){let n=1;const taken=new Set(),plan=[];
- CH.forEach((ch,ci)=>{ch.i=ci;ch.from=n;ch.stops.forEach(st=>{st.ch=ci;st.from=n;st.to=n+st.lv-1;n+=st.lv;STOPS[st.k]=st;
-  const pool=QS.filter(q=>q.st===st.k).sort(qsort),need=st.lv*5;let pick;
-  if(pool.length>need){pick=[];for(let i=0;i<need;i++)pick.push(pool[Math.floor(i*pool.length/need)])}else pick=pool.slice();
-  pick.forEach(q=>taken.add(q.id));plan.push({st,pick,need})});ch.to=n-1});
- for(const p of plan){if(p.pick.length>=p.need)continue;const ks=CH[p.st.ch].stops.map(s=>s.k);
-  for(const f of[q=>ks.includes(q.st),q=>q.st==='pk',()=>true]){if(p.pick.length>=p.need)break;
-   for(const q of QS.filter(q=>!taken.has(q.id)&&f(q)).sort(qsort)){if(p.pick.length>=p.need)break;p.pick.push(q);taken.add(q.id)}}
-  p.pick.sort(qsort)}
- for(const p of plan){const st=p.st;for(let k=0;k<st.lv;k++){const num=st.from+k,qs=p.pick.slice(k*5,k*5+5).sort((a,b)=>a.d-b.d);
-  LV[num]={n:num,st:st.k,ch:st.ch,qs:qs.map(q=>q.id),boss:num===CH[st.ch].to,t:Math.round(24-(num-1)*8/99)}}}
-})();
+// The 500 story questions are fixed level by level (the set chosen when the map was made), so adding
+// questions to the bank never moves a question away from the story written for its level.
+const LVQ=[["music4","hist9","hist8","music3","hist7"],["music8","gen6","gen0","hist19","sport11"],["hist36","sport18","sport1","sport37","music10"],["show6","show0","show2","show42","gen50"],["gen55","gen47","music27","gen48","hist47"],["hist20","sport23","show19","hist15","hist30"],["hist34","music17","sport36","show39","show26"],["show37","show25","show32","gen57","music34"],["music36","music33","music32","music39","hist44"],["sport25","show16","hist38","sport32","music16"],["show23","show21","show46","show30","music20"],["hist49","music30","hist40","hist23","sport42"],["music6","hist5","gen5","hist0","gen7"],["gen75","gen18","gen78","gen14","gen79"],["sport7","music12","show9","show5","gen82"],["sport51","show17","show13","show10","hist63"],["gen76","gen77","music11","show41","show34"],["music23","music21","gen84","gen83","gen81"],["gen80","sport52","sport26","show14","hist65"],["hist64","gen85","music46","hist28","music29"],["hist6","gen16","hist81","hist80","gen122"],["gen120","gen118","gen37","gen45","music9"],["hist18","hist32","gen116","gen119","music50"],["gen38","hist94","hist78","hist77","hist93"],["gen166","gen164","gen165","gen163","gen161"],["gen117","gen121","hist95","hist79","hist90"],["hist91","hist75","hist92","gen159","gen158"],["gen9","gen170","gen100","gen101","hist73"],["gen167","hist13","sport15","hist35","gen107"],["gen176","gen179","gen102","gen30","gen29"],["sport46","gen168","gen169","hist86","gen171"],["gen172","gen175","gen174","gen106","gen177"],["gen178","gen41","music48","hist96","hist97"],["hist74","sport56","gen142","gen145","gen146"],["gen105","gen193","gen192","gen184","hist31"],["gen173","gen104","gen103","gen189","gen143"],["gen144","gen180","gen195","gen194","gen191"],["gen190","music52","gen188","gen185","gen186"],["gen187","gen147","gen181","gen182","gen183"],["sport17","sport8","gen10","gen108","gen109"],["gen32","gen34","hist87","sport35","gen113"],["gen111","gen110","gen196","gen42","music47"],["sport55","sport57","gen148","hist82","gen114"],["gen112","gen198","gen197","sport24","gen149"],["gen207","gen203","gen199","gen52","gen53"],["gen27","gen208","gen206","gen205","gen204"],["gen201","gen200","gen54","music53","hist98"],["hist99","hist25","hist100","gen209","gen202"],["music7","hist3","hist2","gen8","gen74"],["gen68","gen70","gen60","gen62","sport9"],["gen67","gen13","sport6","music13","sport3"],["show3","show48","music37","hist42","hist55"],["hist61","hist11","hist12","gen69","gen71"],["gen61","gen65","gen64","music19","sport31"],["music14","show40","show20","gen43","hist59"],["music44","music31","hist52","hist53","hist54"],["hist24","hist57","hist46","sport40","sport21"],["hist60","hist62","gen72","gen73","gen63"],["gen66","sport30","show44","show47","hist58"],["music42","music43","music45","hist56","hist27"],["music1","gen1","hist16","gen15","sport2"],["gen90","gen86","gen20","gen155","hist67"],["hist66","sport13","gen87","gen35","gen91"],["gen89","gen88","sport47","gen152","gen151"],["hist68","gen92","gen93","hist29","gen153"],["hist10","gen11","sport5","gen214","gen94"],["gen95","music51","gen98","hist102","hist69"],["sport14","hist88","show49","gen210","gen211"],["gen212","gen213","gen96","gen97","music49"],["sport58","sport48","sport50","hist71","hist104"],["hist101","gen157","hist17","hist89","gen215"],["gen31","music26","gen99","sport59","sport49"],["hist72","hist70","sport28","hist105","hist103"],["gen223","gen129","gen127","gen216","gen28"],["hist106","gen224","gen226","gen221","gen220"],["gen128","gen123","gen217","gen46","gen225"],["gen126","gen124","gen125","gen218","gen219"],["gen227","gen234","gen239","gen228","gen19"],["gen244","gen233","gen236","gen235","gen241"],["gen240","gen40","gen22","gen39","hist108"],["gen138","gen232","gen231","gen237","gen229"],["gen243","gen242","gen245","hist109","hist111"],["gen252","gen257","gen246","gen248","gen139"],["gen250","gen253","gen256","gen258","gen247"],["gen249","gen251","gen254","gen255","gen259"],["gen2","gen272","gen140","gen136","sport61"],["sport60","gen273","gen271","gen260","gen263"],["gen265","gen264","gen25","hist114","gen141"],["gen269","gen268","gen270","gen261","gen262"],["gen267","gen266","sport54","hist116","hist115"],["hist85","gen277","gen130","gen133","gen285"],["gen283","gen282","hist83","sport19","gen24"],["hist118","hist117","gen135","gen131","gen286"],["gen284","gen281","gen280","hist84","gen276"],["gen274","gen275","gen278","gen279","gen132"],["gen294","gen4","gen12","gen303","gen300"],["gen296","gen297","gen287","gen290","gen293"],["gen298","gen289","gen302","gen26","gen23"],["gen134","gen295","gen291","gen292","gen299"],["gen288","gen301","music22","sport53","hist113"]];
+(function(){let n=1;CH.forEach((ch,ci)=>{ch.i=ci;ch.from=n;ch.stops.forEach(st=>{st.ch=ci;st.from=n;st.to=n+st.lv-1;n+=st.lv;STOPS[st.k]=st;
+  for(let k=0;k<st.lv;k++){const num=st.from+k;LV[num]={n:num,st:st.k,ch:ci,qs:LVQ[num-1].slice(),boss:false,t:Math.round(24-(num-1)*8/99)}}});ch.to=n-1;LV[ch.to].boss=true})})();
 
 /* ================= AVATARS ================= */
 const SKIN=['#f6d3b3','#e8b48f','#d29b6e','#b07a4f','#8a5a36','#5e3b22'];
@@ -2397,11 +2799,11 @@ function startFromSetup(){readSlots();saveSettings();let players;
 function pickQs(cat,n){const W=G.cfg.w||[2,5,3];const reg=cat.startsWith('r_')?cat.slice(2):null;const pool=QS.filter(q=>(reg?REG[q.s]===reg:q.c===cat)&&!G.used.has(q.id));const out=[];
  if(pool.length&&pool.every(q=>seen.has(q.id)))pool.forEach(q=>seen.delete(q.id));
  // pick the star tier first (so the mix matches the difficulty even when tiers differ in size), then a question inside it
- while(out.length<n&&pool.length){const cnt=[0,0,0];pool.forEach(q=>cnt[q.d-1]++);let tw=W.map((w,k)=>cnt[k]?w:0),tt=tw[0]+tw[1]+tw[2];
+ while(out.length<n&&pool.length){const cnt=[0,0,0],live=pool.some(q=>!seen.has(q.id))?pool.filter(q=>!seen.has(q.id)):pool;live.forEach(q=>cnt[q.d-1]++);let tw=W.map((w,k)=>cnt[k]?w:0),tt=tw[0]+tw[1]+tw[2];
   if(!tt){const main=W.indexOf(Math.max(...W));tw=[0,1,2].map(k=>cnt[k]?1/(1+Math.abs(k-main)*4):0);tt=tw[0]+tw[1]+tw[2]}
   let r=Math.random()*tt,t=0;for(;t<2;t++){if(tw[t]&&r<tw[t])break;r-=tw[t]}if(!cnt[t])t=[2,1,0].find(k=>cnt[k]);
-  const sub=pool.filter(q=>q.d===t+1);let tot=0;const ws=sub.map(q=>{const w=seen.has(q.id)?.12:1;tot+=w;return w});let r2=Math.random()*tot,i=0;for(;i<sub.length-1;i++){r2-=ws[i];if(r2<=0)break}
-  const q=sub[i];out.push(q);G.used.add(q.id);pool.splice(pool.indexOf(q),1)}
+  const sub=pool.filter(q=>q.d===t+1),fresh=sub.filter(q=>!seen.has(q.id)),from=fresh.length?fresh:sub;
+  const q=from[Math.floor(Math.random()*from.length)];out.push(q);G.used.add(q.id);pool.splice(pool.indexOf(q),1)}
  if(G.ps.length>1)out.length-=out.length%G.ps.length;out.sort((a,b)=>a.d-b.d);return out}
 function newPlayer(o,i){return{name:o.name,pid:o.pid||'',av:o.av||GUEST_AV,i,score:0,correct:0,answered:0,streak:0,best:0,rPts:0,rCorrect:0,rAns:0,life:{fifty:true,chai:true}}}
 function startGame(cfg){G={cfg,ps:cfg.players.map(newPlayer),rounds:cfg.rounds.slice(),ri:0,qi:0,qs:[],used:new Set(),phase:'intro',cur:null,recorded:false};paused=false;$('#pause').hidden=true;$('#sGame').classList.toggle('many',G.ps.length>2);startRound()}
@@ -2482,16 +2884,24 @@ function PKDAY(d){d=d||new Date();try{return d.toLocaleDateString('en-CA',{timeZ
 function dayNum(k){return Math.round(Date.parse(k+'T00:00:00Z')/864e5)}
 function dayPretty(k){const d=new Date(k+'T00:00:00Z');return`${d.getUTCDate()} ${d.toLocaleString('en',{month:'short',timeZone:'UTC'})}`}
 function normDaily(o){o=o&&typeof o==='object'?o:{};return{day:/^\d{4}-\d{2}-\d{2}$/.test(o.day)?o.day:'',streak:Math.max(0,Number(o.streak)||0),best:Math.max(0,Number(o.best)||0),score:o.score==null?null:Math.max(0,Math.min(5,Number(o.score)||0)),marks:typeof o.marks==='string'?o.marks.slice(0,5):''}}
-function dailyQs(k){const r=rnd(dayNum(k)*7919+17),pick=[];
- for(const d of[1,1,2,2,3]){const pool=QS.filter(q=>q.d===d&&!pick.includes(q));if(pool.length)pick.push(pool[Math.floor(r()*pool.length)])}
+// Before DAILY_FROM the Daily 5 keeps its first picker over the original 590 questions, so a day already
+// played shows the same five. From DAILY_FROM on, each star tier is walked in a fixed shuffled order:
+// two one-star, two two-star and one three-star a day, with no repeat until a tier has been used up.
+// When questions are added later, set a new DAILY_FROM so the order starts fresh from that day.
+const DAILY_OLD={hist:120,gen:304,sport:62,music:54,show:50},DAILY_FROM='2026-12-28';let DORD=null;
+function dailyQs(k){if(dayNum(k)<dayNum(DAILY_FROM)){const r=rnd(dayNum(k)*7919+17),pick=[],old=QS.filter(q=>q.i<DAILY_OLD[q.c]);
+ for(const d of[1,1,2,2,3]){const pool=old.filter(q=>q.d===d&&!pick.includes(q));if(pool.length)pick.push(pool[Math.floor(r()*pool.length)])}
  return pick}
+ DORD=DORD||[1,2,3].map(d=>QS.filter(q=>q.d===d).sort((a,b)=>shs('day'+a.id)-shs('day'+b.id)));
+ const n=dayNum(k)-dayNum(DAILY_FROM),at=(t,x)=>DORD[t][x%DORD[t].length];
+ return[at(0,2*n),at(0,2*n+1),at(1,2*n),at(1,2*n+1),at(2,n)]}
 function dailyStreak(p){const d=p&&p.daily;if(!d||!d.day)return 0;return dayNum(PKDAY())-dayNum(d.day)<=1?d.streak:0}
 function startDaily(){const p=prof();if(!p){openCreator(null,'modes');return}const k=PKDAY(),d=p.daily;
  if(d.day===k){toast(d.score==null?'You started today\'s 5 already. New questions tomorrow.':`You got ${d.score}/5 today. New questions tomorrow.`);return}
- const gap=d.day?dayNum(k)-dayNum(d.day):99;d.streak=gap===1?d.streak+1:1;d.best=Math.max(d.best,d.streak);d.day=k;d.score=null;d.marks='';saveProfs();
+ const gap=d.day?dayNum(k)-dayNum(d.day):99;d.streak=gap===1?d.streak+1:1;d.best=Math.max(d.best,d.streak);d.day=k;d.score=null;d.marks='';saveProfs();CLOUD.daily(p,k,null);
  startGame({mode:'daily',day:k,players:[{name:p.name,pid:p.id,av:p.av}],rounds:['daily'],per:5,t:DIFF.medium.t,pen:0,preset:dailyQs(k)})}
 function dailyEnd(){G.phase='done';recordStats();const p=G.ps[0],pr=profById(p.pid),c=p.correct,marks=(G.marks||[]).map(m=>m?'1':'0').join('');
- if(pr&&pr.daily.day===G.cfg.day){pr.daily.score=c;pr.daily.marks=marks;saveProfs()}
+ if(pr&&pr.daily.day===G.cfg.day){pr.daily.score=c;pr.daily.marks=marks;saveProfs();CLOUD.daily(pr,G.cfg.day,c)}
  const st=pr?pr.daily.streak:1;
  $('#dyNum').textContent=`Daily 5 · ${dayPretty(G.cfg.day)}`;$('#dyTitle').textContent=c===5?'Perfect day!':`${c} of 5 today`;
  $('#dyStreak').textContent=st>1?`${st}-day streak. Come back tomorrow to make it ${st+1}.`:'Day 1 of your streak. Come back tomorrow for five new questions.';
@@ -2499,7 +2909,8 @@ function dailyEnd(){G.phase='done';recordStats();const p=G.ps[0],pr=profById(p.p
  G.dyShare=`Pakdaan Daily 5, ${dayPretty(G.cfg.day)}: ${c}/5 ${marks.split('').map(m=>m==='1'?'🟩':'🟥').join('')}${st>1?` · ${st}-day streak`:''}`;
  setScene('pakistan');show('sDaily');c>=3?SFX.win():SFX.round()}
 {const _rm=renderModes;renderModes=function(){_rm();const p=prof(),el=$('#mDaily');if(!el)return;const d=p&&p.daily,k=PKDAY();
- el.textContent=!d?'':d.day===k?(d.score==null?'Played today':`Today: ${d.score}/5`)+(d.streak>1?` · ${d.streak}-day streak`:''):dailyStreak(p)?`${dailyStreak(p)}-day streak: play today to keep it`:'New questions today'}}
+ const s=dailyStreak(p),best=d?Math.max(d.best,s):0,bt=best>s&&best>1?` · best ${best}`:'';
+ el.textContent=!d?'':d.day===k?(d.score==null?'Played today':`Today: ${d.score}/5`)+(s>1?` · ${s}-day streak`:'')+bt:s?`${s}-day streak: play today to keep it${bt}`:`New questions today${best>1?` · best streak ${best}`:''}`}}
 
 /* ---- passport: a stamp for level 1, then one per place on the map ---- */
 const STAMP_PX={"arrival":[[5,1,4],[3,2,5],[2,3,4],[2,4,3],[12,4,1],[1,5,3],[11,5,3],[1,6,3],[10,6,5],[1,7,3],[11,7,3],[1,8,3],[11,8,1],[13,8,1],[2,9,3],[2,10,4],[3,11,5],[5,12,4]],"pk":[[7,0,2],[6,1,4],[3,2,2],[6,2,4],[11,2,2],[2,3,4],[7,3,2],[10,3,4],[2,4,5],[9,4,5],[3,5,3],[7,5,2],[10,5,3],[6,6,4],[3,7,3],[7,7,2],[10,7,3],[2,8,5],[9,8,5],[2,9,4],[7,9,2],[10,9,4],[3,10,2],[6,10,4],[11,10,2],[6,11,4],[7,12,2],[7,13,2]],"khi":[[7,0,2],[6,1,4],[4,2,8],[3,3,10],[3,4,10],[2,5,12],[2,6,12],[2,7,12],[1,8,14],[1,9,2],[5,9,2],[9,9,2],[13,9,2],[1,10,2],[5,10,2],[9,10,2],[13,10,2],[1,11,2],[5,11,2],[9,11,2],[13,11,2],[0,12,16],[0,13,16]],"sin":[[7,1,2],[6,2,4],[5,3,6],[4,4,8],[4,5,8],[3,6,10],[2,7,12],[2,8,2],[5,8,2],[8,8,2],[11,8,2],[1,9,14],[1,10,1],[4,10,1],[7,10,1],[10,10,1],[13,10,1],[0,11,16],[0,12,1],[2,12,1],[4,12,1],[6,12,1],[8,12,1],[10,12,1],[12,12,1],[14,12,1],[0,13,16]],"qta":[[11,2,1],[10,3,3],[4,4,1],[9,4,5],[3,5,3],[8,5,7],[2,6,5],[8,6,8],[1,7,15],[0,8,16],[0,9,5],[7,9,5],[14,9,2],[0,10,3],[9,10,3],[0,11,2],[11,11,2]],"mak":[[5,0,2],[4,1,4],[4,2,3],[5,3,2],[4,4,4],[3,5,6],[3,6,6],[11,6,2],[2,7,8],[11,7,3],[2,8,9],[12,8,2],[1,9,12],[1,11,2],[5,11,2],[9,11,2],[13,11,2],[0,12,1],[3,12,2],[7,12,2],[11,12,2],[15,12,1]],"mul":[[7,0,2],[6,1,4],[5,2,6],[5,3,6],[4,4,8],[3,5,10],[3,6,1],[5,6,1],[7,6,2],[10,6,1],[12,6,1],[3,7,10],[2,8,12],[2,9,1],[4,9,2],[7,9,2],[10,9,2],[13,9,1],[2,10,12],[1,11,14],[1,12,1],[4,12,2],[10,12,2],[14,12,1],[0,13,16]],"pun":[[3,0,1],[7,0,1],[11,0,1],[2,1,3],[6,1,3],[10,1,3],[2,2,3],[6,2,3],[10,2,3],[3,3,1],[7,3,1],[11,3,1],[3,4,1],[7,4,1],[10,4,1],[4,5,1],[7,5,1],[9,5,1],[5,6,1],[7,6,2],[4,7,8],[6,8,3],[5,9,1],[7,9,1],[9,9,1],[4,10,1],[7,10,1],[10,10,1],[3,11,1],[7,11,1],[11,11,1],[2,12,1],[7,12,1],[12,12,1]],"lhr":[[7,0,2],[7,1,2],[6,2,4],[7,3,2],[6,4,4],[7,5,2],[6,6,4],[6,7,4],[5,8,6],[5,9,6],[4,10,8],[3,11,10],[1,12,14],[0,13,16]],"isb":[[1,0,1],[14,0,1],[1,1,1],[14,1,1],[1,2,1],[7,2,2],[14,2,1],[1,3,1],[6,3,4],[14,3,1],[1,4,1],[5,4,6],[14,4,1],[1,5,1],[4,5,8],[14,5,1],[1,6,1],[3,6,10],[14,6,1],[1,7,14],[1,8,14],[1,9,1],[3,9,10],[14,9,1],[1,10,1],[3,10,10],[14,10,1],[1,11,1],[3,11,10],[14,11,1],[0,12,16]],"pew":[[0,1,1],[2,1,1],[4,1,1],[11,1,1],[13,1,1],[15,1,1],[0,2,5],[11,2,5],[0,3,5],[6,3,1],[8,3,1],[10,3,6],[0,4,16],[0,5,16],[0,6,4],[12,6,4],[0,7,3],[6,7,4],[13,7,3],[0,8,3],[5,8,6],[13,8,3],[0,9,3],[5,9,2],[9,9,2],[13,9,3],[0,10,3],[5,10,2],[9,10,2],[13,10,3],[0,11,3],[5,11,2],[9,11,2],[13,11,3],[0,12,16]],"kag":[[5,1,1],[4,2,3],[11,2,1],[3,3,5],[10,3,3],[2,4,7],[10,4,4],[1,5,2],[4,5,10],[0,6,5],[6,6,9],[0,7,16],[1,9,2],[5,9,4],[11,9,2],[5,10,2],[9,10,4],[2,11,4],[8,11,2]],"swt":[[3,0,1],[11,0,1],[2,1,3],[10,1,3],[1,2,5],[9,2,5],[2,3,3],[10,3,3],[1,4,5],[9,4,5],[0,5,7],[8,5,7],[2,6,3],[10,6,3],[1,7,5],[9,7,5],[0,8,7],[8,8,7],[3,9,1],[11,9,1],[3,10,1],[6,10,3],[11,10,1],[4,11,5],[2,12,5]],"ajk":[[7,0,1],[6,1,3],[3,2,1],[6,2,3],[11,2,1],[3,3,2],[6,3,3],[10,3,2],[0,4,1],[3,4,9],[14,4,1],[0,5,2],[3,5,9],[13,5,2],[1,6,13],[2,7,11],[0,8,7],[8,8,7],[1,9,6],[8,9,6],[3,10,4],[8,10,4],[7,11,1],[7,12,1],[7,13,1]],"ska":[[7,1,1],[6,2,3],[6,3,4],[5,4,6],[4,5,2],[7,5,4],[4,6,1],[8,6,4],[3,7,2],[9,7,4],[2,8,3],[10,8,4],[2,9,4],[11,9,4],[1,10,6],[10,10,6],[0,11,16]],"hun":[[10,0,3],[10,1,3],[3,2,6],[10,2,3],[3,3,1],[5,3,2],[8,3,1],[10,3,3],[2,4,10],[2,5,1],[4,5,2],[7,5,2],[10,5,2],[2,6,10],[1,7,12],[1,8,1],[3,8,2],[6,8,2],[9,8,2],[12,8,1],[1,9,12],[0,10,16],[0,11,1],[2,11,2],[5,11,2],[8,11,2],[11,11,2],[14,11,2],[0,12,16]],"gil":[[0,0,1],[15,0,1],[0,1,2],[14,1,2],[0,2,1],[2,2,1],[13,2,1],[15,2,1],[0,3,1],[3,3,2],[11,3,2],[15,3,1],[0,4,1],[5,4,6],[15,4,1],[0,5,1],[2,5,1],[4,5,1],[6,5,1],[9,5,1],[11,5,1],[13,5,1],[15,5,1],[0,6,16],[0,7,1],[15,7,1],[0,8,1],[15,8,1],[0,9,1],[15,9,1],[1,10,2],[5,10,2],[9,10,2],[13,10,2],[0,11,1],[3,11,2],[7,11,2],[11,11,2],[15,11,1]]};
@@ -3369,7 +3780,7 @@ const CLOUD=(()=>{
     sb=sb||window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'pakdaan.auth'}});
     const {data}=await sb.auth.getSession();user=data&&data.session&&data.session.user;
     if(!user){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;user=r.data.user}
-    state='on';await pull();story(1000);flushLv();return true}
+    state='on';await pull();story(1000);flushLv();await flushDy();streaks();return true}
    catch(e){state='off';failAt=Date.now();return false}finally{ready=null}})();
   return ready}
  function snap(){const o={v:1};KEYS.forEach(k=>o[k]=store.get(k,null));return o}
@@ -3389,11 +3800,23 @@ const CLOUD=(()=>{
  async function flushLv(){if(state!=='on'||lvBusy)return;lvBusy=true;try{let q=store.get('levelq',[]);
    while(Array.isArray(q)&&q.length){const r=await sb.rpc('record_level',q[0]).catch(e=>({error:e}));if(r&&r.error&&/fetch|network|load failed/i.test(r.error.message||''))break;q.shift();store.set('levelq',q)}}
   finally{lvBusy=false}}
+ // Daily 5: the server counts the streak by the Pakistan date and its count is the one shown
+ let dyBusy=false;
+ function daily(p,day,score){const q=store.get('dailyq',[]),a=Array.isArray(q)?q:[];a.push({p_pid:p.id,p_day:day,p_score:score,p_seed:p.daily&&p.daily.day===day?p.daily.streak:1});store.set('dailyq',a.slice(-20));flushDy()}
+ function useStreak(row){if(!row||!row.pid)return;const p=profById(row.pid);if(!p)return;const d=p.daily,day=String(row.last_day||'');
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||(d.day&&day<d.day))return;
+  if(day>d.day){d.day=day;d.score=row.score==null?null:row.score;d.marks=''}
+  d.streak=Math.max(1,row.streak|0);d.best=Math.max(d.best,row.best|0,d.streak);saveProfs();if(screen==='sModes')renderModes()}
+ async function flushDy(){if(state!=='on'||dyBusy)return;dyBusy=true;try{let q=store.get('dailyq',[]);
+   while(Array.isArray(q)&&q.length){const r=await sb.rpc('record_daily',q[0]).catch(e=>({error:e}));if(r&&r.error&&/fetch|network|load failed/i.test(r.error.message||''))break;
+    if(r&&!r.error&&Array.isArray(r.data))r.data.forEach(useStreak);q.shift();store.set('dailyq',q)}}
+  finally{dyBusy=false}}
+ async function streaks(){try{const r=await sb.rpc('get_daily_streaks');if(!r.error&&Array.isArray(r.data))r.data.forEach(useStreak)}catch(e){}}
  function exam(p,score){if(state!=='on')return;sb.rpc('record_exam',{p_pid:p.id,p_player:p.name,p_score:score}).then(()=>{},()=>{})}
  function story(ms){if(state!=='on')return;clearTimeout(storyT);storyT=setTimeout(sendStory,ms==null?5000:ms)}
  async function board(){const ok=await init();if(!ok)return{off:true};if(storyT){clearTimeout(storyT);sendStory()}await sending;
   try{const r=await sb.rpc('get_story_leaderboard',{p_limit:50});return r.error?{off:true}:{rows:(r.data||[]).filter(x=>x&&!NAMES.bad(x.player)&&!(x.mine&&!PROFS.some(p=>p.name===x.player)))}}catch(e){return{off:true}}}
- return{init,push,story,board,level,exam,get on(){return state==='on'},get state(){return state}}})();
+ return{init,push,story,board,level,daily,exam,get on(){return state==='on'},get state(){return state}}})();
 
 Object.assign(ACT,{passport(){ppBack=screen==='sPassport'?ppBack:screen;openPassport()},ppBack(){if(ppBack==='sProfile'){renderProfile();show('sProfile')}else if(ppBack==='sLevelEnd'&&G)show('sLevelEnd');else openModes()},shareLevel(){if(G&&G.leShare)shareText(G.leShare)},shareDaily(){if(G&&G.dyShare)shareText(G.dyShare)},dailyStory(){G=null;ACT.mode({dataset:{v:'story'}})}});
 const BV={tab:'online'};let bSeq=0;
