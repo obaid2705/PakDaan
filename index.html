@@ -137,6 +137,19 @@ body{font:22px/1.3 'Jersey 10',ui-monospace,monospace;font-variant-ligatures:non
 /* overlay */
 .overlay{position:fixed;inset:0;background:rgba(3,5,12,.72);display:grid;place-items:center;z-index:40;padding:16px}
 .overlay .panel{display:grid;gap:12px;width:min(360px,100%);text-align:center}
+.fbbtns{display:flex;gap:8px;align-items:center;margin-left:auto}
+.btn.flagb{font-size:9px;min-height:36px;padding:6px 10px;background:#1d2444;color:var(--muted)}
+.btn.flagb:disabled{opacity:.7;cursor:default}
+.rvlist .btn.flagb{justify-self:start;min-height:30px;padding:4px 8px;font-size:8px}
+#flagBox{z-index:45}
+#flagBox .panel{width:min(440px,100%);text-align:left;max-height:calc(100svh - 32px);overflow:auto}
+.flagq{margin:0;font-size:17px;color:var(--ink)}
+.flagr{display:grid;gap:6px}
+.flagr .btn{font-size:10px;min-height:40px;padding:8px 10px;text-align:left}
+.flagr .btn.sel{background:var(--gold);color:#1a1200}
+.flagn{display:grid;gap:4px;font-size:16px;color:var(--muted);font-family:var(--read)}
+.flagn textarea{font:17px/1.4 var(--read);color:var(--ink);background:#0f1530;border:3px solid var(--edge);padding:8px;resize:vertical;min-height:58px}
+.flagbtns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
 .toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--gold);color:#241a00;font-size:21px;padding:10px 14px;border:3px solid var(--edge);z-index:60;max-width:calc(100% - 32px);text-align:center}
 .podium{display:grid;gap:10px;width:100%}
 .prow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(255,255,255,.05);padding:10px 12px;border-left:6px solid var(--pc)}
@@ -616,6 +629,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
       <li><b>50:50</b> removes two wrong answers. <b>Chai</b> adds 10 seconds. You get one of each per round.</li>
       <li><b>Single player</b> is a quick game. <b>Multiplayer</b> is 2 to 4 players taking turns on one screen.</li>
       <li>A story level needs 3 of 5 correct (4 on a boss level). The exam needs 35 of 50.</li>
+      <li>Think an answer is wrong? Tap <b>Report</b> after the answer, or in a level's question review, and tell us why.</li>
     </ul></div></details>
     <details class="more"><summary>Scoring</summary><div><table class="tbl">
       <tbody>
@@ -628,7 +642,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
     </table></div></details>
     <details class="more"><summary>Keyboard</summary><div><p>1–4 or A–D to answer, F for 50:50, C for chai, Enter for next, Esc to pause, M for sound.</p></div></details>
     <details class="more" id="dPriv"><summary>Privacy and your data</summary><div>
-      <p>Players, stars and scores are kept on this device. Story levels, Daily 5 streaks and a backup of this device's save also go to Pakdaan's server under an anonymous ID. No email, phone number or location is asked for. <a class="plink" href="privacy.html">Read the privacy policy</a></p>
+      <p>Players, stars and scores are kept on this device. Story levels, Daily 5 streaks, question reports and a backup of this device's save also go to Pakdaan's server under an anonymous ID. No email, phone number or location is asked for. <a class="plink" href="privacy.html">Read the privacy policy</a></p>
       <p>Delete my data removes every player on this device and everything the server holds for it, including its names on the Story board. It can't be undone.</p>
       <button class="btn red" data-a="wipe" id="bWipe">Delete my data</button>
       <p class="hint" id="wipeNote" aria-live="polite"></p>
@@ -784,7 +798,7 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
       <div class="fb" id="fb" hidden>
         <div class="fbhead"><span class="px" id="fbHead"></span><span class="fbpts" id="fbPts"></span></div>
         <p class="fact" id="fbFact"></p>
-        <div class="fbrow"><span class="loc" id="fbLoc"></span><button class="btn green" data-a="next" id="bNext">Next</button></div>
+        <div class="fbrow"><span class="loc" id="fbLoc"></span><span class="fbbtns"><button class="btn flagb" data-a="flag" id="bFlag" aria-label="Report a problem with this question">Report</button><button class="btn green" data-a="next" id="bNext">Next</button></span></div>
       </div>
     </div>
   </div>
@@ -900,6 +914,24 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
     </ol>
     <p id="iosN" class="hint"></p>
     <button class="btn green" data-a="iosClose">Got it</button>
+  </div>
+</div>
+<div class="overlay" id="flagBox" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="flagT">
+    <h2 class="px" id="flagT" style="margin:0;font-size:14px;line-height:1.5;color:var(--gold)">Report this question</h2>
+    <p class="flagq" id="flagQ"></p>
+    <div class="flagr" id="flagR">
+      <button class="btn" data-a="flagWhy" data-v="wrong">The answer is wrong</button>
+      <button class="btn" data-a="flagWhy" data-v="also_right">Another option is also right</button>
+      <button class="btn" data-a="flagWhy" data-v="unclear">The question is unclear</button>
+      <button class="btn" data-a="flagWhy" data-v="typo">A spelling or typing mistake</button>
+      <button class="btn" data-a="flagWhy" data-v="other">Something else</button>
+    </div>
+    <label class="flagn">Anything to add? (optional)
+      <textarea id="flagNote" maxlength="200" rows="2" placeholder="For example, the right answer and where you read it"></textarea>
+    </label>
+    <p class="hint" style="margin:0">Please don't write your name, phone number or email here.</p>
+    <div class="flagbtns"><button class="btn" data-a="flagClose">Cancel</button><button class="btn green" data-a="flagSend" id="bFlagSend" disabled>Send report</button></div>
   </div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -2834,7 +2866,7 @@ function nextQuestion(){const q=G.qs[G.qi];if(!q){endRound();return}{const qc=do
  $('#tools').hidden=false;$('#fb').hidden=true;$('#bFifty').disabled=!p.life.fifty;$('#bChai').disabled=!p.life.chai;
  $('#tbar').style.transform='scaleX(1)';$('#tbar').style.background='var(--p1)';$('#tnum').textContent=t;aimStage()}
 function worth(c,frac){const base=[100,200,300][c.q.d-1],st=c.p.streak+1,m=st>=5?1.5:st>=3?1.25:1;let tot=(base+Math.round(base*frac))*m;if(c.fifty)tot*=.5;return Math.round(tot/5)*5}
-function answer(i){if(!G||G.phase!=='ask'||paused)return;const c=G.cur,p=c.p,q=c.q;G.phase='reveal';
+function answer(i){if(!G||G.phase!=='ask'||paused)return;const c=G.cur,p=c.p,q=c.q;G.phase='reveal';c.pick=i;
  const ok=i>=0&&c.opts[i].ok,base=[100,200,300][q.d-1];let pts=0,detail='';(G.marks||(G.marks=[])).push(!!ok);p.answered++;p.rAns++;
  if(ok){const frac=Math.max(0,Math.min(1,c.left/c.t)),speed=Math.round(base*frac),st=p.streak+1,m=st>=5?1.5:st>=3?1.25:1;let tot=(base+speed)*m;if(c.fifty)tot*=.5;pts=Math.round(tot/5)*5;c.fast=frac>=.75;
   p.streak=st;p.best=Math.max(p.best,st);p.correct++;p.rCorrect++;detail=`${base} + ${speed} for speed`+(m>1?` · streak ×${m}`:'')+(c.fifty?' · 50:50 ×½':'')+` = ${pts}`}
@@ -2844,7 +2876,7 @@ function answer(i){if(!G||G.phase!=='ask'||paused)return;const c=G.cur,p=c.p,q=c
  const heads=ok&&c.fast?['Bijli ki tezi!','Lightning fast!','Toofani!']:ok?['Shabash!','Zabardast!','Kamaal!','Wah wah!','Bilkul sahi!']:i<0?['Time\'s up!']:['Oho! Not quite.','Arre nahi!','Wrong answer'];
  $('#fbHead').textContent=heads[Math.floor(Math.random()*heads.length)]+(ok?`  +${pts}`:pts<0?`  ${pts}`:'');$('#fbHead').style.color=ok?'var(--p1)':'var(--red)';
  $('#fbPts').textContent=detail;$('#fbFact').innerHTML=(ok?'<b class="why">Why:</b> ':`<b class="ansl">Answer: ${esc(q.a)}.</b> `)+esc(q.f);$('#fbLoc').textContent=`Scene: ${SC[q.s].name}`;
- $('#tools').hidden=true;$('#fb').hidden=false;$('#chips').innerHTML=chipsHTML();if(innerWidth<=640||innerHeight<=500)setTimeout(()=>{try{$('#fb').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},80);
+ $('#tools').hidden=true;$('#fb').hidden=false;flagBtn($('#bFlag'),q.id);$('#chips').innerHTML=chipsHTML();if(innerWidth<=640||innerHeight<=500)setTimeout(()=>{try{$('#fb').scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}},80);
  const last=G.qi+1>=G.qs.length,solo=G.cfg.mode==='story'||G.cfg.mode==='exam';$('#bNext').textContent=last?(solo?'See results':'See round results'):(G.ps.length>1?`Next: ${G.ps[(G.qi+1)%G.ps.length].name}`:'Next question');
  seen.add(q.id);store.set('seen',[...seen]);ok?SFX.ok():SFX.bad();setTimeout(()=>{if(G&&G.phase==='reveal')$('#bNext').focus({preventScroll:true})},60)}
 function nextStep(){if(!G||G.phase!=='reveal')return;G.qi++;if(G.qi>=G.qs.length)endRound();else nextQuestion()}
@@ -3429,7 +3461,8 @@ function openReview(n,mode){const L=LV[n],st=STOPS[L.st],p=prof(),played=!!p&&n<
  $('#rvTabs').hidden=!played;$('#rvTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m===rvMode));
  $('#rvHint').textContent=rvMode==='story'?(played?'The story behind this level.':'Read the story first. The answers to this level are hidden inside it. The questions themselves stay secret until you play.'):'All 5 questions with answers and explanations. Reviewing doesn\'t count as playing.';
  if(rvMode==='story'){const S=levelStory(n);$('#rvList').innerHTML=`<li class="rvstory"><p class="rvf"><b>${esc(S.open)}</b></p>${S.paras.map(t=>`<p class="rvf">${esc(t)}</p>`).join('')}<p class="rvf"><i>${esc(S.close)}</i></p></li>`}
- else $('#rvList').innerHTML=L.qs.map((id,i)=>{const q=QMAP[id];return`<li><div class="rvq"><b>${i+1}.</b> ${esc(q.q)} <span class="rvd">${'★'.repeat(q.d)}${'☆'.repeat(3-q.d)}</span></div><div class="rvo"><span class="ok">✓ ${esc(q.a)}</span>${q.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div><p class="rvf">${esc(q.f)}</p><small>Scene: ${esc(SC[q.s].name)} · ${esc(CATS[q.c].n)}</small></li>`}).join('');
+ else $('#rvList').innerHTML=L.qs.map((id,i)=>{const q=QMAP[id];return`<li><div class="rvq"><b>${i+1}.</b> ${esc(q.q)} <span class="rvd">${'★'.repeat(q.d)}${'☆'.repeat(3-q.d)}</span></div><div class="rvo"><span class="ok">✓ ${esc(q.a)}</span>${q.w.map(w=>`<span>${esc(w)}</span>`).join('')}</div><p class="rvf">${esc(q.f)}</p><small>Scene: ${esc(SC[q.s].name)} · ${esc(CATS[q.c].n)}</small><button class="btn flagb" data-a="flag" data-q="${esc(id)}">${REPORTED.has(id)?'Reported':'Report'}</button></li>`}).join('');
+ document.querySelectorAll('#rvList .flagb').forEach(b=>flagBtn(b,b.dataset.q));
  $('#review').hidden=false;$('#rvList').scrollTop=0;setTimeout(()=>$('#bRvClose').focus({preventScroll:true}),30)}
 
 /* ---- globe intro (full screen) ---- */
@@ -3722,7 +3755,7 @@ let backTo='sTitle';
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]'); if(e.target.closest('#globeCv')){if(!$('#gDesc').hidden)enterPakistan();else globeT0=T-4.4;return}
  if(!b||b.disabled)return;ac();if(b.dataset.a!=='sound'&&b.dataset.a!=='ans')SFX.click();const f=ACT[b.dataset.a];if(f)f(b)});
 document.addEventListener('change',e=>{const s=e.target.closest('select[data-slot]');if(!s)return;readSlots();S.mp.slots[+s.dataset.slot].pid=s.value;saveSettings();renderSetup()});
-document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!$('#review').hidden){if(k==='escape'){e.preventDefault();$('#review').hidden=true}return}
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!$('#flagBox').hidden){if(k==='escape'){e.preventDefault();flagClose()}return}if(!$('#review').hidden){if(k==='escape'){e.preventDefault();$('#review').hidden=true}return}
  if(e.target.matches&&e.target.matches('input,select')){if(k==='enter'&&e.target.matches('input')){e.preventDefault();if(screen==='sSetup')startFromSetup();else if(screen==='sAvatar')saveCreator()}return}
  if(e.ctrlKey||e.metaKey||e.altKey)return;
  if(k==='m'){ACT.sound();return}
@@ -3789,7 +3822,7 @@ const CLOUD=(()=>{
     sb=sb||window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'pakdaan.auth'}});
     const {data}=await sb.auth.getSession();user=data&&data.session&&data.session.user;
     if(!user){const r=await sb.auth.signInAnonymously();if(r.error)throw r.error;user=r.data.user}
-    state='on';await pull();story(1000);flushLv().catch(()=>{});await flushDy().catch(()=>{});streaks();return true}
+    state='on';await pull();story(1000);flushLv().catch(()=>{});flushFl().catch(()=>{});await flushDy().catch(()=>{});streaks();return true}
    catch(e){state='off';failAt=Date.now();return false}finally{ready=null}})();
   return ready}
  function snap(){const o={v:1};KEYS.forEach(k=>o[k]=store.get(k,null));return o}
@@ -3821,6 +3854,12 @@ const CLOUD=(()=>{
     if(r&&!r.error&&Array.isArray(r.data))r.data.forEach(useStreak);q.shift();store.set('dailyq',q)}}
   finally{dyBusy=false}}
  async function streaks(){try{const r=await sb.rpc('get_daily_streaks');if(!r.error&&Array.isArray(r.data))r.data.forEach(useStreak)}catch(e){}}
+ // "Report a question": kept in a queue on the device and sent when online. The server keeps one report per question per device.
+ let flBusy=false;
+ function flag(r){const q=store.get('flagq',[]),a=Array.isArray(q)?q.filter(x=>x&&x.p_qid!==r.p_qid):[];a.push(r);store.set('flagq',a.slice(-30));if(state==='on')flushFl();else if(navigator.onLine!==false)init()}
+ async function flushFl(){if(state!=='on'||flBusy)return;flBusy=true;try{let q=store.get('flagq',[]);
+   while(Array.isArray(q)&&q.length){const r=await sb.rpc('report_question',q[0]).then(x=>x,e=>({error:e}));if(r&&r.error&&/fetch|network|load failed/i.test(r.error.message||''))break;q.shift();store.set('flagq',q)}}
+  finally{flBusy=false}}
  function exam(p,score){if(state!=='on')return;sb.rpc('record_exam',{p_pid:p.id,p_player:p.name,p_score:score}).then(()=>{},()=>{})}
  function story(ms){if(state!=='on')return;clearTimeout(storyT);storyT=setTimeout(sendStory,ms==null?5000:ms)}
  // "Delete my data": removes this device's anonymous account on the server, which takes its save,
@@ -3836,9 +3875,27 @@ const CLOUD=(()=>{
   catch(e){return{ok:false,offline:/fetch|network|load failed|library|timeout/i.test(String(e&&e.message))}}}
  async function board(){const ok=await init();if(!ok)return{off:true};if(storyT){clearTimeout(storyT);sendStory()}await sending;
   try{const r=await sb.rpc('get_story_leaderboard',{p_limit:50});return r.error?{off:true}:{rows:(r.data||[]).filter(x=>x&&!NAMES.bad(x.player)&&!(x.mine&&!PROFS.some(p=>p.name===x.player)))}}catch(e){return{off:true}}}
- return{init,push,story,board,level,daily,exam,wipe,get on(){return state==='on'},get state(){return state}}})();
+ return{init,push,story,board,level,daily,exam,flag,wipe,get on(){return state==='on'},get state(){return state}}})();
 
 Object.assign(ACT,{passport(){ppBack=screen==='sPassport'?ppBack:screen;openPassport()},ppBack(){if(ppBack==='sProfile'){renderProfile();show('sProfile')}else if(ppBack==='sLevelEnd'&&G)show('sLevelEnd');else openModes()},shareLevel(){if(G&&G.leShare)shareText(G.leShare)},shareDaily(){if(G&&G.dyShare)shareText(G.dyShare)},dailyStory(){G=null;ACT.mode({dataset:{v:'story'}})}});
+/* ---- Report a question ---- */
+const REPORTED=new Set((()=>{const f=store.get('flagged',[]);return Array.isArray(f)?f:[]})());
+let FL=null;
+function flagBtn(b,id){if(!b)return;const done=REPORTED.has(id);b.dataset.q=id;b.disabled=done;b.textContent=done?'Reported':'Report'}
+function flagOpen(id,from){const q=QMAP[id];if(!q)return;const inGame=!!(G&&G.cur&&G.cur.q&&G.cur.q.id===id&&$('#review').hidden);
+ const picked=inGame&&G.cur.pick!=null&&G.cur.opts[G.cur.pick]?G.cur.opts[G.cur.pick].t:null;
+ FL={id,picked,from,mode:inGame?(G.cfg.mode||(G.ps.length>1?'multi':'single')):'review',level:inGame?(G.cfg.level||null):(rvN||null)};
+ $('#flagQ').textContent=q.q+' The game says: '+q.a+'.';$('#flagNote').value='';document.querySelectorAll('#flagR .btn').forEach(b=>b.classList.remove('sel'));
+ $('#bFlagSend').disabled=true;$('#flagBox').hidden=false;setTimeout(()=>{const b=document.querySelector('#flagR .btn');if(b)b.focus({preventScroll:true})},30)}
+function flagClose(){$('#flagBox').hidden=true;const f=FL&&FL.from;FL=null;if(f&&f.isConnected)f.focus({preventScroll:true})}
+Object.assign(ACT,{
+ flag(b){flagOpen(b.dataset.q||(G&&G.cur&&G.cur.q.id),b)},
+ flagWhy(b){if(!FL)return;FL.why=b.dataset.v;document.querySelectorAll('#flagR .btn').forEach(x=>x.classList.toggle('sel',x===b));$('#bFlagSend').disabled=false},
+ flagClose(){flagClose()},
+ flagSend(){if(!FL||!FL.why)return;const note=$('#flagNote').value.replace(/\s+/g,' ').trim().slice(0,200);
+  CLOUD.flag({p_qid:FL.id,p_reason:FL.why,p_note:note||null,p_picked:FL.picked,p_mode:FL.mode,p_level:FL.level});
+  REPORTED.add(FL.id);store.set('flagged',[...REPORTED].slice(-1100));document.querySelectorAll(`.flagb[data-q="${FL.id}"]`).forEach(x=>flagBtn(x,x.dataset.q));
+  flagClose();toast(navigator.onLine===false?'Thanks! Your report will be sent when you\'re back online.':'Thanks for reporting this question!')}});
 const BV={tab:'online'};let bSeq=0;
 ACT.board=b=>{BV.tab=b.dataset.v;renderScores()};
 {const _sp=saveProfs;saveProfs=function(){_sp();if(PROFS.length&&CLOUD.state!=='on')CLOUD.init();CLOUD.push();CLOUD.story()}}
@@ -3853,7 +3910,7 @@ async function renderOnline(){const seq=++bSeq,L=$('#scoreList');L.innerHTML='<p
  if(!r.rows.length){L.innerHTML='<p class="hint">Nobody is on the board yet. Pass a story level to be the first.</p>';return}
  L.innerHTML=`<table class="tbl"><thead><tr><th>#</th><th>Name</th><th class="n">Levels</th><th class="n">Stars</th>${r.rows.some(x=>x.stamps!=null)?'<th class="n">Stamps</th>':''}</tr></thead><tbody>${r.rows.map((x,i)=>`<tr${x.mine?' class="me"':''}><td>${i+1}</td><td>${esc(x.player)}${x.mine?' <small>(you)</small>':''}${Number(x.exam_best)>=35?' <span class="badge">Certified</span>':''}</td><td class="n">${Number(x.levels)||0}</td><td class="n">★ ${Number(x.stars)||0}</td>${r.rows.some(y=>y.stamps!=null)?`<td class="n">${Number(x.stamps)||0}${Number(x.gold)?` <small>· ${Number(x.gold)} gold</small>`:''}</td>`:''}</tr>`).join('')}</tbody></table>`}
 // guests are only signed in once this device has a player (or an earlier sign-in to restore from)
-const cloudWanted=()=>{try{return PROFS.length>0||!!localStorage.getItem('pakdaan.auth')}catch(e){return PROFS.length>0}};
+const cloudWanted=()=>{try{const fq=store.get('flagq',[]);return PROFS.length>0||(Array.isArray(fq)&&fq.length>0)||!!localStorage.getItem('pakdaan.auth')}catch(e){return PROFS.length>0}};
 addEventListener('online',()=>{if(cloudWanted())CLOUD.init()});
 setTimeout(()=>{if(cloudWanted())CLOUD.init()},1500);
 // offline play: sw.js keeps the game on the device after the first visit

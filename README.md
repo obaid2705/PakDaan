@@ -11,6 +11,7 @@
 - **Passport:** a stamp for the first story level, then one for each of the 16 places on the map when its last level is cleared. A stamp turns gold when every level of that place has three stars. Stamp counts show on the Story board.
 - **Single player:** quick games with Easy, Medium and Hard difficulty, picked from topics or cities.
 - **Multiplayer:** 2 to 4 players taking turns on one screen.
+- **Report a question:** after each answer, and in a level's question review, a Report button lets a player flag a question: the answer is wrong, another option is also right, the question is unclear, a typo, or something else, with an optional short note. Reports wait on the device until it's online.
 - **Pakistan Exam:** 50 questions, unlocked after all 100 levels. Passing it earns a certificate that can be saved as a PDF or an image, or shared.
 
 The question bank has 1,000 questions, each rated 1 to 3 stars. In single player, a question you've seen doesn't come back until you've seen every question in that topic. The 100 story levels keep a fixed set of 500 questions, so adding questions never changes a level.
@@ -56,4 +57,5 @@ Everything is optional: without a connection the game plays normally. Scores fro
   `record_level` takes each finished story level, works out pass, fail and stars on the server, moves a player on one level at a time (at most 20 levels in 10 minutes) and keeps a pass/fail log for every level;
   `sync_story_progress` follows the players on a device (at most 9), so deleted players leave the board and renamed players keep their place. Offensive names never reach the board.
 - `private.level_funnel` shows, level by level, how many players tried, passed and failed.
+- `report_question` takes question reports (one per question per device, at most 5 a minute and 30 a day per device; email addresses, links and phone numbers are removed from notes). `private.question_flags` lists them, one line per question with the question's words, the most reported first. The words come from `private.questions`, a copy of the bank; after adding or changing questions, run `node tools/question-bank-sql.js index.html > bank.sql` and run bank.sql in Supabase's SQL editor (it adds new questions and updates changed ones).
 - The schema lives in `supabase/migrations/`.
