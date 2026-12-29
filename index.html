@@ -435,6 +435,8 @@ details.more summary{cursor:pointer;font-size:16px;font-weight:700;color:var(--g
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::before{content:"+";font:400 12px 'Press Start 2P',monospace;background:#28325a;border:2px solid var(--edge);width:24px;height:24px;display:grid;place-items:center;flex:none}
 details.more[open] summary::before{content:"-"}
+.plink{color:var(--gold);font-weight:700}
+#bWipe{margin-top:6px}
 details.more summary:focus-visible{outline:3px solid var(--gold)}
 details.more>div{display:grid;gap:10px;padding:6px 0 4px}
 .howto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;padding:0;list-style:none}
@@ -625,6 +627,12 @@ details.more>div{display:grid;gap:10px;padding:6px 0 4px}
       </tbody>
     </table></div></details>
     <details class="more"><summary>Keyboard</summary><div><p>1–4 or A–D to answer, F for 50:50, C for chai, Enter for next, Esc to pause, M for sound.</p></div></details>
+    <details class="more" id="dPriv"><summary>Privacy and your data</summary><div>
+      <p>Players, stars and scores are kept on this device. Story levels, Daily 5 streaks and a backup of this device's save also go to Pakdaan's server under an anonymous ID. No email, phone number or location is asked for. <a class="plink" href="privacy.html">Read the privacy policy</a></p>
+      <p>Delete my data removes every player on this device and everything the server holds for it, including its names on the Story board. It can't be undone.</p>
+      <button class="btn red" data-a="wipe" id="bWipe">Delete my data</button>
+      <p class="hint" id="wipeNote" aria-live="polite"></p>
+    </div></details>
     <div class="actions"><span></span><button class="btn green" data-a="back">Got it</button></div>
   </div>
 </section>
@@ -3528,7 +3536,7 @@ function saveCreator(){const name=NAMES.tidy($('#avName').value).slice(0,12);if(
 
 const ACT={
  play(){openModes()},profile(){if(!prof()){openCreator(null,'profile');return}renderProfile();show('sProfile')},profiles(){renderProfiles();show('sProfiles')},
- howto(){backTo=screen;show('sHow')},scores(){backTo=screen==='sFinal'||screen==='sLevelEnd'?screen:'sTitle';BV.tab=backTo==='sFinal'?'local':'online';show('sScores');renderScores()},
+ howto(){backTo=screen;const w=$('#bWipe');delete w.dataset.armed;w.disabled=false;w.textContent='Delete my data';$('#wipeNote').textContent='';show('sHow')},scores(){backTo=screen==='sFinal'||screen==='sLevelEnd'?screen:'sTitle';BV.tab=backTo==='sFinal'?'local':'online';show('sScores');renderScores()},
  back(){if(backTo!=='sTitle'&&G)show(backTo);else goTitle();backTo='sTitle'},
  menu(){goTitle()},toModes(){openModes()},
  mode(b){const v=b.dataset.v;if(v==='single'||v==='multi')openSetup(v);else if(v==='story'){if(!prof())openCreator(null,'story');else openGlobe()}else if(v==='exam')startExam();else if(v==='daily')startDaily()},
@@ -3566,6 +3574,11 @@ const ACT={
  avset(b){editAv[b.dataset.k]=+b.dataset.v;editAv=cleanAv(editAv);renderCreator()},avRandom(){editAv=cleanAv(randAv());renderCreator()},
  avSave(){saveCreator()},avCancel(){if(afterCreate==='profile'&&prof()){renderProfile();show('sProfile')}else goTitle()},
  resetProg(b){if(!armed(b,'Tap again: wipes story, exam and stats'))return;const p=prof();p.story=freshStory();p.exam={best:0,passed:false,date:''};p.stats={games:0,ans:0,cor:0,best:0,hi:0};saveProfs();renderProfile();toast('Progress reset. Fresh start!')},
+ async wipe(b){if(!armed(b,'Tap again to delete everything'))return;b.disabled=true;b.textContent='Deleting…';const n=$('#wipeNote');n.textContent='';
+  const r=await CLOUD.wipe();
+  if(!r.ok){b.disabled=false;delete b.dataset.armed;b.textContent='Delete my data';n.textContent=r.offline?'Connect to the internet first, so your data can be deleted from the server too. Nothing was deleted.':'The server couldn\'t be reached just now. Nothing was deleted. Please try again.';return}
+  try{Object.keys(localStorage).filter(k=>/^(pakdaan|quizistan)\./.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+  n.textContent='Your data is deleted.';setTimeout(()=>location.replace(location.pathname),900)},
  delProf(b){if(!armed(b,'Tap again to delete'))return;const p=prof(),his=scoresOf(p,p.name);store.set('scores',store.get('scores',[]).filter(h=>!his(h)));PROFS=PROFS.filter(x=>x!==p);S.mp.slots.forEach(s=>{if(s.pid===p.id)s.pid=''});saveSettings();activeId=PROFS[0]?PROFS[0].id:'';saveProfs();CLOUD.push(0);CLOUD.story(0);toast(`${p.name} deleted`);if(PROFS.length){renderProfiles();show('sProfiles')}else goTitle()},
  certView(){const p=prof();if(p&&p.exam.passed){renderCert(p,p.exam.best,p.exam.date||today());show('sCert')}},
  toProfile(){G=null;ACT.profile()}};
@@ -3770,7 +3783,7 @@ const CLOUD=(()=>{
  const canTry=()=>/^https?:$/.test(location.protocol)&&navigator.onLine!==false&&Date.now()-failAt>60000;
  function loadLib(){return new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();
   const sc=document.createElement('script');sc.src=LIB;sc.async=true;sc.onload=res;sc.onerror=()=>rej(new Error('library'));document.head.appendChild(sc);setTimeout(()=>rej(new Error('timeout')),12000)})}
- function init(){if(state==='on')return Promise.resolve(true);if(ready)return ready;if(!canTry()){if(state==='idle')state='off';return Promise.resolve(false)}
+ function init(){if(state==='on')return Promise.resolve(true);if(state==='gone')return Promise.resolve(false);if(ready)return ready;if(!canTry()){if(state==='idle')state='off';return Promise.resolve(false)}
   state='connecting';
   ready=(async()=>{try{await loadLib();
     sb=sb||window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'pakdaan.auth'}});
@@ -3810,9 +3823,20 @@ const CLOUD=(()=>{
  async function streaks(){try{const r=await sb.rpc('get_daily_streaks');if(!r.error&&Array.isArray(r.data))r.data.forEach(useStreak)}catch(e){}}
  function exam(p,score){if(state!=='on')return;sb.rpc('record_exam',{p_pid:p.id,p_player:p.name,p_score:score}).then(()=>{},()=>{})}
  function story(ms){if(state!=='on')return;clearTimeout(storyT);storyT=setTimeout(sendStory,ms==null?5000:ms)}
+ // "Delete my data": removes this device's anonymous account on the server, which takes its save,
+ // Story board rows, level log and streaks with it. Local data is only cleared once the server has said yes.
+ async function wipe(){clearTimeout(pushT);clearTimeout(storyT);
+  let had=false;try{had=!!localStorage.getItem('pakdaan.auth')}catch(e){}
+  if(!had)return{ok:true};
+  if(!/^https?:$/.test(location.protocol)||navigator.onLine===false)return{ok:false,offline:true};
+  try{await loadLib();sb=sb||window.supabase.createClient(API,KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'pakdaan.auth'}});
+   const {data}=await sb.auth.getSession();if(!data||!data.session)return{ok:true};
+   const r=await sb.rpc('delete_my_data').then(x=>x,e=>({error:e}));if(r&&r.error)return{ok:false};
+   state='gone';await sb.auth.signOut({scope:'local'}).catch(()=>{});return{ok:true}}
+  catch(e){return{ok:false,offline:/fetch|network|load failed|library|timeout/i.test(String(e&&e.message))}}}
  async function board(){const ok=await init();if(!ok)return{off:true};if(storyT){clearTimeout(storyT);sendStory()}await sending;
   try{const r=await sb.rpc('get_story_leaderboard',{p_limit:50});return r.error?{off:true}:{rows:(r.data||[]).filter(x=>x&&!NAMES.bad(x.player)&&!(x.mine&&!PROFS.some(p=>p.name===x.player)))}}catch(e){return{off:true}}}
- return{init,push,story,board,level,daily,exam,get on(){return state==='on'},get state(){return state}}})();
+ return{init,push,story,board,level,daily,exam,wipe,get on(){return state==='on'},get state(){return state}}})();
 
 Object.assign(ACT,{passport(){ppBack=screen==='sPassport'?ppBack:screen;openPassport()},ppBack(){if(ppBack==='sProfile'){renderProfile();show('sProfile')}else if(ppBack==='sLevelEnd'&&G)show('sLevelEnd');else openModes()},shareLevel(){if(G&&G.leShare)shareText(G.leShare)},shareDaily(){if(G&&G.dyShare)shareText(G.dyShare)},dailyStory(){G=null;ACT.mode({dataset:{v:'story'}})}});
 const BV={tab:'online'};let bSeq=0;
@@ -3832,6 +3856,8 @@ async function renderOnline(){const seq=++bSeq,L=$('#scoreList');L.innerHTML='<p
 const cloudWanted=()=>{try{return PROFS.length>0||!!localStorage.getItem('pakdaan.auth')}catch(e){return PROFS.length>0}};
 addEventListener('online',()=>{if(cloudWanted())CLOUD.init()});
 setTimeout(()=>{if(cloudWanted())CLOUD.init()},1500);
+// offline play: sw.js keeps the game on the device after the first visit
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const reg=()=>{try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}};if(document.readyState==='complete')reg();else addEventListener('load',reg)}
 window.__QZT={CLOUD,startGame,roundList,DIFF,cleanAv,ACT,store,get G(){return G},finish:()=>finish()};
 }
 </script>

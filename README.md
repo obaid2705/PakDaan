@@ -28,6 +28,8 @@ The question bank has 1,000 questions, each rated 1 to 3 stars. In single player
 - Progress and players are saved in the browser's local storage, on the player's own device.
 - The globe and map use WebGL, with a 2D canvas fallback.
 - `manifest.webmanifest` and the icons let players add the game to their home screen. `share.png` is the picture shown when the link is shared.
+- `sw.js` keeps the game on the device after the first visit, so it plays with no connection. The page is fetched fresh when online, so updates still arrive; the Story board and backup need a connection.
+- `privacy.html` is the privacy policy. In the game, How to play > Privacy and your data links to it and has a Delete my data button, which removes the device's anonymous account on the server (with everything linked to it, through `delete_my_data()`) and then clears the device.
 
 ## Run it locally
 

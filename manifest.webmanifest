@@ -1,12 +1,19 @@
 {
+  "id": "./",
   "name": "Pakdaan: The Pakistan Quiz Adventure",
   "short_name": "Pakdaan",
   "description": "A pixel-art quiz adventure across Pakistan: 100 story levels from Karachi to Gilgit, quick games with friends, and an exam with a certificate.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1020",
   "theme_color": "#0b1020",
+  "categories": [
+    "education",
+    "games",
+    "trivia"
+  ],
   "icons": [
     {
       "src": "icon-192.png",
